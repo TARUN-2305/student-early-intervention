@@ -1,44 +1,29 @@
-# Core Project Invariants & Principles
+# Core Project Invariants
 
-This rule defines non-negotiable core invariants for the Academic Early-Warning Assistant codebase.
+## Invariants
 
----
+1. **Temporal integrity.** A feature at checkpoint T (cutoff day 28, 56 or 84) must not depend on any event with a date after T. The leakage tests assert that features don't change when post-T records are mutated, and every new feature must keep that property.
+2. **Grouped evaluation.** Folds are grouped by `id_student` (StratifiedGroupKFold). The out-of-time protocol trains on the 2013 presentations and tests on 2014.
+3. **Calibration.** Probabilities shown to users come from `CalibratedClassifierCV(method="isotonic")` fitted on training data only. Thresholds come from `CostSensitiveThresholdOptimizer` (C_FN:C_FP = 3:1) on training data only.
+4. **Model authority.** Only the saved tabular model assigns risk tiers. An LLM never scores, ranks or labels risk.
+5. **Separation of wellbeing.** Check-in answers (self-reported wellbeing, habits, barriers) never become model features and never change a risk score.
+6. **Grounding.** Report statements must quote the transcript verbatim. `src/checkin/grounding.py` enforces this in code.
+7. **Fairness reporting.** See `project-domain.md`. A flagged gap is reported openly, never hidden or rounded away.
 
-## 1. Non-Negotiable Invariants
+## Model choice
 
-- **Invariant 1 (Strict Temporal Integrity & Benchmark Scope):**
-  A feature calculated at checkpoint $T$ must NEVER contain information from any event timestamped $> T$. Violating this is a catastrophic leakage defect. The current UCI benchmark demonstrates interim-grade autocorrelation ($G_1/G_2$); genuinely longitudinal clickstream early warning requires the pending OULAD pipeline.
-- **Invariant 2 (Probabilistic Calibration & Threshold Optimization):**
-  Raw classifier outputs must never be presented as true risk probabilities to users without explicit post-hoc calibration (isotonic regression or Platt scaling) verified via Brier score and reliability curves. Operating thresholds (e.g. 0.268) are derived via discrete grid sweeps on validation splits and must be reported as grid search results, not continuous invariants.
-- **Invariant 3 (Counterfactual Actionability & Unresolved Attributes):**
-  Counterfactual recommendations must ONLY modify actionable features (attendance rate, assignment submission, study hours). Changing demographic, social, or protected attributes (gender, age, nationality, displaced status) is strictly forbidden. Tuition status (`tuition`) is currently flagged actionable in prototype code, but represents an unresolved domain decision requiring institutional policy clarification.
-- **Invariant 4 (Deterministic Prediction Authority & Serving Hierarchy):**
-  All risk tier classifications are determined exclusively by classical ML models (LLM has zero classification authority). Maintain a strict distinction between:
-  - *Research/Benchmark Model:* Evaluated champion (LightGBM, PR-AUC 0.8759 in Colab).
-  - *Current Local Runtime Model:* Calibrated Random Forest fallback instantiated in `EarlyWarningInferenceService`.
-  - *Future Production Artifact Path:* Deserialization of pre-trained model artifacts from disk.
-- **Invariant 5 (Factually Grounded Recommendations):**
-  Recommendation resources must originate from the validated curated knowledge base. Generative models must not hallucinate external URLs, textbooks, or course codes.
-- **Invariant 6 (Subgroup Fairness Audit & Violation Reporting):**
-  Models must undergo standing subgroup fairness audits across sensitive attributes. Disparities exceeding the 0.15 criterion (such as the observed scholarship recall disparity of 0.332) must be treated as active fairness violations requiring mitigation prior to production deployment.
+All four model families (LR, RF, XGBoost, LightGBM) perform within about 0.01–0.03 PR-AUC of each other on OULAD. Do not claim a "champion". The served model per checkpoint is the simplest one within 0.01 PR-AUC of the best on the 2013→2014 holdout. Prefer the variant without protected demographics when it is within 0.01. The rule and the result are written into each `models/academic/<checkpoint>/model_card.json`.
 
----
+## Permitted stack
 
-## 2. Permitted Technology Stack
+- **Python 3.13 (.venv):** pandas, numpy, scikit-learn, xgboost, lightgbm, shap, FastAPI, uvicorn, pydantic v2, pytest. SQLite via stdlib `sqlite3`.
+- **LLM:** Ollama, local (default; qwen2.5:1.5b / qwen3:4b). Groq is opt-in through a provider flag.
+- **Speech-to-text:** faster-whisper, local (default). Sarvam or Groq are opt-in.
+- **Frontend:** React + Vite + TypeScript with minimal dependencies (hand-built SVG charts), built to the Impeccable design rules (`.claude/skills/impeccable/`).
 
-- **Core Runtime:** Python 3.10+
-- **Data & Numerical:** `pandas`, `numpy`, `scipy`
-- **Machine Learning:** `scikit-learn`, `xgboost`, `lightgbm`
-- **Explainability:** `shap` (specifically `TreeExplainer`), custom constrained counterfactual search
-- **Web API & Dashboard:** `fastapi`, `uvicorn`, `pydantic` (backend); `jinja2`/HTML5/Tailwind/Plotly or lightweight modern JS (frontend)
-- **Database:** `sqlite3` / SQLAlchemy (embedded relational storage for prototype)
-- **Generative AI / RAG (Optional Narration Layer):** Google Gemini API or local Ollama; simple in-memory / SQLite vector or tag retrieval (avoid heavy unneeded vector DBs).
+## Anti-patterns
 
----
-
-## 3. Scope Boundaries & Anti-Patterns
-
-- **DO NOT** build microservices, distributed message brokers (Kafka/RabbitMQ), or heavyweight container orchestration.
-- **DO NOT** use deep neural networks as the primary tabular models (trees outperform DL on these datasets per Grinsztajn et al., 2022).
-- **DO NOT** deploy ungrounded open-ended student chatbots that could give inaccurate academic advice or handle sensitive mental health crises without human referral.
-- **DO NOT** create punitive or academic probation workflows. The system is strictly a supportive early-warning advisory tool.
+- Re-fitting models at API startup. Load saved artifacts only.
+- Deep tabular networks, microservices, message brokers, PostgreSQL, or LangGraph-style frameworks where a plain state machine is enough.
+- Fine-tuning (LoRA/QLoRA) on synthetic interviews. It is circular; it is future work that needs real consented transcripts.
+- Open-ended chatbots, diagnosis, or any punitive workflow.

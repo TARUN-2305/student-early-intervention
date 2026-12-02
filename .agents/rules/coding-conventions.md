@@ -1,37 +1,22 @@
-# Coding Conventions & Engineering Standards
+# Coding Conventions
 
-This rule defines engineering standards, typing rules, naming schemas, and error-handling conventions for the project.
+## Python
 
----
+- Target Python 3.13 (`.venv`).
+- Type hints on public functions; Pydantic v2 for API payloads and settings.
+- Short docstrings that explain *why*, not *what*.
+- `snake_case` files and functions, `PascalCase` classes, `UPPER_SNAKE` constants.
+- Feature columns keep their OULAD pipeline names. Human-readable labels live in one mapping in `src/academic/explain.py`.
+- Every random process uses `random_state=42` (`config.RANDOM_SEED`).
+- `data/raw/` is read-only.
+- Use `get_logger` from `src/utils/logging.py`; no `print` in library or API code.
+- Domain exceptions derive from `src/utils/exceptions.py`.
+- Secrets load from `.env` through pydantic-settings. Never log, print or commit them.
+- Scripts are run from the repo root (`python scripts/x.py`) and use paths from `config`.
 
-## 1. Code Style & Typing
+## TypeScript / React
 
-- **Python Version:** Target Python 3.10+.
-- **Type Annotations:** All functions and class methods must include comprehensive PEP 484 type hints (e.g., `pd.DataFrame`, `np.ndarray`, `Dict[str, Any]`, `Optional[float]`).
-- **Data Validation:** Use Pydantic v2 schemas for all external inputs, API request/response payloads, and configuration files.
-- **Docstrings:** Use Google-style docstrings for all modules, classes, and public functions, including `Args:`, `Returns:`, and `Raises:` sections.
-
----
-
-## 2. Naming Conventions
-
-- **Directories & Files:** Lower snake_case (e.g., `temporal_pipeline.py`, `counterfactual_search.py`).
-- **Classes:** PascalCase (e.g., `CalibratedEarlyWarningModel`, `ResourceKnowledgeBase`).
-- **Functions & Methods:** snake_case (e.g., `compute_tree_shap`, `evaluate_calibration_curve`).
-- **Constants:** UPPER_SNAKE_CASE (e.g., `DEFAULT_HIGH_RISK_THRESHOLD`, `ACTIONABLE_FEATURE_SET`).
-- **Feature Columns:** Standard snake_case, prefixed by category where possible:
-  - `academic_ia1_score`
-  - `behavioral_vle_clicks_w1_4`
-  - `enrollment_prior_gpa`
-
----
-
-## 3. Pipeline & Data Conventions
-
-- **Immutability of Source Data:** Raw data under `data/raw/` is strictly read-only. Never mutate or overwrite raw source files.
-- **Explicit Random Seeds:** Every randomized process (e.g., train/test splits, model initialization, cross-validation folds) MUST set an explicit `random_state=42` (or configurable seed).
-- **Graceful Failures:** Use custom domain exceptions derived from a base `EarlyWarningException`:
-  - `DataLeakageError` (raised if future timestamps are detected in checkpoint features)
-  - `CalibrationError` (raised if probabilities fall outside valid unit interval or fail Brier criteria)
-  - `ResourceNotFoundError` (raised if recommendation lookup fails)
-- **Logging over Printing:** Use standard Python `logging` with structured formatting. Never leave raw `print()` statements in production service code.
+- Use strict TypeScript, functional components, and `fetch` through one typed `api.ts` client.
+- Keep dependencies minimal and build charts as SVG components.
+- Use design tokens from `frontend/DESIGN.md` (Impeccable).
+- Copy is supportive and plain; no em-dash-heavy marketing language.

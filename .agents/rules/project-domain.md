@@ -1,51 +1,53 @@
-# Educational Data Mining (EDM) Domain Rules
+# Domain Facts & Evaluation Standards
 
-This rule defines educational data mining conventions, metric bundles, and risk categorization standards.
+## Dataset: OULAD (Kuzilek, Hlosta & Zdrahal, 2017)
 
----
+- 7 anonymised modules (AAA–GGG), 4 presentations (2013B, 2013J, 2014B, 2014J).
+- 32,593 registrations, 28,785 unique students, 10,655,280 VLE interaction rows.
+- These are UK Open University distance learners, about 70% aged 0–35. The demographics include UK-specific fields (`imd_band`, `region`) that do not exist for Indian colleges.
+- Assessments are TMA (tutor-marked), CMA (computer-marked) and Exam. The submission date is known; the marking date is not. Features therefore assume a score is known at submission, which slightly favours assessment features. Say so wherever assessment results are reported.
 
-## 1. Domain Metric Bundle Standard
+## Target and cohorts
 
-In imbalanced student risk prediction (typically 10%–25% at-risk positive class), accuracy is misleading and unacceptable as a primary metric. All experiment stages MUST report the full EDM Metric Bundle:
+- `target_risk = 1` if `final_result` is Fail or Withdrawn.
+- The base rate is **0.441 / 0.420 / 0.402** at week 4 / 8 / 12 in the active cohort. At-risk students are not a small minority.
+- **Active cohort:** registered and not withdrawn on or before the cutoff. **Persistent cohort:** still registered at day 84.
 
-1. **PR-AUC (Precision-Recall Area Under Curve):** Primary ranking quality for the minority at-risk class.
-2. **Recall at Target Precision Floor (e.g., Recall @ Precision $\ge 0.70$):** Measures the proportion of struggling students captured without overwhelming faculty with false alerts.
-3. **Brier Score & Calibration Curves:** Measures numerical reliability of predicted probabilities ($p=0.70 \iff 70\%$ actual risk).
-4. **Cost-Weighted Utility ($C_{\text{FN}} : C_{\text{FP}}$ ratio) & Threshold Sweeps:** Configurable cost parameter (swept $2:1$ to $5:1$). The resulting operating threshold (e.g. 0.268) is a discrete grid-search optimum, not a continuous mathematical invariant.
-5. **Confusion Matrix Counts:** Raw True Positives, False Positives, False Negatives, True Negatives at chosen decision threshold.
-6. **Subgroup Fairness Audit Metrics:** Maximum recall disparity, false positive rate disparity, and Brier score disparity across sensitive attributes (Gender, Displaced, Scholarship). A disparity $> 0.15$ constitutes an active fairness violation (e.g., observed scholarship disparity 0.332).
+## Checkpoints
 
----
+| Checkpoint | Cutoff day | Share of course | Notes |
+|---|---|---|---|
+| week_4 | 28 | ≈11% | 18% of students have no assessment due yet (modules EEE, GGG) |
+| week_8 | 56 | ≈22% | |
+| week_12 | 84 | ≈33% | |
 
-## 2. Checkpoint Timelines & Feature Sets
+These are not weeks of a 16-week semester. Always describe them as a share of the course.
 
-For semester-based institutions (e.g., 16-week cycle with 2 Internal Assessments):
+## Feature sets (`src/models/oulad_manifests.py`)
 
-- **Checkpoint 0 (Enrollment / Week 0):**
-  - Features: Previous semester SGPA, backlog count, admission category, department credits.
-  - Role: Baseline floor prediction.
-- **Checkpoint 1 (Week 4 / Mid-Term 1):**
-  - Features: Checkpoint 0 + cumulative attendance Weeks 1–4, assignment 1 submission rate, LMS login frequency.
-  - Role: First critical early-warning window where intervention is highly effective.
-- **Checkpoint 2 (Week 8 / Post-IA1):**
-  - Features: Checkpoint 1 + Internal Assessment 1 score, attendance Weeks 1–8, revised assignment scores.
-  - Role: High-confidence flag for mentor intervention before IA2.
-- **Checkpoint 3 (Week 12 / Post-IA2):**
-  - Features: Checkpoint 2 + IA2 score, attendance Weeks 1–12.
-  - Role: Remedial preparation checkpoint before end-semester examinations.
+| Set | Contents |
+|---|---|
+| A | Static profile (10) |
+| B | A + assessments (18) |
+| C | A + VLE (27) |
+| D | All (35) |
+| E | D without protected demographics (gender, region, imd_band, age_band, disability) |
 
----
+## Metric bundle (always report all of it, never accuracy alone)
 
-## 3. Grounded Learning Recommendations
+1. PR-AUC (primary), compared against the base rate.
+2. ROC-AUC.
+3. Brier score (raw and calibrated) and reliability curve / ECE.
+4. Recall, precision and F2 at the cost-optimal threshold.
+5. Confusion-matrix counts.
+6. Subgroup fairness on **pooled out-of-fold predictions**:
+   - max recall gap and max FPR gap per attribute (gender, disability, age_band, imd_band), with bootstrap 95% CIs;
+   - "Missing" and n<250 groups reported separately;
+   - a gap above 0.15 is a flagged violation.
 
-- **Mapping Chain:**
-  $$\text{Model Flag} \longrightarrow \text{SHAP Weak Feature} \longrightarrow \text{Course / Topic Tag} \longrightarrow \text{Curated Resource Match}$$
-- **Resource Repository Schema:**
-  Every recommendation candidate must have:
-  - `course_id`: Matching target course (e.g., `CS201`).
-  - `topic_tags`: Target concepts (e.g., `["recursion", "linked_lists"]`).
-  - `resource_type`: `nptel_lecture`, `course_notes`, `practice_problem_set`.
-  - `difficulty`: `foundational`, `intermediate`, `advanced`.
-  - `verified`: Boolean indicating human review.
-- **Prohibition:**
-  Generic recommendations ("study more", "improve attendance") are strictly banned.
+## Check-in domains
+
+The check-in covers six domains: study routine; workload & deadlines; understanding of material; motivation; wellbeing & stress (self-report only); support & help-seeking. Top SHAP drivers decide which domains come first. Examples:
+- low submission rate → workload & deadlines;
+- falling activity → routine and motivation;
+- low scores → understanding of material.

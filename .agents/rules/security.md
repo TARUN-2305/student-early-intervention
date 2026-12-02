@@ -1,38 +1,24 @@
-# Security, Privacy & DPDPA Compliance Rules
+# Privacy, Safety & Secrets
 
-This rule defines privacy constraints, data minimization policies, and legal boundaries for student analytics under India's Digital Personal Data Protection Act (DPDPA 2023) and 2025 Rules.
+## Data
 
----
+- OULAD is public and anonymised. Display students as `id_student` + module/presentation, never invented names.
+- The project uses **no real RVCE student data**. Deploying at a college would need verifiable consent under India's DPDPA 2023. Under-18s count as children (Section 9) and need verifiable parental consent before any profiling.
+- Check-in transcripts are stored only in the local SQLite database, for demo purposes.
 
-## 1. DPDPA 2023 / 2025 Regulatory Principles
+## Check-in safety
 
-- **Section 9 (Children's Personal Data):**
-  - Anyone under 18 years old is legally defined as a child under Indian law.
-  - Tracking, behavioural monitoring, or profiling of children that causes detrimental effects is explicitly prohibited without verifiable parental consent.
-  - If freshman cohorts include 17-year-old students, institutional data ingestion must either verify adult status ($\ge 18$) or exclude minor students until verifiable consent is documented.
-- **Data Minimization:**
-  - Collect and store only the minimal technical features required for the statistical early-warning model.
-  - Do NOT collect: Student Names, Real Roll Numbers / Registration IDs, Exact Date of Birth, Physical Home Address, Caste/Religion/Community categories, or Family Financial Identifiers.
-- **Pseudonymization:**
-  - All records must use synthetic or salted one-way hashed pseudonyms (`student_id` = UUIDv4 / SHA-256 hash). Mapping keys must reside in a separate restricted vault not accessible by the ML analytics pipeline.
+- A consent screen comes before every check-in. It says what is asked and stored, that it is not a diagnosis, and that answers do not change the risk score.
+- A crisis check runs on every student turn: a deterministic phrase list plus an LLM check. On a trigger, the check-in stops, shows the helpline and the mentor contact, and flags the report "urgent human follow-up".
+  - Helpline numbers must come from an official source (Tele-MANAS) and be re-verified before any demo.
+- No diagnosis language, no medical advice, and no emotion inference from voice.
 
----
+## External APIs (Groq, Sarvam, Gemini)
 
-## 2. API & Secrets Management
+- They are off by default and switched on per provider through settings.
+- Only synthetic or demo data is sent to them. Simulated personas are allowed; real student data is not.
+- Keys come from `.env` and are never logged, echoed or committed. `.env` is git-ignored.
 
-- **Zero Plaintext Secrets:**
-  - Never hardcode API keys (e.g., Gemini API keys), database credentials, or secret tokens in source code, notebooks, or git commits.
-  - Load all sensitive configurations from environment variables via Pydantic `BaseSettings` (`.env` file excluded via `.gitignore`).
-- **External AI Boundary Protection:**
-  - When invoking external LLM APIs for explanation narration or study plan drafting, NEVER transmit PII or raw student identifiers in prompt payloads.
-  - Prompts must contain only anonymized abstract metrics (e.g., "Course: Data Structures; Contributor: Internal Assessment 1 score is 20% below class median").
+## UI language
 
----
-
-## 3. Supportive Positioning & Tone Controls
-
-- **Non-Stigmatizing UI Language:**
-  - In student-facing interfaces, NEVER display terms such as "Failing Student", "Defaulter", "High Risk Dropout", or red alarm banners.
-  - Use supportive developmental language: "Recommended Learning Priorities", "Academic Focus Area", "Opportunities for Progress".
-- **Human-in-the-Loop Mandate:**
-  - Automated flags trigger mentor check-ins; they NEVER trigger automated academic probation, disqualification, or scholarship reduction.
+Use "check-in suggested" and "priority check-in", never "high-risk student", "failing" or "defaulter". Students see their own view only. The mentor view is for human follow-up, not for automated decisions.
