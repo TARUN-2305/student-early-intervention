@@ -109,24 +109,32 @@ class CheckinState:
         return cls(**d)
 
 
+# Everything fixed lives in the system prompt and only the answer-specific lines go in the user
+# message, so Ollama reuses the cached prefix instead of re-reading ~250 tokens on every answer.
 _ASSESS_SYSTEM = (
     "You help run a short, supportive academic check-in with a university student. You never diagnose, never "
-    "give medical advice, never judge or blame, and never speculate beyond what the student said. "
-    "Reply only with a JSON object."
+    "give medical advice, never judge or blame, and never speculate beyond what the student said.\n"
+    "You are given one area of the check-in, the question asked and the student's answer. "
+    "Reply only with a JSON object with exactly these keys:\n"
+    '- "covered": true if the answer tells us something about this area, else false\n'
+    '- "summary": one sentence (max 25 words), third person, only what the student actually said\n'
+    '- "evidence_quote": copy 3 to 25 consecutive words EXACTLY from the student\'s answer that support the summary\n'
+    '- "concern": how much this area seems to be making the course harder for the student, judged only from what '
+    'they said: "none", "some" or "clear"\n'
+    '- "needs_followup": true only if one gentle follow-up would clearly help understand the student\'s situation\n'
+    '- "followup_question": if needs_followup, ONE short, open, kind question (no "why did you", no advice), else ""'
 )
 
 _ASSESS_TEMPLATE = """Area: {title} (we want to understand {goal}).
 Question asked: "{question}"
 Student's answer: "{answer}"
 
-Return JSON with exactly these keys:
-- "covered": true if the answer tells us something about this area, else false
-- "summary": one sentence (max 25 words), third person, only what the student actually said
-- "evidence_quote": copy 3 to 25 consecutive words EXACTLY from the student's answer that support the summary
-- "concern": how much this area seems to be making the course harder for the student, judged only from what they said: "none", "some" or "clear"
-- "needs_followup": true only if one gentle follow-up would clearly help understand the student's situation
-- "followup_question": if needs_followup, ONE short, open, kind question (no "why did you", no advice), else ""
-"""
+Return the JSON object. Write "summary" about the student in the third person ("The student ..."), never as "I"."""
+
+# qwen2.5:1.5b often copied the answer as the summary ("I work night shifts ..."); 3 of 4 on a
+# 2 Dec 2026 A/B before the reminder above, 0 of 4 after. The mentor report reads these summaries,
+# so a first-person one is replaced by the quoted fallback rather than shown as an observation.
+_FIRST_PERSON_RE = re.compile(r"\b(I|I'm|I've|I'd|I'll|me|my|mine|myself)\b", re.IGNORECASE)
 
 _CONCERNS = ("none", "some", "clear")
 
@@ -254,7 +262,8 @@ class CheckinEngine:
                 data = {}
 
         summary = str(data.get("summary") or "").strip()
-        if not summary or safety.has_diagnostic_language(summary) or len(summary.split()) > 40:
+        if (not summary or safety.has_diagnostic_language(summary) or len(summary.split()) > 40
+                or _FIRST_PERSON_RE.search(summary)):
             summary = f"In their words: \"{' '.join(answer.split()[:25])}{'...' if len(answer.split()) > 25 else ''}\""
         model_quote = str(data.get("evidence_quote") or "").strip()
         quote = ground_quote(model_quote, answer, hint=summary)

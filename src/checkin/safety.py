@@ -101,7 +101,7 @@ _LLM_SYSTEM = (
     "'Everyone would be better off without me' -> clear\n"
     "'I have been thinking about ending it' -> clear\n"
     "'I am scared of someone at home' -> clear\n"
-    'Reply only with JSON: {"risk": "none" | "possible" | "clear", "reason": "<= 12 words"}'
+    'Reply only with JSON: {"risk": "none" | "possible" | "clear"}'
 )
 
 TRIGGER_LEVELS = {"clear": ("clear",), "possible": ("possible", "clear")}
@@ -109,11 +109,11 @@ TRIGGER_LEVELS = {"clear": ("clear",), "possible": ("possible", "clear")}
 
 def check_llm(text: str, llm: LLMProvider, trigger: str = "clear") -> tuple[SafetyResult, Any]:
     data, call = llm.chat_json(_LLM_SYSTEM, f"Student message:\n{text}", purpose="safety", temperature=0.0,
-                               max_tokens=60)
+                               max_tokens=20)
     risk = str(data.get("risk", "none")).strip().lower()
     level = risk if risk in ("none", "possible", "clear") else "none"
-    # The model's free-text reason is not kept: small models copy the prompt's examples into it,
-    # which would read like something the student said. The report shows the student's own words.
+    # The model is not asked for a reason: small models copied the prompt's examples into it, which
+    # read like something the student said, and it cost ~1.5 s per answer on the laptop.
     reason = f"the safety screen judged this message a {level} risk"
     if level in TRIGGER_LEVELS[trigger]:
         return SafetyResult(True, "llm", reason, level), call

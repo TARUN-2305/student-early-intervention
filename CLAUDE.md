@@ -76,6 +76,11 @@ Run everything from the repo root: `pytest.ini` sets `pythonpath = .`, and the s
 - **Scores assume instant marking.** Assessment-score features assume the score is known at submission.
 - **The 1.5B model's safety screen is noisy at "possible".** On a 16-sentence tuning set it marked 8/10 ordinary course-stress answers "possible". So the check-in stops only on "clear" (`checkin_safety_trigger`), plus deterministic rules: 0/10 false alarms, 6/6 caught on that same tuning set. Real safety numbers must come from held-out crisis personas in `eval/`.
 - **AI narrative summaries are off by default** (`report_ai_summaries`). In a live test, qwen2.5:1.5b told a student "You don't feel motivated", which they never said. Reports are built in code from per-answer observations, each next to its verbatim quote.
+- **Check-in latency (2 Dec):** qwen2.5:1.5b on the laptop takes about 8.5 s per answer.
+  - Safety screen: 0.6 s. Assess: about 7 s, mostly generation.
+  - The assess prompt keeps all fixed text in the system message so Ollama reuses the cached prefix; keep it that way.
+  - Groq `gpt-oss-20b` takes about 1.8 s per answer.
+  - All three STT providers transcribed a synthetic clip with 0 errors. Local small: 3.4 s warm for 10.6 s of audio.
 - **Two AWS CLIs.** The pip-installed v1 comes first on PATH and has no `aws login`. Use `C:\Program Files\Amazon\AWSCLIV2\aws.exe` (v2).
 - **Archived numbers are not OULAD results.** Anything under `archive/` is superseded. Its numbers (0.8759, 0.268, 0.332) come from the Portuguese UCI data.
 

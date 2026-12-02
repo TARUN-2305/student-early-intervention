@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     llm_provider: Literal["ollama", "groq", "template"] = "ollama"
     ollama_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "qwen2.5:1.5b"
+    ollama_keep_alive: str = "30m"  # keep the model loaded between answers
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-20b"
     llm_timeout_s: float = 90.0

@@ -65,10 +65,11 @@ def parse_json_object(text: str) -> dict[str, Any]:
 class OllamaProvider:
     name = "ollama"
 
-    def __init__(self, url: str, model: str, timeout: float = 90.0):
+    def __init__(self, url: str, model: str, timeout: float = 90.0, keep_alive: str = "30m"):
         self.url = url.rstrip("/")
         self.model = model
         self.timeout = timeout
+        self.keep_alive = keep_alive  # Ollama unloads after 5 min by default; a reload costs ~3 s
 
     def chat_json(self, system: str, user: str, *, purpose: str, temperature: float = 0.2,
                   max_tokens: int = 300) -> tuple[dict[str, Any], LLMCall]:
@@ -77,6 +78,7 @@ class OllamaProvider:
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "format": "json",
             "stream": False,
+            "keep_alive": self.keep_alive,
             "options": {"temperature": temperature, "num_predict": max_tokens},
         }
         if self.model.startswith("qwen3"):
@@ -162,7 +164,8 @@ def build_provider(settings: Settings, kind: str | None = None, model: str | Non
     """Return the configured provider, or None for template-only mode."""
     kind = kind or settings.llm_provider
     if kind == "ollama":
-        return OllamaProvider(settings.ollama_url, model or settings.ollama_model, settings.llm_timeout_s)
+        return OllamaProvider(settings.ollama_url, model or settings.ollama_model, settings.llm_timeout_s,
+                              settings.ollama_keep_alive)
     if kind == "groq":
         if settings.groq_api_key is None:
             raise LLMError("GROQ_API_KEY is not set")

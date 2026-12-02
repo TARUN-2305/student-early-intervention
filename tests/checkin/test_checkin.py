@@ -67,6 +67,23 @@ def test_llm_screen_stops_on_clear_only_by_default_and_rules_catch_indirect_phra
         assert not safety.check_rules(text).triggered, text
 
 
+def test_first_person_summary_is_replaced_by_quoted_fallback():
+    def copier(purpose, system, user):  # what qwen2.5:1.5b did on 3 of 4 answers before the prompt reminder
+        if purpose == "safety":
+            return {"risk": "none"}
+        return {"covered": True, "summary": "I work night shifts so deadlines slip.",
+                "evidence_quote": "deadlines slip", "concern": "some", "needs_followup": False,
+                "followup_question": ""}
+
+    llm = FakeProvider(copier)
+    engine = CheckinEngine(llm)
+    state = engine.start(student_key="k", checkpoint="week_8", drivers=DRIVERS, features=FEATURES)
+    engine.answer(state, "I work night shifts so deadlines slip.")
+    assert state.assessments[0].summary.startswith("In their words:")
+    assess_prompt = next(user for purpose, user in llm.calls if purpose == "assess")
+    assert assess_prompt.rstrip().endswith('never as "I".')  # the reminder sits after the answer
+
+
 def test_llm_failure_falls_back_to_templates():
     def broken(*_):
         raise LLMError("down")

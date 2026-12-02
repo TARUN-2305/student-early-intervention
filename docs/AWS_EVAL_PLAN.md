@@ -48,6 +48,19 @@ The personas are synthetic, so no real student data leaves the laptop. Groq stay
    - If it is 0, request an increase **the same day**, because approval can take hours to days.
 3. **Confirm pricing** with `aws pricing get-products` for the chosen instance and region.
 
+**Checked 2 Dec 2026** (signed in, `us-east-1`):
+- **GPU quota:** 0 vCPU for both On-Demand (L-DB2E81BA) and Spot (L-3819A6DF) G and VT, so an increase to 4 vCPU on-demand is needed before any launch.
+- **On-demand prices (Pricing API):**
+
+  | Instance | Price |
+  |---|---|
+  | g4dn.xlarge | $0.526/h |
+  | g6.xlarge | $0.8048/h |
+  | g5.xlarge | $1.006/h |
+
+- **Spot:** g4dn.xlarge was about $0.20–0.25/h. It would need its own quota, and the run can be interrupted.
+- **Already in the account:** a stopped `r5.xlarge` that isn't part of this project. It is left untouched.
+
 ## Run day (Sat 5 or Sun 6 Dec)
 
 1. `scripts/aws/launch_eval_gpu.ps1`: creates the key pair and security group, launches the instance with user-data that installs Ollama and pulls the models, then waits until the models are ready.
@@ -57,3 +70,8 @@ The personas are synthetic, so no real student data leaves the laptop. Groq stay
 ## Fallback (no quota or no time)
 
 Run a smaller evaluation on the laptop overnight: 1.5B vs 4B, fewer personas, with the simulator on Groq (synthetic personas only). Report it as a smaller run.
+
+**Rough laptop budget, measured 2 Dec:**
+- qwen2.5:1.5b takes about 8.5 s per answer.
+- 4B is expected to take about 2.5× as long; not measured yet.
+- 12 personas × 2 conditions × about 8 answers is about 30 min for 1.5B and about 1 h for 4B.
