@@ -1,0 +1,421 @@
+{
+  "checkpoint": "week_8",
+  "cutoff_day": 56,
+  "share_of_course": 0.214,
+  "target": "Not completing the course: OULAD final_result is Fail or Withdrawn",
+  "model_name": "random_forest",
+  "feature_set": "exp_e_no_demographics",
+  "uses_protected_attributes": false,
+  "features": [
+    "highest_education",
+    "num_of_prev_attempts",
+    "studied_credits",
+    "module_presentation_length",
+    "registration_lead_days",
+    "assessments_due_count",
+    "assessments_submitted_count",
+    "assessment_submission_rate",
+    "mean_assessment_score",
+    "has_submitted_assessment",
+    "late_submissions_count",
+    "mean_submission_delay",
+    "weighted_score_accumulated",
+    "total_clicks",
+    "active_days",
+    "clicks_per_active_day",
+    "unique_resources_visited",
+    "pre_course_clicks",
+    "pre_course_active_days",
+    "clicks_oucontent",
+    "clicks_forumng",
+    "clicks_resource",
+    "clicks_quiz",
+    "clicks_homepage",
+    "clicks_subpage",
+    "clicks_other_types",
+    "recent_clicks_window",
+    "early_clicks_window",
+    "activity_trend_ratio",
+    "days_since_last_activity"
+  ],
+  "selection": {
+    "rule": "Among feature sets D and E x 4 model families on the 2013->2014 holdout, keep those within 0.01 PR-AUC of the best; pick the smallest pooled IMD false-positive-rate gap (within 0.02 is a tie, broken toward set E, then the simpler model).",
+    "candidates": [
+      {
+        "feature_set": "exp_d_full",
+        "model_name": "logistic_regression",
+        "holdout_pr_auc": 0.7566,
+        "imd_fpr_gap": 0.3325,
+        "imd_recall_gap": 0.1608,
+        "within_margin": true
+      },
+      {
+        "feature_set": "exp_d_full",
+        "model_name": "random_forest",
+        "holdout_pr_auc": 0.7656,
+        "imd_fpr_gap": 0.1032,
+        "imd_recall_gap": 0.0585,
+        "within_margin": true
+      },
+      {
+        "feature_set": "exp_d_full",
+        "model_name": "xgboost",
+        "holdout_pr_auc": 0.7564,
+        "imd_fpr_gap": 0.2027,
+        "imd_recall_gap": 0.1006,
+        "within_margin": true
+      },
+      {
+        "feature_set": "exp_d_full",
+        "model_name": "lightgbm",
+        "holdout_pr_auc": 0.7518,
+        "imd_fpr_gap": 0.1887,
+        "imd_recall_gap": 0.0907,
+        "within_margin": false
+      },
+      {
+        "feature_set": "exp_e_no_demographics",
+        "model_name": "logistic_regression",
+        "holdout_pr_auc": 0.7445,
+        "imd_fpr_gap": 0.1547,
+        "imd_recall_gap": 0.0859,
+        "within_margin": false
+      },
+      {
+        "feature_set": "exp_e_no_demographics",
+        "model_name": "random_forest",
+        "holdout_pr_auc": 0.756,
+        "imd_fpr_gap": 0.065,
+        "imd_recall_gap": 0.0629,
+        "within_margin": true
+      },
+      {
+        "feature_set": "exp_e_no_demographics",
+        "model_name": "xgboost",
+        "holdout_pr_auc": 0.7533,
+        "imd_fpr_gap": 0.1232,
+        "imd_recall_gap": 0.0688,
+        "within_margin": false
+      },
+      {
+        "feature_set": "exp_e_no_demographics",
+        "model_name": "lightgbm",
+        "holdout_pr_auc": 0.752,
+        "imd_fpr_gap": 0.1098,
+        "imd_recall_gap": 0.0477,
+        "within_margin": false
+      }
+    ]
+  },
+  "training": {
+    "train_presentations": [
+      "2013B",
+      "2013J"
+    ],
+    "train_rows": 11430,
+    "train_base_rate": 0.4251968503937008,
+    "train_seconds": 1.9,
+    "trained_at": "2026-12-02T08:30:17+00:00",
+    "versions": {
+      "python": "3.13.13",
+      "sklearn": "1.9.1",
+      "pandas": "3.0.6",
+      "numpy": "2.5.3"
+    }
+  },
+  "threshold": 0.2864,
+  "priority_prob": 0.7,
+  "holdout_2014": {
+    "test_rows": 15092,
+    "test_presentations": [
+      "2014B",
+      "2014J"
+    ],
+    "base_rate": 0.4159,
+    "pr_auc": 0.756,
+    "roc_auc": 0.7824,
+    "brier_raw": 0.2015,
+    "brier_calibrated": 0.186,
+    "threshold": 0.2864,
+    "recall": 0.8848,
+    "precision": 0.5157,
+    "flag_rate": 0.7136,
+    "confusion": {
+      "tn": 3599,
+      "fp": 5216,
+      "fn": 723,
+      "tp": 5554
+    },
+    "calibration_curve": {
+      "predicted": [
+        0.0657,
+        0.1529,
+        0.251,
+        0.3538,
+        0.4497,
+        0.5446,
+        0.6518,
+        0.7478,
+        0.8557,
+        0.9571
+      ],
+      "observed": [
+        0.058,
+        0.155,
+        0.2187,
+        0.2904,
+        0.3338,
+        0.466,
+        0.6183,
+        0.8706,
+        0.9864,
+        0.9875
+      ]
+    },
+    "recorded_experiment_pr_auc": 0.756,
+    "reproduction_diff": 0.0
+  },
+  "fairness_holdout_2014": {
+    "gender": {
+      "groups": {
+        "F": {
+          "n": 6458,
+          "n_positive": 2541,
+          "recall": 0.8926,
+          "fpr": 0.6755,
+          "brier": 0.2011,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "M": {
+          "n": 8634,
+          "n_positive": 3736,
+          "recall": 0.8796,
+          "fpr": 0.5247,
+          "brier": 0.1746,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        }
+      },
+      "recall_gap": 0.013,
+      "recall_gap_ci95": [
+        0.0006,
+        0.0291
+      ],
+      "fpr_gap": 0.1508,
+      "fpr_gap_ci95": [
+        0.1301,
+        0.1725
+      ],
+      "recall_gap_all_groups": 0.013,
+      "flagged": true,
+      "flag_robust": false
+    },
+    "disability": {
+      "groups": {
+        "N": {
+          "n": 13681,
+          "n_positive": 5551,
+          "recall": 0.8834,
+          "fpr": 0.5873,
+          "brier": 0.1851,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "Y": {
+          "n": 1411,
+          "n_positive": 726,
+          "recall": 0.8953,
+          "fpr": 0.6438,
+          "brier": 0.1938,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        }
+      },
+      "recall_gap": 0.0119,
+      "recall_gap_ci95": [
+        0.0007,
+        0.0345
+      ],
+      "fpr_gap": 0.0565,
+      "fpr_gap_ci95": [
+        0.0169,
+        0.093
+      ],
+      "recall_gap_all_groups": 0.0119,
+      "flagged": false,
+      "flag_robust": false
+    },
+    "age_band": {
+      "groups": {
+        "0-35": {
+          "n": 10489,
+          "n_positive": 4564,
+          "recall": 0.8845,
+          "fpr": 0.5919,
+          "brier": 0.1859,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "35-55": {
+          "n": 4491,
+          "n_positive": 1677,
+          "recall": 0.8855,
+          "fpr": 0.592,
+          "brier": 0.1862,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "55<=": {
+          "n": 112,
+          "n_positive": 36,
+          "recall": 0.8889,
+          "fpr": 0.5658,
+          "brier": 0.1831,
+          "in_headline_gap": false,
+          "reason_excluded": "n<250 or single-class"
+        }
+      },
+      "recall_gap": 0.001,
+      "recall_gap_ci95": [
+        0.0002,
+        0.0185
+      ],
+      "fpr_gap": 0.0001,
+      "fpr_gap_ci95": [
+        0.0003,
+        0.0242
+      ],
+      "recall_gap_all_groups": 0.0044,
+      "flagged": false,
+      "flag_robust": false
+    },
+    "imd_band": {
+      "groups": {
+        "0-10%": {
+          "n": 1420,
+          "n_positive": 721,
+          "recall": 0.8766,
+          "fpr": 0.628,
+          "brier": 0.1974,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "10-20": {
+          "n": 1525,
+          "n_positive": 754,
+          "recall": 0.9019,
+          "fpr": 0.6239,
+          "brier": 0.1911,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "20-30%": {
+          "n": 1636,
+          "n_positive": 788,
+          "recall": 0.8845,
+          "fpr": 0.5896,
+          "brier": 0.1865,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "30-40%": {
+          "n": 1621,
+          "n_positive": 681,
+          "recall": 0.8664,
+          "fpr": 0.5798,
+          "brier": 0.189,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "40-50%": {
+          "n": 1475,
+          "n_positive": 610,
+          "recall": 0.8918,
+          "fpr": 0.6081,
+          "brier": 0.1842,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "50-60%": {
+          "n": 1461,
+          "n_positive": 606,
+          "recall": 0.9191,
+          "fpr": 0.6105,
+          "brier": 0.1833,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "60-70%": {
+          "n": 1408,
+          "n_positive": 541,
+          "recall": 0.8614,
+          "fpr": 0.6032,
+          "brier": 0.191,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "70-80%": {
+          "n": 1372,
+          "n_positive": 539,
+          "recall": 0.8868,
+          "fpr": 0.563,
+          "brier": 0.1849,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "80-90%": {
+          "n": 1349,
+          "n_positive": 473,
+          "recall": 0.8562,
+          "fpr": 0.5674,
+          "brier": 0.1824,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "90-100%": {
+          "n": 1229,
+          "n_positive": 398,
+          "recall": 0.8869,
+          "fpr": 0.5644,
+          "brier": 0.1742,
+          "in_headline_gap": true,
+          "reason_excluded": null
+        },
+        "Missing": {
+          "n": 596,
+          "n_positive": 166,
+          "recall": 0.9157,
+          "fpr": 0.5698,
+          "brier": 0.1693,
+          "in_headline_gap": false,
+          "reason_excluded": "unknown value"
+        }
+      },
+      "recall_gap": 0.0629,
+      "recall_gap_ci95": [
+        0.0473,
+        0.1049
+      ],
+      "fpr_gap": 0.065,
+      "fpr_gap_ci95": [
+        0.0573,
+        0.1257
+      ],
+      "recall_gap_all_groups": 0.0629,
+      "flagged": false,
+      "flag_robust": false
+    }
+  },
+  "artifact_bytes": 7760393,
+  "cohort_scoring_seconds": 289.64,
+  "limitations": [
+    "Trained on UK Open University distance learners (OULAD, 2013); it is not trained on, or valid for, RVCE students.",
+    "Predicts non-completion (Fail or Withdrawn), not marks or grades.",
+    "Assessment scores are assumed known on the submission day; real marking delays would make early estimates less informed.",
+    "Calibrated probabilities reflect the OULAD base rate (about 40%); they do not transfer to a population with a different base rate.",
+    "Students from more deprived areas receive more false alarms; see the fairness section. Every flag is a prompt for a supportive human check-in, never an automated decision.",
+    "SHAP explains the model's reasoning, not the causes of a student's situation; the what-if tool shows model responses, not guaranteed outcomes."
+  ],
+  "intended_use": "Prompting supportive mentor check-ins in a demonstration on public OULAD data. Not for decisions about real students."
+}

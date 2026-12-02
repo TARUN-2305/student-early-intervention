@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+.claude/skills/impeccable/scripts/impeccable text eol=lf
+*.parquet binary
+*.joblib binary
+*.png binary
+*.pptx binary
+*.ppt binary
+*.docx binary
+*.xlsx binary
+*.pdf binary

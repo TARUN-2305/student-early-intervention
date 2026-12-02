@@ -36,6 +36,26 @@ CHECKPOINTS: dict[str, CheckpointSpec] = {
 CORE_ACTIVITY_TYPES = ("oucontent", "forumng", "resource", "quiz", "homepage", "subpage")
 
 
+def compute_derived_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Recompute ratio features from their base counts, in place, and return `df`.
+
+    Shared by the checkpoint pipeline and the what-if tool (src/academic/whatif.py) so a
+    scenario edit can never produce a row the pipeline itself could not have produced.
+    Expects the zero/neutral fills for students with no submissions or no clicks.
+    """
+    submitted = df["assessments_submitted_count"]
+    due = df["assessments_due_count"]
+    df["has_submitted_assessment"] = (submitted > 0).astype(int)
+    df["assessment_submission_rate"] = np.where(
+        due > 0,
+        np.minimum(1.0, submitted / due.where(due > 0, 1)),
+        np.where(submitted > 0, 1.0, 0.0),
+    )
+    df["clicks_per_active_day"] = df["total_clicks"] / np.maximum(1, df["active_days"])
+    df["activity_trend_ratio"] = (df["recent_clicks_window"] + 1.0) / (df["early_clicks_window"] + 1.0)
+    return df
+
+
 class OuladDataLoader:
     """Manages loading and chunked streaming of raw OULAD relational tables."""
 
@@ -457,12 +477,6 @@ class OuladTemporalFeaturePipeline:
         fused["late_submissions_count"] = fused["late_submissions_count"].fillna(0).astype(int)
         fused["mean_submission_delay"] = fused["mean_submission_delay"].fillna(0.0)
         fused["weighted_score_accumulated"] = fused["weighted_score_accumulated"].fillna(0.0)
-        # Submission rate: submitted / max(1, due)
-        fused["assessment_submission_rate"] = np.where(
-            fused["assessments_due_count"] > 0,
-            np.minimum(1.0, fused["assessments_submitted_count"] / fused["assessments_due_count"]),
-            np.where(fused["assessments_submitted_count"] > 0, 1.0, 0.0),
-        )
         # Score imputation: 0 if no submissions, plus score indicator
         fused["mean_assessment_score"] = fused["mean_assessment_score"].fillna(0.0)
 
@@ -478,6 +492,9 @@ class OuladTemporalFeaturePipeline:
 
         fused["activity_trend_ratio"] = fused["activity_trend_ratio"].fillna(1.0)
         fused["days_since_last_activity"] = fused["days_since_last_activity"].fillna(cutoff_day)
+
+        # Ratio features from base counts (one shared definition; see compute_derived_features)
+        compute_derived_features(fused)
 
         # Registration lead days (date_registration is negative offset)
         fused["registration_lead_days"] = np.maximum(0.0, -fused["date_registration"].fillna(0.0))

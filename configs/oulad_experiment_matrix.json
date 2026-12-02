@@ -1,10 +1,11 @@
 {
   "version": "1.0.0",
-  "total_experiments": 144,
+  "total_experiments": 168,
   "phases": {
     "Phase A": "48 experiments (Primary Group CV, Active Cohort)",
     "Phase B": "48 experiments (Persistent Cohort Sensitivity, Group CV)",
-    "Phase C": "48 experiments (Chronological Presentation Holdout 2013->2014)"
+    "Phase C": "48 experiments (Chronological Presentation Holdout 2013->2014)",
+    "Phase D": "24 experiments (Exp E without protected demographics; Group CV + 2013->2014 holdout, active cohort)"
   },
   "global_config": {
     "random_seed": 42,
@@ -1453,6 +1454,246 @@
       "phase": "Phase C: Chronological Presentation Holdout (2013 -> 2014)",
       "checkpoint": "week_12",
       "feature_set": "exp_d_full",
+      "model_name": "lightgbm",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_145",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "logistic_regression",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_146",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "random_forest",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_147",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "xgboost",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_148",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "lightgbm",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_149",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "logistic_regression",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_150",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "random_forest",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_151",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "xgboost",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_152",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "lightgbm",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_153",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "logistic_regression",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_154",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "random_forest",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_155",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "xgboost",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_156",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "lightgbm",
+      "protocol": "group_cv",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_157",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "logistic_regression",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_158",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "random_forest",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_159",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "xgboost",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_160",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_4",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "lightgbm",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_161",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "logistic_regression",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_162",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "random_forest",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_163",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "xgboost",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_164",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_8",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "lightgbm",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_165",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "logistic_regression",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_166",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "random_forest",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_167",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
+      "model_name": "xgboost",
+      "protocol": "presentation_holdout",
+      "cohort": "active",
+      "has_assessment_scores": true
+    },
+    {
+      "experiment_id": "EXP_168",
+      "phase": "Phase D: No Protected Demographics (Group CV + 2013->2014 Holdout)",
+      "checkpoint": "week_12",
+      "feature_set": "exp_e_no_demographics",
       "model_name": "lightgbm",
       "protocol": "presentation_holdout",
       "cohort": "active",

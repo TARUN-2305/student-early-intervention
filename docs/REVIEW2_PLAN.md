@@ -30,7 +30,7 @@ The official slide template's sections are Methodology, Results Discussion, Reso
 - At week 4, 18% of students have no assignment due yet.
 - All four models are tied within ~0.01–0.03 PR-AUC. On the 2013→2014 holdout at week 12, logistic regression is best.
 - Profile-only features score 0.54–0.58, barely above chance.
-- The "IMD fairness violation" comes mostly from the **"Missing" IMD group** (n=220) and is computed on **fold 0 only** (`fairness_summary = fold_results[0].fairness_audit`). Excluding Missing, the week-8 gap is 0.12.
+- The old fairness numbers were computed on **fold 0 only**. The pooled re-audit (2 Dec) shows the IMD gap is real and mostly **false alarms**: the most deprived areas get higher false-positive rates. Random Forest has the smallest gaps. (Corrected: an earlier note blamed the "Missing" IMD group; that held for one fold-0 example only.)
 - The local LLM (qwen2.5:1.5b via Ollama) runs at ~16 tokens/s on this i3 with 8 GB RAM and no CUDA.
 
 **Corrected vision.** The registered title stays; its words get honest definitions. The flow:
@@ -97,7 +97,7 @@ files/
    - Add `MANIFEST_EXP_E` to `src/models/oulad_manifests.py`: Exp D minus `gender, region, imd_band, age_band, disability`. It keeps the academic history: prior attempts, credits, highest education, module length and registration lead.
    - Add it to `configs/oulad_experiment_matrix.json` and to the `--feature-set`/`--phase` choices in `colab/oulad_experiments/run_job.py`.
    - Run 4 models × 3 checkpoints × {group_cv, presentation_holdout} on the laptop in the background, and record the run time.
-3. **Choose the served model.** Per checkpoint, on the 2013→2014 holdout, pick the simplest model within 0.01 PR-AUC of the best. Prefer Exp E if it is within 0.01 of Exp D. Write this rule into the model card.
+3. **Choose the served model.** Per checkpoint, on the 2013→2014 holdout, look at the candidates within 0.01 PR-AUC of the best (Exp D and Exp E). Pick the one with the smallest pooled IMD FPR gap; break ties toward Exp E, then the simpler model. Write this rule into the model card. (Updated 2 Dec after the fairness re-audit.)
 4. **Train and save the models.**
    - New `scripts/train_serving_models.py` trains on the 2013 presentations and saves `models/academic/<cp>/model.joblib`. The file holds the preprocessor, base model, calibrated model, threshold, feature list and versions.
    - It also writes `model_card.json` with metrics, calibration, fairness and limitations.

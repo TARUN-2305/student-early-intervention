@@ -35,7 +35,7 @@ def parse_args():
     )
     parser.add_argument(
         "--feature-set",
-        choices=["exp_a_static", "exp_b_static_assessment", "exp_c_static_vle", "exp_d_full", "all"],
+        choices=["exp_a_static", "exp_b_static_assessment", "exp_c_static_vle", "exp_d_full", "exp_e_no_demographics", "all"],
         default="all",
         help="Feature set ablation to run (default: all)",
     )
@@ -59,7 +59,7 @@ def parse_args():
     )
     parser.add_argument(
         "--phase",
-        choices=["Phase A", "Phase B", "Phase C", "all"],
+        choices=["Phase A", "Phase B", "Phase C", "Phase D", "all"],
         default="Phase A",
         help="Experiment Phase (default: Phase A)",
     )

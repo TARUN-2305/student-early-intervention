@@ -65,6 +65,7 @@ from src.models.oulad_manifests import (
 )
 from src.models.thresholds import CostSensitiveThresholdOptimizer
 from src.models.fairness import SubgroupFairnessAuditor
+from src.models.fairness_audit import AUDIT_ATTRIBUTES, audit_pooled
 from src.utils.logging import get_logger
 
 logger = get_logger(__name__)
@@ -161,6 +162,7 @@ class ExperimentResult:
     fold_summaries: List[Dict[str, Any]]
     fairness_aggregate: Dict[str, Any]
     novel_2014_metrics: Optional[Dict[str, Any]] = None
+    fairness_method: str = "pooled_out_of_fold_v2"
 
 
 # ---------------------------------------------------------------------------
@@ -484,7 +486,9 @@ class OuladExperimentRunner:
                 }
 
         # Subgroup fairness summary (Fold 0 or average)
-        fairness_summary = fold_results[0].fairness_audit
+        # Fairness on ALL out-of-fold predictions (not fold 0), excluding unknown/small groups
+        # from the headline gap. Legacy keys are kept so the consolidation scripts still work.
+        fairness_summary = self._pooled_fairness(df, fold_results)
 
         fold_summaries = []
         for f in fold_results:
@@ -533,6 +537,21 @@ class OuladExperimentRunner:
         duration = time.time() - start_time
         logger.info(f"[{experiment_id}] Completed in {duration:.1f}s | Mean PR-AUC: {mean_pr_auc:.4f} | Calibrated Brier: {mean_brier_calibrated:.4f}")
         return exp_result
+
+    @staticmethod
+    def _pooled_fairness(df: pd.DataFrame, fold_results: List[FoldArtifacts]) -> Dict[str, Any]:
+        keys = ["id_student", "code_module", "code_presentation"]
+        attrs = [a for a in AUDIT_ATTRIBUTES if a in df.columns]
+        pooled = pd.concat([f.test_predictions for f in fold_results], ignore_index=True)
+        pooled = pooled.astype({"code_module": str, "code_presentation": str})
+        demo = df[keys + attrs].astype({"code_module": str, "code_presentation": str})
+        pooled = pooled.merge(demo, on=keys, how="left").rename(columns={"y_prob_calibrated": "y_prob"})
+        report = audit_pooled(pooled, attributes=attrs)
+        for res in report.values():
+            res["max_recall_disparity"] = res["recall_gap"]
+            res["max_fpr_disparity"] = res["fpr_gap"]
+            res["fairness_violation"] = res["flagged"]
+        return report
 
     def _train_and_evaluate_fold(
         self,

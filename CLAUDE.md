@@ -71,7 +71,7 @@ Run everything from the repo root: `pytest.ini` sets `pythonpath = .`, and the s
 ## Known facts that are easy to get wrong
 
 - **No champion model.** The four model families are within ~0.01–0.03 PR-AUC of each other. On the 2013→2014 holdout at week 12, logistic regression is best.
-- **Fairness was measured badly before.** The old fairness numbers come from fold 0 only, and the IMD "violation" is driven mainly by the n≈220 "Missing" IMD group. Re-measure on pooled out-of-fold predictions.
+- **Fairness was measured badly before.** The old fairness numbers come from fold 0 only. The pooled re-audit (`scripts/reaudit_fairness.py`, output `artifacts/review2/fairness_pooled.csv`) shows the deprivation-band (IMD) gap is real, and it is mainly **false alarms**. At week 12 on the 2014 holdout with full features (LR), students from the most deprived areas get FPR 0.67 against 0.34 for the least deprived. Random Forest has the smallest gaps. The runner now audits pooled out-of-fold predictions (`src/models/fairness_audit.py`).
 - **Checkpoints are shares of a course.** "Week 4/8/12" means about 11/22/33% of a 234–269-day course, not semester weeks.
 - **Scores assume instant marking.** Assessment-score features assume the score is known at submission.
 - **Archived numbers are not OULAD results.** Anything under `archive/` is superseded. Its numbers (0.8759, 0.268, 0.332) come from the Portuguese UCI data.

@@ -64,11 +64,18 @@ MANIFEST_EXP_B: List[str] = MANIFEST_EXP_A + MANIFEST_ASSESSMENT_DELTA
 MANIFEST_EXP_C: List[str] = MANIFEST_EXP_A + MANIFEST_VLE_DELTA
 MANIFEST_EXP_D: List[str] = MANIFEST_EXP_A + MANIFEST_ASSESSMENT_DELTA + MANIFEST_VLE_DELTA
 
+# 4. Experiment E: everything in D except protected / sensitive demographics.
+# Profile-only features (Exp A) score barely above the base rate, so this tests whether the
+# served model can drop attributes a student cannot change and that drive subgroup gaps.
+PROTECTED_ATTRIBUTES: frozenset[str] = frozenset({"gender", "region", "imd_band", "age_band", "disability"})
+MANIFEST_EXP_E: List[str] = [f for f in MANIFEST_EXP_D if f not in PROTECTED_ATTRIBUTES]
+
 FEATURE_MANIFESTS: Dict[str, List[str]] = {
     "exp_a_static": MANIFEST_EXP_A,
     "exp_b_static_assessment": MANIFEST_EXP_B,
     "exp_c_static_vle": MANIFEST_EXP_C,
     "exp_d_full": MANIFEST_EXP_D,
+    "exp_e_no_demographics": MANIFEST_EXP_E,
 }
 
 # Categorical columns requiring encoding / imputation
