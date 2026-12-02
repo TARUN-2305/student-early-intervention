@@ -32,3 +32,6 @@ frontend/dist/
 desktop.ini
 Thumbs.db
 ~$*
+
+# AWS run keys and state
+.aws-run/
