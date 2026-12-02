@@ -1,0 +1,77 @@
+Category,Artifact_Path,Description,Size_or_Shape,Verification_Status,Associated_Stage
+Raw Data,data/raw/uci_dropout/student_dropout.csv,"UCI Student Dropout dataset with 4,424 student records across 37 demographic, academic, and socio-economic attributes.","4,424 rows x 37 cols (512 KB)",VERIFIED,STG-03
+Raw Data,data/raw/uci_student_performance/student_mat.csv,UCI Student Performance (Math course) dataset used for Cortez & Silva (2008) replication and interim leakage testing.,395 rows x 33 cols (69 KB),VERIFIED,STG-02
+Raw Data,data/raw/uci_student_performance/student_por.csv,UCI Student Performance (Portuguese course) dataset for interim-grade leakage testing.,649 rows x 33 cols (69 KB),VERIFIED,STG-02
+Raw Data,data/raw/oulad/courses.csv,"OULAD courses table listing module codes, presentation codes, and module presentation lengths in days.",22 rows x 3 cols (526 bytes),VERIFIED,STG-07
+Raw Data,data/raw/oulad/studentInfo.csv,"OULAD student demographic and background records (gender, region, IMD band, age band, disability, final result).","32,593 rows x 12 cols (3.46 MB)",VERIFIED,STG-07
+Raw Data,data/raw/oulad/studentRegistration.csv,OULAD registration and unregistration dates for each student-module-presentation enrollment.,"32,593 rows x 5 cols (1.11 MB)",VERIFIED,STG-07
+Raw Data,data/raw/oulad/assessments.csv,"OULAD assessment definitions (TMA, CMA, Exam) with submission deadlines and score weights.",206 rows x 6 cols (8.2 KB),VERIFIED,STG-07
+Raw Data,data/raw/oulad/studentAssessment.csv,"OULAD student assessment submission records, dates of submission, and achieved scores.","173,912 rows x 5 cols (5.69 MB)",VERIFIED,STG-07
+Raw Data,data/raw/oulad/vle.csv,"OULAD virtual learning environment asset metadata (activity types, week of expected access).","6,364 rows x 6 cols (260 KB)",VERIFIED,STG-07
+Raw Data,data/raw/oulad/studentVle.csv,OULAD granular daily student clickstream logs across all VLE interaction activities.,"10,655,280 rows x 6 cols (453.8 MB)",VERIFIED,STG-07
+Raw Data,data/curated_kb.json,"Curated educational resource repository mapping academic topics to NPTEL, Khan Academy, and MIT OCW links.",2.7 KB (30 curated entries),VERIFIED,STG-06
+Processed Data,data/processed/oulad/oulad_checkpoint_week_4.parquet,"Leakage-safe Week 4 feature dataset containing 35 retrospective features (days <= 28) for 27,538 active students.","27,538 rows x 40 cols (1.15 MB)",VERIFIED,STG-08
+Processed Data,data/processed/oulad/oulad_checkpoint_week_4.csv,CSV export of Week 4 checkpoint slice for cross-platform and inspection compatibility.,"27,538 rows x 40 cols (6.55 MB)",VERIFIED,STG-08
+Processed Data,data/processed/oulad/oulad_checkpoint_week_8.parquet,"Leakage-safe Week 8 feature dataset containing 35 retrospective features (days <= 56) for 26,522 active students.","26,522 rows x 40 cols (1.20 MB)",VERIFIED,STG-08
+Processed Data,data/processed/oulad/oulad_checkpoint_week_8.csv,CSV export of Week 8 checkpoint slice.,"26,522 rows x 40 cols (6.47 MB)",VERIFIED,STG-08
+Processed Data,data/processed/oulad/oulad_checkpoint_week_12.parquet,"Leakage-safe Week 12 feature dataset containing 35 retrospective features (days <= 84) for 25,724 active students.","25,724 rows x 40 cols (1.18 MB)",VERIFIED,STG-08
+Processed Data,data/processed/oulad/oulad_checkpoint_week_12.csv,CSV export of Week 12 checkpoint slice.,"25,724 rows x 40 cols (6.37 MB)",VERIFIED,STG-08
+Source Code,src/data/temporal_pipeline.py,Pre-OULAD temporal slicing pipeline for UCI datasets separating enrollment from interim features.,4.1 KB,VERIFIED,STG-02
+Source Code,src/data/oulad_pipeline.py,Big-data streaming chunked ETL pipeline processing 10.65M clicks and producing point-in-time checkpoint parquets.,11.8 KB,VERIFIED,STG-08
+Source Code,src/models/baseline.py,Replication and leakage comparison module for Cortez & Silva (2008) on UCI Student Performance.,6.2 KB,VERIFIED,STG-02
+Source Code,src/models/train.py,"Model training engine for tabular model ladder (LogReg, RF, XGBoost, LightGBM) on UCI Dropout.",9.2 KB,VERIFIED,STG-03
+Source Code,src/models/calibration.py,Probability calibration module implementing Isotonic Regression and Platt scaling via CalibratedClassifierCV.,3.6 KB,VERIFIED,STG-03
+Source Code,src/models/thresholds.py,Cost-sensitive threshold optimizer minimizing expected misclassification cost under asymmetric penalty ratios.,3.4 KB,VERIFIED,STG-03
+Source Code,src/models/fairness.py,"Subgroup fairness auditor evaluating demographic parity, equal opportunity recall, and FPR disparities.",3.5 KB,VERIFIED,STG-03
+Source Code,src/models/oulad_manifests.py,"Feature manifests defining exact column partitions for Exp A, Exp B, Exp C, and Exp D across checkpoints.",2.3 KB,VERIFIED,STG-09
+Source Code,src/models/oulad_experiments.py,"Definitive experiment execution runner supporting Group 5-Fold CV, Persistent Cohort, and Temporal Holdout.",25.6 KB,VERIFIED,STG-09
+Source Code,src/explainability/shap_explainer.py,Local and global TreeSHAP attribution module computing Exact TreeSHAP values for tree ensembles.,3.8 KB,VERIFIED,STG-05
+Source Code,src/explainability/counterfactual.py,Constrained counterfactual optimizer pertubing strictly actionable features while hard-locking protected demographics.,4.2 KB,VERIFIED,STG-05
+Source Code,src/recommendations/recommender.py,Content-based educational resource matcher retrieving verified syllabus assets from curated_kb.json.,3.4 KB,VERIFIED,STG-06
+Source Code,src/app/main.py,FastAPI application providing cohort risk list endpoints and individual student diagnostic endpoints.,4.8 KB,VERIFIED,STG-04
+Source Code,src/app/service.py,"Inference service implementing ADR 09 runtime fallback (calibrated Random Forest fitted on 1,500 samples at startup).",5.1 KB,VERIFIED,STG-04
+Source Code,src/app/schemas.py,Pydantic data models for request and response validation.,2.9 KB,VERIFIED,STG-04
+Test Suite,tests/leakage/test_leakage.py,Unit and regression tests ensuring zero interim grade leakage in UCI pipelines and verifying synthetic mutation detection.,5 tests passing (3.5 KB),PASSING,STG-02
+Test Suite,tests/data/test_oulad_pipeline.py,"Pipeline integrity tests validating temporal event cutoffs, active cohort filters, and cumulative feature monotonicity.",6 tests passing (8.3 KB),PASSING,STG-08
+Test Suite,tests/models/test_oulad_preflight.py,"Pre-flight methodological assertions validating fold grouping by student, feature manifests, and leakage invariants.",11 tests passing (16.8 KB),PASSING,STG-09
+Experiment Bundle,colab/oulad_experiments.zip,"Self-contained Colab experiment execution bundle containing runner, manifests, configs, and pre-flight tests.",48.2 KB,VERIFIED,STG-10
+Experiment Bundle,artifacts/experiments/oulad_phase_b_results.zip,Verified Phase B experiment results bundle containing all 48 execution JSONs and master tables.,30.4 MB (SHA256: 2cdbc644b8cae363d2cfb991dbf4933f9c74103c8247e36ae0f1c5981b83bf33),SHA256_MATCHED,STG-13
+Experiment Bundle,artifacts/experiments/oulad_phase_c_results.zip,Verified Phase C experiment results bundle containing all 48 execution JSONs and master tables.,16.7 MB (SHA256: f6c53169792b0c24020a15e11035450a41a44b723f84953e488ea2bc51f7b5eb),SHA256_MATCHED,STG-15
+Master Results,configs/oulad_experiment_matrix.json,"Master experiment matrix defining all 144 configurations across checkpoints, feature sets, models, and protocols.",144 experiment configs (21.5 KB),VERIFIED,STG-09
+Master Results,artifacts/experiments/experiment_registry.json,Consolidated registry recording all 144 executed experiments with parameters and fold metrics.,144 executed entries (113.5 KB),VERIFIED,STG-16
+Master Results,artifacts/experiments/phase_a_master_results.csv,Consolidated results table for Phase A Dynamic Active Cohort Group 5-Fold CV.,48 rows x 21 cols (12.9 KB),VERIFIED,STG-12
+Master Results,artifacts/experiments/phase_b_master_results.csv,Consolidated results table for Phase B Persistent Cohort Sensitivity Analysis.,48 rows x 21 cols (7.3 KB),VERIFIED,STG-13
+Master Results,artifacts/experiments/phase_a_b_comparison.csv,Reconciliation dataset joining Phase A and Phase B to evaluate survivor attrition dynamics.,48 rows x 18 cols (22.8 KB),VERIFIED,STG-14
+Master Results,artifacts/experiments/phase_c_master_results.csv,Consolidated results table for Phase C Chronological Presentation Holdout.,48 rows x 21 cols (12.2 KB),VERIFIED,STG-15
+Master Results,artifacts/experiments/temporal_generalization_gap_table.csv,Temporal domain degradation analysis comparing Phase C out-of-domain performance to Phase A within-domain CV.,12 rows x 11 cols (6.2 KB),VERIFIED,STG-16
+Master Results,artifacts/experiments/oulad_three_phase_master.csv,"Exhaustive 144-experiment master dataset consolidating all Phase A, Phase B, and Phase C outcomes.",144 rows x 21 cols (25.4 KB),VERIFIED,STG-16
+Master Results,artifacts/experiments/final_synthesis_tables.json,Structured JSON containing all 10 paper-ready markdown synthesis tables for documentation generation.,10 structured tables (18.9 KB),VERIFIED,STG-16
+Publication Figure,artifacts/experiments/phase_ab_analysis/1_prauc_comparison_all_models.png,Visualization of PR-AUC comparison between Dynamic and Persistent cohorts across all 4 models.,PNG image (245 KB),VERIFIED,STG-14
+Publication Figure,artifacts/experiments/phase_ab_analysis/2_divergence_by_checkpoint.png,Visualization of population size divergence and metric delta convergence from W4 to W12.,PNG image (210 KB),VERIFIED,STG-14
+Publication Figure,artifacts/experiments/phase_ab_analysis/3_feature_modality_impact.png,Comparison of feature set trajectories across Phase A and Phase B.,PNG image (235 KB),VERIFIED,STG-14
+Publication Figure,artifacts/experiments/phase_ab_analysis/4_brier_calibration_comparison.png,Brier score calibration comparison between Phase A and Phase B.,PNG image (220 KB),VERIFIED,STG-14
+Publication Figure,artifacts/experiments/phase_ab_analysis/5_subgroup_fairness_comparison.png,Subgroup fairness recall disparity comparison between Phase A and Phase B.,PNG image (250 KB),VERIFIED,STG-14
+Publication Figure,artifacts/experiments/final_analysis/1_three_phase_exp_d_longitudinal_prauc.png,"Head-to-head longitudinal PR-AUC trajectory of Exp D Full across Phase A, Phase B, and Phase C.",PNG image (280 KB),VERIFIED,STG-16
+Publication Figure,artifacts/experiments/final_analysis/2_temporal_generalization_gap_exp_d.png,Temporal generalization gap under 2013 -> 2014 presentation shift across models.,PNG image (260 KB),VERIFIED,STG-16
+Publication Figure,artifacts/experiments/final_analysis/3_phase_c_feature_modality_progression.png,Modality progression under future presentation holdout (Random Forest).,PNG image (275 KB),VERIFIED,STG-16
+Publication Figure,artifacts/experiments/final_analysis/4_model_architecture_temporal_holdout.png,Model architecture comparison in Phase C temporal holdout.,PNG image (270 KB),VERIFIED,STG-16
+Publication Figure,artifacts/experiments/final_analysis/5_all_vs_novel_students_week12.png,Novel-student sensitivity audit at Week 12 comparing all test students vs novel 2014 learners.,PNG image (265 KB),VERIFIED,STG-16
+Publication Figure,artifacts/experiments/final_analysis/6_calibration_brier_three_phases.png,Calibrated Brier score trajectories across all three phases.,PNG image (255 KB),VERIFIED,STG-16
+Publication Figure,artifacts/experiments/final_analysis/7_subgroup_fairness_three_phases.png,"Subgroup recall disparities across Gender, Disability, IMD, and Age across all three phases.",PNG image (290 KB),VERIFIED,STG-16
+Documentation,AGENTS.md,"Operating model, project boundaries, and mandatory architectural invariants for autonomous agents.",137 lines (5.2 KB),VERIFIED,STG-01
+Documentation,docs/PROJECT_CONTEXT.md,"Historical context, institutional problem definition, and research mission framing.",10.9 KB,VERIFIED,STG-01
+Documentation,docs/DECISIONS.md,Architectural Decision Records (ADRs 01 to 11) documenting key system decisions and rationale.,152 lines (11.3 KB),VERIFIED,STG-04
+Documentation,docs/CURRENT_STATE.md,"Repository baseline documenting verified datasets, early benchmarks, and serving tiers.",149 lines (10.5 KB),VERIFIED,STG-04
+Documentation,docs/RISKS.md,"Project risk matrix documenting technical, legal, and educational risks (R-01 to R-11).",7.7 KB,VERIFIED,STG-01
+Documentation,docs/EXPERIMENT_PROTOCOL.md,"Frozen research protocol governing OULAD longitudinal experiment matrices, models, and metrics.",17.9 KB,VERIFIED,STG-09
+Documentation,docs/OULAD_PIPELINE_DESIGN.md,ETL pipeline design specification for chunked streaming of OULAD relational tables.,13.6 KB,VERIFIED,STG-07
+Documentation,docs/OULAD_FEATURE_CATALOG.md,"Complete feature dictionary defining all 35 features across Exp A, Exp B, Exp C, and Exp D.",9.5 KB,VERIFIED,STG-07
+Documentation,artifacts/experiments/PHASE_A_PRIMARY_RESULTS_REPORT.md,Comprehensive research report on Phase A Dynamic Active Cohort Group 5-Fold CV.,26.2 KB,VERIFIED,STG-12
+Documentation,artifacts/experiments/PHASE_A_B_SENSITIVITY_REPORT.md,Formal research report reconciling Phase A Dynamic vs Phase B Persistent cohorts.,21.5 KB,VERIFIED,STG-14
+Documentation,artifacts/experiments/PHASE_C_TEMPORAL_HOLDOUT_REPORT.md,Comprehensive research report on Phase C Chronological Presentation Holdout.,17.9 KB,VERIFIED,STG-15
+Documentation,artifacts/experiments/FINAL_OULAD_RESEARCH_SYNTHESIS.md,Definitive 144-experiment empirical synthesis and research paper draft.,35.9 KB,VERIFIED,STG-16
+Documentation,artifacts/reports/PROJECT_TIMELINE.csv,Chronological stage-by-stage record of project evolution from inception to current state.,17 stages,VERIFIED,STG-17
+Documentation,artifacts/reports/PROJECT_ARTIFACT_INVENTORY.csv,"Exhaustive repository artifact inventory cataloging data, code, tests, models, and reports.",54 artifacts,VERIFIED,STG-17
+Documentation,artifacts/reports/PROJECT_STATUS_SUMMARY.md,Executive summary dashboard documenting verified milestones and production roadmap.,Markdown dashboard,VERIFIED,STG-17
+Documentation,artifacts/reports/MASTER_PROJECT_PROGRESS_REPORT.md,Definitive comprehensive progress monograph documenting the entire project evolution.,Comprehensive Monograph,VERIFIED,STG-17
+Documentation,artifacts/reports/MASTER_PROJECT_PROGRESS_REPORT.html,Publication-grade styled HTML version of the master progress monograph for mentor review.,Styled HTML Document,VERIFIED,STG-17

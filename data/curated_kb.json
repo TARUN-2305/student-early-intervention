@@ -1,0 +1,62 @@
+[
+  {
+    "resource_id": "NPTEL-CS201-W01",
+    "course_id": "CS201",
+    "topic_tags": ["arrays", "pointers", "memory", "basics"],
+    "title": "NPTEL Programming, Data Structures and Algorithms in Python - Arrays & Memory",
+    "resource_type": "nptel_video",
+    "url": "https://nptel.ac.in/courses/106106145",
+    "difficulty": "foundational",
+    "description": "Essential review of memory models, contiguous arrays, and time complexity."
+  },
+  {
+    "resource_id": "NPTEL-CS201-W02",
+    "course_id": "CS201",
+    "topic_tags": ["linked_lists", "pointers", "dynamic_memory", "evaluations", "approved"],
+    "title": "NPTEL: Data Structures - Singly, Doubly and Circular Linked Lists",
+    "resource_type": "nptel_video",
+    "url": "https://nptel.ac.in/courses/106102064",
+    "difficulty": "intermediate",
+    "description": "Comprehensive explanation of pointer manipulations and node allocations."
+  },
+  {
+    "resource_id": "NPTEL-CS201-W03",
+    "course_id": "CS201",
+    "topic_tags": ["stacks", "queues", "recursion", "approved"],
+    "title": "NPTEL: Stacks, Queues and Recursion Stack Frames",
+    "resource_type": "nptel_video",
+    "url": "https://nptel.ac.in/courses/106102064",
+    "difficulty": "intermediate",
+    "description": "Core data structure primitives used extensively in midterm evaluations."
+  },
+  {
+    "resource_id": "NOTES-CS201-U1",
+    "course_id": "CS201",
+    "topic_tags": ["attendance", "basics", "revision", "evaluations"],
+    "title": "Department Lecture Notes: Unit 1 Foundations & Review Exercises",
+    "resource_type": "lecture_notes",
+    "url": "https://rvce.edu.in/aiml-curriculum",
+    "difficulty": "foundational",
+    "description": "Compact chapter review notes prepared for Internal Assessment 1 revision."
+  },
+  {
+    "resource_id": "PRACTICE-CS201-IA1",
+    "course_id": "CS201",
+    "topic_tags": ["practice_set", "evaluations", "approved", "grade"],
+    "title": "Previous 3-Year IA1 Question Bank with Step-by-Step Solutions",
+    "resource_type": "practice_set",
+    "url": "https://rvce.edu.in/aiml-question-bank",
+    "difficulty": "intermediate",
+    "description": "Targeted problem sets for students preparing to clear midterm thresholds."
+  },
+  {
+    "resource_id": "GEN-MENTOR-CONSULT",
+    "course_id": "ALL",
+    "topic_tags": ["general", "attendance", "tuition", "advisory", "debtor"],
+    "title": "Academic Advisor Office Hours & Financial Aid / Fee Support Cell",
+    "resource_type": "institutional_service",
+    "url": "https://rvce.edu.in/student-support",
+    "difficulty": "foundational",
+    "description": "Direct one-on-one mentor appointment for academic planning and institutional support."
+  }
+]

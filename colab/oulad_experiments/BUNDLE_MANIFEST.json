@@ -1,0 +1,123 @@
+{
+  "bundle_name": "oulad_experiments_colab.zip",
+  "bundle_sha256": "bba7f7decb25940fbdd470c7d58dd8d2b71d4e7d6b006f528d853864f0aa807b",
+  "bundle_size_bytes": 3078127,
+  "total_files": 23,
+  "files": [
+    {
+      "path": "src/data/oulad_pipeline.py",
+      "sha256": "45c1bae475da9dee19b30dc1d28820b05f250ed2054a613044fb710bfcadadf0",
+      "size_bytes": 23293
+    },
+    {
+      "path": "src/data/temporal_pipeline.py",
+      "sha256": "83926e34ef0419a0548b842ad40a99be86ee88e2ce3ddaa9cfddcaf9cb672216",
+      "size_bytes": 5900
+    },
+    {
+      "path": "src/models/oulad_manifests.py",
+      "sha256": "7608ec07f8dddad735da7d7a200250b313ebcd5c705f9f832fa8f2a4e75c98ce",
+      "size_bytes": 2943
+    },
+    {
+      "path": "src/models/oulad_experiments.py",
+      "sha256": "b17f032982fa94b6a129e4def91dd5c4d1a8413e20baad4d514851a5fadf3f8e",
+      "size_bytes": 28228
+    },
+    {
+      "path": "src/models/thresholds.py",
+      "sha256": "121a5f70764166becc03ebcafd82319a41e4660ce398a924f03e2f60a4f3d824",
+      "size_bytes": 3413
+    },
+    {
+      "path": "src/models/calibration.py",
+      "sha256": "54a0134f55bcc150fc555646d53ea862da30ed89482ab47958eadac4bb69d0a6",
+      "size_bytes": 3635
+    },
+    {
+      "path": "src/models/fairness.py",
+      "sha256": "d2ccb0e6ee22649f792219154cb702f7c5be9fc8eba930d9e209184a5466f71c",
+      "size_bytes": 3323
+    },
+    {
+      "path": "src/utils/config.py",
+      "sha256": "4e395ca172b6cc32ec1224c96ee507f063c326a82f3340e0905caeaff949dafa",
+      "size_bytes": 1567
+    },
+    {
+      "path": "src/utils/logging.py",
+      "sha256": "1e97d88a84659a7c277c910a3a752a7ffb8d3c1fb43bf3b1f6ac2960d91a3bee",
+      "size_bytes": 871
+    },
+    {
+      "path": "src/utils/exceptions.py",
+      "sha256": "6256727582548a093637dcf5b040b3d25d1b87f2c6e393904a16ee25e96831d7",
+      "size_bytes": 918
+    },
+    {
+      "path": "data/processed/oulad/oulad_checkpoint_week_4.parquet",
+      "sha256": "5d194adc036802f4c15fa080a502393f03127917a01dc8afa199e113c7c3168a",
+      "size_bytes": 1148624
+    },
+    {
+      "path": "data/processed/oulad/oulad_checkpoint_week_8.parquet",
+      "sha256": "0361b4b344fc917a26d40c18a0f242804563b4fe5d30a7392d7b92d3f28320be",
+      "size_bytes": 1201512
+    },
+    {
+      "path": "data/processed/oulad/oulad_checkpoint_week_12.parquet",
+      "sha256": "033f06af4b420b8d81322a6de6c298f69945cbbeaa82f505533622ba75966e7e",
+      "size_bytes": 1184940
+    },
+    {
+      "path": "configs/oulad_experiment_matrix.json",
+      "sha256": "7ab4634a7fd4fcc27f0b8621065dbf4ba6d55b38e17422f7cfb39a3506b615e4",
+      "size_bytes": 48895
+    },
+    {
+      "path": "colab/oulad_experiments/colab_experiment.ipynb",
+      "sha256": "1f56cee67cd125adda4a5de3acbba42f320f1b775b875631d85e637f8d2d0efd",
+      "size_bytes": 6681
+    },
+    {
+      "path": "colab/oulad_experiments/run_job.py",
+      "sha256": "7be279cbabb658d8bee6e31f6ae8d5b357d5519dcb07a081f18386141cd66879",
+      "size_bytes": 7423
+    },
+    {
+      "path": "colab/oulad_experiments/verify_bundle.py",
+      "sha256": "a517d0dc60596ee06ef3fe2cc5bbc69486d723d14e80888891317cd21454452b",
+      "size_bytes": 9174
+    },
+    {
+      "path": "colab/oulad_experiments/requirements_colab.txt",
+      "sha256": "55fea7b60692a3e8bd333985d03509e35a659608ae1b8a1b900d55e1ecc0f2eb",
+      "size_bytes": 170
+    },
+    {
+      "path": "colab/oulad_experiments/README_COLAB.md",
+      "sha256": "a6af9b92e0d395e0296729221ad504332360012e7564a1cb9580f235464d63f2",
+      "size_bytes": 4226
+    },
+    {
+      "path": "tests/models/test_oulad_preflight.py",
+      "sha256": "db755c372483b3fe69e689e30fe2ffbb9cb27cbaa7e7c6dfab0f348819b416e5",
+      "size_bytes": 16794
+    },
+    {
+      "path": "tests/data/test_oulad_pipeline.py",
+      "sha256": "13a52a5fe559e35c36e0d966fe707f33f4660dee58c94b59eba44458c02ad6f2",
+      "size_bytes": 8337
+    },
+    {
+      "path": "docs/EXPERIMENT_PROTOCOL.md",
+      "sha256": "f4125ba293bb1a93a4f53b0bcab9689d0a362e64b13eab2f2c57a8199a7906fd",
+      "size_bytes": 17883
+    },
+    {
+      "path": "docs/OULAD_FEATURE_CATALOG.md",
+      "sha256": "4a61cec574ce0b386c747312aff59158980768bbd34e5acc05ed79a3de1cfeb1",
+      "size_bytes": 9519
+    }
+  ]
+}

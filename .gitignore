@@ -1,0 +1,34 @@
+# Environments and secrets
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Large or regenerable data (rebuild with src/data/oulad_pipeline.py)
+data/raw/
+data/processed/
+*.zip
+artifacts/experiments/**/test_predictions.csv
+
+# App runtime
+*.db
+*.sqlite3
+logs/
+emissions.csv
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Local tool state
+.claude/settings.local.json
+desktop.ini
+Thumbs.db
+~$*
