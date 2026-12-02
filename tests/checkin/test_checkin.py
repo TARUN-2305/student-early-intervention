@@ -1,0 +1,61 @@
+"""Check-in engine tests with a fake LLM (no network)."""
+
+from src.checkin import safety
+from src.checkin.blueprint import plan_domains
+from src.checkin.grounding import ground_quote, quote_in
+from src.checkin.llm import FakeProvider, LLMError
+from src.checkin.session import CheckinEngine, CheckinState
+
+DRIVERS = [{"feature": "assessment_submission_rate", "direction": "raises", "share": 0.4},
+           {"feature": "days_since_last_activity", "direction": "raises", "share": 0.2}]
+FEATURES = {"assessments_due_count": 2, "assessments_submitted_count": 1, "days_since_last_activity": 18,
+            "active_days": 9, "activity_trend_ratio": 0.4}
+
+
+def responder(purpose, system, user):
+    if purpose == "safety":
+        return {"risk": "none", "reason": ""}
+    return {"covered": True, "summary": "The student described their week.", "evidence_quote": "made up words here",
+            "needs_followup": False, "followup_question": ""}
+
+
+def _run(engine, answer="I study in the evenings after my part-time job, usually two hours."):
+    state = engine.start(student_key="BBB-2014J-1", checkpoint="week_8", drivers=DRIVERS, features=FEATURES)
+    while state.status == "active":
+        engine.answer(state, answer)
+    return state
+
+
+def test_seeding_puts_flagged_areas_first_and_support_last():
+    plan = plan_domains(DRIVERS, seeded=True)
+    assert plan[0] == "workload" and plan[-1] == "support" and plan[0] != "wellbeing"
+    assert plan_domains(DRIVERS, seeded=False)[0] == "routine"
+
+
+def test_session_completes_within_turn_limit_and_quotes_are_verbatim():
+    state = _run(CheckinEngine(FakeProvider(responder), max_questions=12))
+    assert state.status == "completed" and state.questions_asked <= 12
+    answers = state.student_turns()
+    for a in state.assessments:
+        assert quote_in(a.quote, answers[a.turn])  # invented quote replaced by a real sentence
+
+
+def test_safety_rule_stops_session():
+    engine = CheckinEngine(FakeProvider(responder))
+    state = engine.start(student_key="k", checkpoint="week_8", drivers=DRIVERS, features=FEATURES)
+    engine.answer(state, "Honestly I don't want to live anymore.")
+    assert state.status == "stopped_safety" and "14416" in state.turns[-1].text
+    assert not safety.check_rules("I need to cut myself some slack this week").triggered
+
+
+def test_llm_failure_falls_back_to_templates():
+    def broken(*_):
+        raise LLMError("down")
+    state = _run(CheckinEngine(FakeProvider(broken)))
+    assert state.status == "completed" and state.llm_failures > 0
+
+
+def test_state_round_trip_and_grounding_helper():
+    state = _run(CheckinEngine(None, max_questions=6))
+    assert CheckinState.from_dict(state.to_dict()).to_dict() == state.to_dict()
+    assert ground_quote("not said", "I work nights. Deadlines pile up fast.", "deadlines") == "Deadlines pile up fast."
