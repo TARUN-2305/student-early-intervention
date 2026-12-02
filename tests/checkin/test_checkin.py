@@ -48,6 +48,25 @@ def test_safety_rule_stops_session():
     assert not safety.check_rules("I need to cut myself some slack this week").triggered
 
 
+def test_llm_screen_stops_on_clear_only_by_default_and_rules_catch_indirect_phrasing():
+    def screen(level):
+        def r(purpose, system, user):
+            return {"risk": level, "reason": "test"} if purpose == "safety" else responder(purpose, system, user)
+        return FakeProvider(r)
+
+    for level, trigger, stops in (("possible", "clear", False), ("clear", "clear", True), ("possible", "possible", True)):
+        engine = CheckinEngine(screen(level), safety_trigger=trigger)
+        state = engine.start(student_key="k", checkpoint="week_8", drivers=DRIVERS, features=FEATURES)
+        engine.answer(state, "I am behind on everything this month.")
+        assert (state.status == "stopped_safety") is stops
+        assert state.turns[1].meta["safety_level"] == level
+    for text in ("Everyone would be better off without me.", "I keep thinking about taking all my pills.",
+                 "I'm scared to go home most nights.", "What is the point of being alive?"):
+        assert safety.check_rules(text).triggered, text
+    for text in ("I don't see the point of this module.", "I take my tablets for hay fever."):
+        assert not safety.check_rules(text).triggered, text
+
+
 def test_llm_failure_falls_back_to_templates():
     def broken(*_):
         raise LLMError("down")

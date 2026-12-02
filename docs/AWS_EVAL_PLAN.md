@@ -41,7 +41,8 @@ The personas are synthetic, so no real student data leaves the laptop. Groq stay
 
 ## Before run day
 
-1. **You sign in:** run `aws login` in your terminal. The CLI session has expired, and Claude does not handle sign-in.
+1. **You sign in:** run `& "C:\Program Files\Amazon\AWSCLIV2\aws.exe" login` in your terminal. The CLI session has expired, and Claude does not handle sign-in.
+   - Use the full path: an older pip-installed AWS CLI v1 (`Python313\Scripts\aws.cmd`) comes first on PATH and has no `login` command. CLI v2 (2.37.4) is installed in Program Files. Claude's AWS commands use the v2 path too.
 2. **GPU quota check.** New accounts often have **0 vCPUs** for "Running On-Demand G and VT instances"; we need at least 4.
    - After you sign in, Claude checks it with `aws service-quotas get-service-quota --service-code ec2 --quota-code L-DB2E81BA`.
    - If it is 0, request an increase **the same day**, because approval can take hours to days.

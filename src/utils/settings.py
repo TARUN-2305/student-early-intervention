@@ -39,6 +39,8 @@ class Settings(BaseSettings):
     checkin_max_questions: int = 12
     checkin_max_probes_per_domain: int = 1
     checkin_llm_safety: bool = True
+    checkin_safety_trigger: Literal["clear", "possible"] = "clear"  # LLM verdict that stops a check-in
+    report_ai_summaries: bool = False  # free-form AI narrative cannot be grounded; evaluation only
 
     # Storage
     db_path: Path = ROOT / "data" / "checkins.db"

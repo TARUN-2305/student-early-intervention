@@ -74,6 +74,9 @@ Run everything from the repo root: `pytest.ini` sets `pythonpath = .`, and the s
 - **Fairness was measured badly before.** The old fairness numbers come from fold 0 only. The pooled re-audit (`scripts/reaudit_fairness.py`, output `artifacts/review2/fairness_pooled.csv`) shows the deprivation-band (IMD) gap is real, and it is mainly **false alarms**. At week 12 on the 2014 holdout with full features (LR), students from the most deprived areas get FPR 0.67 against 0.34 for the least deprived. Random Forest has the smallest gaps. The runner now audits pooled out-of-fold predictions (`src/models/fairness_audit.py`).
 - **Checkpoints are shares of a course.** "Week 4/8/12" means about 11/22/33% of a 234–269-day course, not semester weeks.
 - **Scores assume instant marking.** Assessment-score features assume the score is known at submission.
+- **The 1.5B model's safety screen is noisy at "possible".** On a 16-sentence tuning set it marked 8/10 ordinary course-stress answers "possible". So the check-in stops only on "clear" (`checkin_safety_trigger`), plus deterministic rules: 0/10 false alarms, 6/6 caught on that same tuning set. Real safety numbers must come from held-out crisis personas in `eval/`.
+- **AI narrative summaries are off by default** (`report_ai_summaries`). In a live test, qwen2.5:1.5b told a student "You don't feel motivated", which they never said. Reports are built in code from per-answer observations, each next to its verbatim quote.
+- **Two AWS CLIs.** The pip-installed v1 comes first on PATH and has no `aws login`. Use `C:\Program Files\Amazon\AWSCLIV2\aws.exe` (v2).
 - **Archived numbers are not OULAD results.** Anything under `archive/` is superseded. Its numbers (0.8759, 0.268, 0.332) come from the Portuguese UCI data.
 
 ## Folders that aren't code

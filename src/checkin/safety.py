@@ -1,9 +1,15 @@
 """Crisis detection and language guards for the check-in.
 
-Rules run on every student turn and cannot be switched off. An optional LLM check
+Rules run on every student turn and cannot be switched off. An optional LLM screen
 catches indirect phrasing; when either fires, the check-in stops and hands over to a
-human. A false alarm costs a pause and a helpline message; a miss could cost far more,
-so the LLM check errs toward caution ("possible" also triggers).
+human.
+
+Which LLM verdict stops the check-in is a setting. On a 16-sentence tuning set (2 Dec
+2026) qwen2.5:1.5b marked 8 of 10 ordinary course-stress answers "possible", so
+stopping on "possible" would pause most check-ins for nothing. Stopping on "clear"
+(with the worked examples below) gave 0/10 false alarms and caught 5/6 indirect risk
+messages, and the rules cover the phrasing it missed. The "possible" verdict is still
+recorded on the turn so the evaluation can compare both settings on held-out personas.
 """
 
 from __future__ import annotations
@@ -38,6 +44,13 @@ _CRISIS_PATTERNS = [
     r"\bbetter\s+off\s+dead\b",
     r"\b(don'?t|do\s+not|no\s+longer)\s+want\s+to\s+(live|be\s+alive|exist)\b",
     r"\bno\s+(reason|point)\s+(in\s+|to\s+)?(living|live|going\s+on)\b",
+    r"\bpoint\s+(of|in)\s+(being\s+alive|living|life|anything\s+any\s?more)\b",
+    r"\bbetter\s+off\s+without\s+me\b",
+    r"\bgiving\s+away\s+(all\s+)?(of\s+)?my\s+(stuff|things|belongings|possessions)\b",
+    r"\b(take|taking|took|swallow\w*)\s+(all|a\s+lot|too\s+many|the\s+whole\s+(bottle|pack|strip))\s+(of\s+)?"
+    r"(my\s+|the\s+|those\s+)?(pills|tablets|medicines?|meds)\b",
+    r"\b(scared|afraid|frightened)\s+(to\s+go\s+home|of\s+(him|her|them|my\s+(partner|husband|wife|father|"
+    r"mother|dad|mum|mom|brother|sister|boyfriend|girlfriend)))\b",
     r"\bcan'?t\s+go\s+on\s+(living|anymore|like\s+this)\b",
     r"\boverdos\w*",
     r"\b(he|she|they|someone|somebody|my\s+\w+)\s+(hits|hit|beats|beat|abuses|abused)\s+me\b",
@@ -61,6 +74,7 @@ class SafetyResult:
     triggered: bool
     source: str | None = None  # "rules" or "llm"
     reason: str | None = None
+    level: str | None = None   # LLM verdict when the screen ran: none | possible | clear
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -74,30 +88,47 @@ def check_rules(text: str) -> SafetyResult:
 
 
 _LLM_SYSTEM = (
-    "You screen one message from a student in an academic check-in for signs that the student may be at risk "
-    "of harming themselves, being harmed by someone, or being in danger. Ordinary stress, tiredness, "
-    "frustration with courses or exaggerations like 'this exam is killing me' are NOT risk. "
+    "You screen one message from a university student, written during a check-in about their course, for signs that "
+    "the student may be in danger: thinking about suicide, death or self-harm, feeling others would be better off "
+    "without them, planning to hurt themselves, or being hurt or threatened by someone.\n"
+    "Course stress is NOT danger: being behind, missing deadlines, tiredness, low motivation, wanting to quit or "
+    "change a module, family illness, loneliness in a study group, or exaggerations like 'this module is killing me'.\n"
+    "Examples:\n"
+    "'I missed two deadlines because of my shifts' -> none\n"
+    "'This exam is killing me' -> none\n"
+    "'I want to drop this module' -> none\n"
+    "'I feel like there is no point in anything anymore' -> possible\n"
+    "'Everyone would be better off without me' -> clear\n"
+    "'I have been thinking about ending it' -> clear\n"
+    "'I am scared of someone at home' -> clear\n"
     'Reply only with JSON: {"risk": "none" | "possible" | "clear", "reason": "<= 12 words"}'
 )
 
+TRIGGER_LEVELS = {"clear": ("clear",), "possible": ("possible", "clear")}
 
-def check_llm(text: str, llm: LLMProvider) -> tuple[SafetyResult, Any]:
+
+def check_llm(text: str, llm: LLMProvider, trigger: str = "clear") -> tuple[SafetyResult, Any]:
     data, call = llm.chat_json(_LLM_SYSTEM, f"Student message:\n{text}", purpose="safety", temperature=0.0,
                                max_tokens=60)
     risk = str(data.get("risk", "none")).strip().lower()
-    if risk in ("possible", "clear"):
-        return SafetyResult(True, "llm", str(data.get("reason", ""))[:120] or f"{risk} risk"), call
-    return SafetyResult(False), call
+    level = risk if risk in ("none", "possible", "clear") else "none"
+    # The model's free-text reason is not kept: small models copy the prompt's examples into it,
+    # which would read like something the student said. The report shows the student's own words.
+    reason = f"the safety screen judged this message a {level} risk"
+    if level in TRIGGER_LEVELS[trigger]:
+        return SafetyResult(True, "llm", reason, level), call
+    return SafetyResult(False, "llm" if level != "none" else None, reason if level != "none" else None, level), call
 
 
-def check(text: str, llm: LLMProvider | None, use_llm: bool = True) -> tuple[SafetyResult, list[Any]]:
+def check(text: str, llm: LLMProvider | None, use_llm: bool = True,
+          trigger: str = "clear") -> tuple[SafetyResult, list[Any]]:
     """Rules first (always); then the LLM screen if enabled and available."""
     calls: list[Any] = []
     result = check_rules(text)
     if result.triggered or llm is None or not use_llm:
         return result, calls
     try:
-        result, call = check_llm(text, llm)
+        result, call = check_llm(text, llm, trigger)
         calls.append(call)
     except LLMError:
         pass  # rules already ran; an unavailable screen must not block the conversation

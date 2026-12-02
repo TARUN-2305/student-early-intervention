@@ -59,6 +59,9 @@ class Assessment:
     declined: bool
     summary: str
     quote: str
+    concern: str = "unknown"        # none | some | clear | unknown (how much this area seems to make study harder)
+    concern_source: str = "none"    # llm | keywords | none
+    quote_source: str = "none"      # model (verbatim) | substituted (model quote was not verbatim) | sentence | none
 
 
 @dataclass
@@ -120,18 +123,32 @@ Return JSON with exactly these keys:
 - "covered": true if the answer tells us something about this area, else false
 - "summary": one sentence (max 25 words), third person, only what the student actually said
 - "evidence_quote": copy 3 to 25 consecutive words EXACTLY from the student's answer that support the summary
+- "concern": how much this area seems to be making the course harder for the student, judged only from what they said: "none", "some" or "clear"
 - "needs_followup": true only if one gentle follow-up would clearly help understand the student's situation
 - "followup_question": if needs_followup, ONE short, open, kind question (no "why did you", no advice), else ""
 """
 
+_CONCERNS = ("none", "some", "clear")
+
+# Template-mode fallback only: a crude word list, used when no LLM answer is available.
+_DIFFICULTY_RE = re.compile(
+    r"\b(hard|harder|difficult|struggl\w*|behind|stress\w*|overwhelm\w*|anxious|worr\w*|tired|exhaust\w*|"
+    r"confus\w*|lost|stuck|can'?t|cannot|no time|too (much|many)|late|miss(ed|ing)|fail\w*|alone|lonely|"
+    r"unmotivated|bored|pointless|sick|ill|pressure)\b",
+    re.IGNORECASE,
+)
+
 
 class CheckinEngine:
     def __init__(self, llm: LLMProvider | None, max_questions: int = 12, max_probes: int = 1,
-                 use_llm_safety: bool = True):
+                 use_llm_safety: bool = True, safety_trigger: str = "clear"):
+        if safety_trigger not in safety.TRIGGER_LEVELS:
+            raise ValueError(f"safety_trigger must be one of {sorted(safety.TRIGGER_LEVELS)}")
         self.llm = llm
         self.max_questions = max_questions
         self.max_probes = max_probes
         self.use_llm_safety = use_llm_safety
+        self.safety_trigger = safety_trigger
 
     # ------------------------------------------------------------------ public API
     def start(self, *, student_key: str, checkpoint: str, drivers: list[dict[str, Any]],
@@ -160,8 +177,10 @@ class CheckinEngine:
         domain_id = state.current_domain
         student_turn = self._add(state, "student", text, "answer", domain_id, source=source, meta=meta or {})
 
-        result, calls = safety.check(text, self.llm, use_llm=self.use_llm_safety)
+        result, calls = safety.check(text, self.llm, use_llm=self.use_llm_safety, trigger=self.safety_trigger)
         self._record_calls(state, calls)
+        if result.level is not None:
+            student_turn.meta["safety_level"] = result.level  # kept for evaluation, never shown to the student
         if result.triggered:
             state.status = "stopped_safety"
             state.safety = {**result.to_dict(), "turn": student_turn.index}
@@ -216,7 +235,8 @@ class CheckinEngine:
         domain = DOMAIN_BY_ID[domain_id]
         declined = bool(_DECLINE_RE.search(answer)) and len(answer.split()) <= 12
         if declined:
-            return Assessment(domain_id, turn_index, False, True, "The student preferred not to discuss this.", ""), None
+            return Assessment(domain_id, turn_index, False, True, "The student preferred not to discuss this.", "",
+                              concern="unknown", concern_source="none", quote_source="none"), None
 
         short = len(answer.split()) < 5
         data: dict[str, Any] = {}
@@ -236,8 +256,20 @@ class CheckinEngine:
         summary = str(data.get("summary") or "").strip()
         if not summary or safety.has_diagnostic_language(summary) or len(summary.split()) > 40:
             summary = f"In their words: \"{' '.join(answer.split()[:25])}{'...' if len(answer.split()) > 25 else ''}\""
-        quote = ground_quote(str(data.get("evidence_quote") or ""), answer, hint=summary)
+        model_quote = str(data.get("evidence_quote") or "").strip()
+        quote = ground_quote(model_quote, answer, hint=summary)
+        if model_quote:
+            quote_source = "model" if quote == model_quote else "substituted"
+        else:
+            quote_source = "sentence"
         covered = bool(data.get("covered", not short)) if data else not short
+
+        concern = str(data.get("concern") or "").strip().lower()
+        if concern in _CONCERNS:
+            concern_source = "llm"
+        else:
+            concern = "some" if _DIFFICULTY_RE.search(answer) else "none"
+            concern_source = "keywords"
 
         followup: str | None = None
         if state.adaptive:
@@ -248,7 +280,8 @@ class CheckinEngine:
                     followup = candidate
                 else:
                     followup = self._template_probe(state, domain_id)
-        return Assessment(domain_id, turn_index, covered, False, summary, quote), followup
+        return Assessment(domain_id, turn_index, covered, False, summary, quote, concern=concern,
+                          concern_source=concern_source, quote_source=quote_source), followup
 
     @staticmethod
     def _acceptable_question(q: str) -> bool:
