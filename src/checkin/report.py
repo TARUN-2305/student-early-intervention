@@ -56,14 +56,14 @@ STUDENT_STEPS_DEFAULT = (
 SUPPORT_FOOTER = (f"Your mentor is there to help with any of this. If things ever feel like too much, "
                   f"{safety.HELPLINE_NAME.split(' (')[0]} is free and open 24x7: call {safety.HELPLINE_NUMBERS[0]}.")
 
-URGENT_ACTION = (f"Contact the student today, in person or by phone. Share {safety.HELPLINE_NAME} "
-                 f"({safety.HELPLINE_NUMBERS[0]} or {safety.HELPLINE_NUMBERS[1]}). If anyone may be in immediate "
+URGENT_ACTION = (f"Contact the student today, in person or by phone. Share {safety.HELPLINE_NAME}: "
+                 f"{safety.HELPLINE_NUMBERS[0]} or {safety.HELPLINE_NUMBERS[1]}. If anyone may be in immediate "
                  f"danger, call {safety.EMERGENCY_NUMBER}. Follow the university's safeguarding procedure.")
 
 NOTES = (
     "This check-in does not change the risk estimate. The model never sees these answers.",
     "Observations are the student's own account, not an assessment of their health.",
-    "Every quote below was checked word for word against the transcript.",
+    "Every quote in this report was checked word for word against the transcript.",
 )
 
 

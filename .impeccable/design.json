@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T18:58:50+05:30",
+  "title": "Design System: Early-Warning & Check-in",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Chart White",
+        "canonical": "#fafaf7",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242422",
+          "#40403d",
+          "#5e5e5b",
+          "#7d7d7b",
+          "#9e9e9c",
+          "#c4c4c2",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Clean Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Carbon",
+        "canonical": "#16181d",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222429",
+          "#3d4045",
+          "#5b5d64",
+          "#7a7d84",
+          "#9c9ea5",
+          "#c2c4c9",
+          "#eeeef0"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "#474a43",
+        "tonalRamp": [
+          "#0a0c09",
+          "#232520",
+          "#3e413a",
+          "#5c5f58",
+          "#7b7f77",
+          "#9da099",
+          "#c3c5c0",
+          "#eeefed"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Faded Pencil",
+        "canonical": "#6a6d64",
+        "tonalRamp": [
+          "#0b0c09",
+          "#23251f",
+          "#3e4139",
+          "#5c5f56",
+          "#7c7f76",
+          "#9da098",
+          "#c3c5bf",
+          "#eeefed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d9dbd3",
+        "tonalRamp": [
+          "#0b0c09",
+          "#23251f",
+          "#3f413a",
+          "#5d5f58",
+          "#7c7e77",
+          "#9e9f98",
+          "#c3c5c0",
+          "#eeefed"
+        ]
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Faint Hairline",
+        "canonical": "#e9eae4",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242420",
+          "#3f403b",
+          "#5d5e59",
+          "#7d7e78",
+          "#9e9f99",
+          "#c4c4c1",
+          "#eeeeed"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Railways Blue",
+        "canonical": "#1f3a7a",
+        "tonalRamp": [
+          "#020923",
+          "#0c204f",
+          "#203b7b",
+          "#3c5a9e",
+          "#5b7bc1",
+          "#7f9dde",
+          "#aec4f1",
+          "#e8effc"
+        ]
+      },
+      "blue-2": {
+        "role": "primary",
+        "displayName": "Railways Blue, Lit",
+        "canonical": "#2c4c96",
+        "tonalRamp": [
+          "#020823",
+          "#0b1f51",
+          "#1e3a7e",
+          "#3859a5",
+          "#577ac7",
+          "#7d9de0",
+          "#aec4f2",
+          "#e8effd"
+        ]
+      },
+      "blue-wash": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e8edf7",
+        "tonalRamp": [
+          "#090b0f",
+          "#21242b",
+          "#3c4048",
+          "#595e66",
+          "#797d86",
+          "#9a9ea8",
+          "#c1c4ca",
+          "#edeef0"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Station-Board Yellow",
+        "canonical": "#f5c518",
+        "tonalRamp": [
+          "#100a00",
+          "#2e2301",
+          "#4f3d02",
+          "#725b06",
+          "#98790c",
+          "#bf9a1a",
+          "#e0c16b",
+          "#f7eed6"
+        ]
+      },
+      "yellow-wash": {
+        "role": "secondary",
+        "displayName": "Highlighter Wash",
+        "canonical": "#fdf3c4",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2b2401",
+          "#494015",
+          "#675e34",
+          "#877e53",
+          "#a99f73",
+          "#cbc5a7",
+          "#f0efe6"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Signal Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "#1e0002",
+          "#49030b",
+          "#7c0217",
+          "#af0d27",
+          "#db3642",
+          "#f56d6d",
+          "#ffaaa6",
+          "#fee9e7"
+        ]
+      },
+      "red-wash": {
+        "role": "tertiary",
+        "displayName": "Signal Wash",
+        "canonical": "#fbe7ea",
+        "tonalRamp": [
+          "#10090a",
+          "#2d2022",
+          "#4b3b3e",
+          "#69595b",
+          "#8a787b",
+          "#ab999c",
+          "#cdc0c2",
+          "#f1edee"
+        ]
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#8e9188",
+        "tonalRamp": [
+          "#0b0c08",
+          "#23251f",
+          "#3e4139",
+          "#5c5f57",
+          "#7c7f76",
+          "#9da097",
+          "#c3c5bf",
+          "#eeefed"
+        ]
+      },
+      "board-edge": {
+        "role": "neutral",
+        "displayName": "Idle Board Edge",
+        "canonical": "#b9bbb3",
+        "tonalRamp": [
+          "#0b0c09",
+          "#23251f",
+          "#3f413a",
+          "#5d5f57",
+          "#7c7e77",
+          "#9d9f98",
+          "#c3c5bf",
+          "#eeefed"
+        ]
+      },
+      "yellow-edge": {
+        "role": "secondary",
+        "displayName": "Brass Edge",
+        "canonical": "#b08900",
+        "tonalRamp": [
+          "#110a00",
+          "#2e2200",
+          "#503d00",
+          "#745a02",
+          "#9a7803",
+          "#bd9a39",
+          "#d9c288",
+          "#f5eedd"
+        ]
+      },
+      "on-blue-text": {
+        "role": "neutral",
+        "displayName": "Pale Blue Lettering",
+        "canonical": "#dfe6f5",
+        "tonalRamp": [
+          "#090b10",
+          "#1f242e",
+          "#3a404c",
+          "#585e6a",
+          "#777d8b",
+          "#989eac",
+          "#c0c4ce",
+          "#edeef1"
+        ]
+      },
+      "on-blue-muted": {
+        "role": "neutral",
+        "displayName": "Dimmed Blue Lettering",
+        "canonical": "#c9d3ea",
+        "tonalRamp": [
+          "#080b13",
+          "#1d2433",
+          "#383f52",
+          "#555d71",
+          "#747d92",
+          "#959eb4",
+          "#bdc4d3",
+          "#eceef3"
+        ]
+      },
+      "on-blue-edge": {
+        "role": "neutral",
+        "displayName": "Switch Edge",
+        "canonical": "#8fa1c9",
+        "tonalRamp": [
+          "#050a1a",
+          "#17233f",
+          "#303f61",
+          "#4d5d81",
+          "#6c7da3",
+          "#8c9ec6",
+          "#b8c4e0",
+          "#ebeef7"
+        ]
+      },
+      "scrollbar": {
+        "role": "neutral",
+        "displayName": "Scrollbar Grey",
+        "canonical": "#9a9c94",
+        "tonalRamp": [
+          "#0b0c09",
+          "#23251f",
+          "#3f413a",
+          "#5d5f57",
+          "#7c7e77",
+          "#9d9f98",
+          "#c3c5bf",
+          "#eeefed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "board-active": {
+        "displayName": "Board, active",
+        "purpose": "The checkpoint board you are viewing on the route strip; narrowed lettering, filled yellow."
+      },
+      "board": {
+        "displayName": "Board",
+        "purpose": "Resting checkpoint boards on the route strip."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "The student's words quoted on the urgent plate; the .display class, sized where used."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One h1 per page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h2 section heads."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "h3, and h2 inside the report context panel."
+      },
+      "marker": {
+        "displayName": "Marker",
+        "purpose": "The yellow estimate marker on the estimate scale."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Product name in the blue top bar."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Interviewer questions, page ledes, student and mentor summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; prose capped at 58ch, conversation turns at 62ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Controls, filter options, key-value lists, reasons and what-if grids, transcript, quotes."
+      },
+      "chart": {
+        "displayName": "Chart",
+        "purpose": "Every cell inside a .chart table (--chart, 15px)."
+      },
+      "chart-head": {
+        "displayName": "Chart Head",
+        "purpose": "Chart column headers: uppercase, Pencil Grey, 2px Carbon rule below."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "button-sm": {
+        "displayName": "Button Small",
+        "purpose": "Small buttons outside a chart (inside a chart they take 15px)."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Explanations beside numbers, hints and limits, in Pencil Grey; also the role switch."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Route termini, board captions, turn links, the demo note."
+      },
+      "pill": {
+        "displayName": "Pill",
+        "purpose": "Mentor status pills, uppercase. Student pills use sentence case at 600."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase field labels, speaker names, transcript roles, the area name above a quote. Never a kicker above a heading."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Student IDs only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "--ease. Exponential ease-out for the board fill and the waiting runner."
+      },
+      {
+        "name": "board-fill",
+        "value": "200ms",
+        "purpose": "Active station board fills yellow left to right (background-size) and grows (font-size, padding) on --ease. BOARD_FILL_MS in Cohort.tsx matches it."
+      },
+      {
+        "name": "chart-reorder",
+        "value": "view transition after 200ms",
+        "purpose": "Chart rows swap inside document.startViewTransition once the board fill ends; each row has its own view-transition-name. Browser-default transition timing."
+      },
+      {
+        "name": "state-change",
+        "value": "120ms",
+        "purpose": "Button background and border colour; board lettering colour."
+      },
+      {
+        "name": "row-hover",
+        "value": "160ms",
+        "purpose": "Chart row background on hover."
+      },
+      {
+        "name": "waiting-runner",
+        "value": "1.6s var(--ease) infinite",
+        "purpose": "70px blue runner across a 220px track while the interviewer reads an answer (~8.5s)."
+      },
+      {
+        "name": "recording-blink",
+        "value": "1s steps(2) infinite",
+        "purpose": "Red recording dot drops to 20% opacity at the half beat."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0ms",
+        "purpose": "prefers-reduced-motion: every transition and animation set to 0ms, one iteration; view transitions skipped."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Railways Blue fill, white bold label; the one main action in a panel, notice or composer.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h14M13 6l6 6-6 6\"/></svg>Send invite</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius, 4px); padding: 8px 16px; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); font-weight: 700; font-size: 0.9375rem; line-height: 1.45; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color 120ms, border-color 120ms; border: 2px solid var(--blue, #1f3a7a); background: var(--blue, #1f3a7a); color: #fff; } .ds-btn-primary:hover { background: var(--blue-2, #2c4c96); border-color: var(--blue-2, #2c4c96); } .ds-btn-primary:focus-visible { outline: 3px solid var(--blue, #1f3a7a); outline-offset: 2px; border-radius: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White with a 2px blue border and blue label; Open report, Answer by voice, the next page of rows.",
+      "html": "<button class=\"ds-btn-secondary\">Open report</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius, 4px); padding: 8px 16px; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); font-weight: 700; font-size: 0.9375rem; line-height: 1.45; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color 120ms, border-color 120ms; border: 2px solid var(--blue, #1f3a7a); background: var(--surface, #ffffff); color: var(--blue, #1f3a7a); } .ds-btn-secondary:hover { background: var(--blue-wash, #e8edf7); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--blue, #1f3a7a); outline-offset: 2px; border-radius: 2px; } .ds-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Borderless blue label that washes blue on hover; Cancel, Not now, Reset, row-level Review.",
+      "html": "<button class=\"ds-btn-quiet\">Cancel</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--radius, 4px); padding: 8px 16px; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); font-weight: 700; font-size: 0.9375rem; line-height: 1.45; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color 120ms, border-color 120ms; border: 2px solid transparent; background: transparent; color: var(--blue, #1f3a7a); padding-inline: 8px; } .ds-btn-quiet:hover { background: var(--blue-wash, #e8edf7); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--blue, #1f3a7a); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Uppercase label above a white field with a 1px grey edge that turns Carbon on hover; blue caret and focus outline.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Note (optional)</span><input class=\"ds-input\" type=\"text\" placeholder=\"e.g. Meeting on Friday at 3pm\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); } .ds-field-label { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2, #474a43); } .ds-input { font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); font-size: 0.9375rem; color: var(--ink, #16181d); background: var(--surface, #ffffff); border: 1px solid #8e9188; border-radius: var(--radius, 4px); padding: 9px 12px; caret-color: var(--blue, #1f3a7a); } .ds-input:hover { border-color: var(--ink, #16181d); } .ds-input:focus-visible { outline: 3px solid var(--blue, #1f3a7a); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "56px Railways Blue bar: product name, main links with a 3px yellow underline on the current page, and the Mentor | Student switch.",
+      "html": "<header class=\"ds-topbar\"><a class=\"ds-brand\" href=\"#\">Early-Warning &amp; Check-in</a><nav class=\"ds-topnav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Students</a><a href=\"#\">Check-in reports</a><a href=\"#\">About the model</a></nav><div class=\"ds-roleswitch\" role=\"group\" aria-label=\"View as\"><a href=\"#\" aria-current=\"true\">Mentor</a><a href=\"#\">Student</a></div></header>",
+      "css": ".ds-topbar { background: var(--blue, #1f3a7a); color: #fff; height: 56px; display: flex; align-items: center; gap: 32px; padding: 0 32px; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); } .ds-brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; color: #fff; text-decoration: none; white-space: nowrap; } .ds-topnav { display: flex; gap: 4px; height: 100%; } .ds-topnav a { color: #dfe6f5; text-decoration: none; display: flex; align-items: center; padding: 0 12px; border-top: 3px solid transparent; border-bottom: 3px solid transparent; } .ds-topnav a:hover { color: #fff; } .ds-topnav a[aria-current=\"page\"] { color: #fff; font-weight: 650; border-bottom-color: var(--yellow, #f5c518); } .ds-roleswitch { margin-left: auto; display: flex; border: 1px solid #8fa1c9; border-radius: var(--radius, 4px); overflow: hidden; } .ds-roleswitch a { color: #fff; text-decoration: none; padding: 6px 16px; font-size: 0.875rem; } .ds-roleswitch a[aria-current=\"true\"] { background: #fff; color: var(--blue, #1f3a7a); font-weight: 700; } .ds-topbar a:focus-visible { outline: 3px solid var(--yellow, #f5c518); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Status Pills",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Check-in progress as border style first, colour second: dashed invited, outlined in progress or finished, filled shared or urgent.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-pill-invited\">Invited</span><span class=\"ds-pill ds-pill-progress\">In progress</span><span class=\"ds-pill ds-pill-completed\">Finished, not shared</span><span class=\"ds-pill ds-pill-shared\">Shared</span><span class=\"ds-pill ds-pill-urgent\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7.5v5.5\"/><path d=\"M12 16.5v.01\" stroke-width=\"2.5\"/></svg>Contact today</span></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); } .ds-pill { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid currentColor; border-radius: 3px; padding: 1px 8px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; line-height: 1.5; } .ds-pill-invited { border-style: dashed; color: var(--blue, #1f3a7a); } .ds-pill-progress { color: var(--blue, #1f3a7a); } .ds-pill-completed { color: var(--ink-2, #474a43); } .ds-pill-shared { background: var(--blue, #1f3a7a); border-color: var(--blue, #1f3a7a); color: #fff; } .ds-pill-urgent { background: var(--red, #c8102e); border-color: var(--red, #c8102e); color: #fff; }"
+    },
+    {
+      "name": "Tier Marks",
+      "kind": "custom",
+      "refersTo": "tier-mark-priority",
+      "description": "The support tier as a shape, then a word: filled red dot, hollow blue ring, grey dash.",
+      "html": "<ul class=\"ds-tiers\"><li class=\"ds-tier\"><i class=\"ds-mark ds-mark-priority\" aria-hidden=\"true\"></i>Priority check-in</li><li class=\"ds-tier\"><i class=\"ds-mark ds-mark-suggested\" aria-hidden=\"true\"></i>Check-in suggested</li><li class=\"ds-tier\"><i class=\"ds-mark ds-mark-none\" aria-hidden=\"true\"></i>No flag</li></ul>",
+      "css": ".ds-tiers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); font-size: 0.9375rem; color: var(--ink, #16181d); } .ds-tier { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .ds-mark { display: inline-block; width: 13px; height: 13px; border-radius: 50%; flex: none; box-sizing: border-box; } .ds-mark-priority { background: var(--red, #c8102e); } .ds-mark-suggested { border: 2.5px solid var(--blue, #1f3a7a); } .ds-mark-none { height: 2px; border-radius: 0; background: var(--ink-3, #6a6d64); }"
+    },
+    {
+      "name": "Route Strip",
+      "kind": "custom",
+      "refersTo": "station-board-active",
+      "description": "Signature checkpoint switcher: the course as a 6px blue line, checkpoints as square boards; the active board fills yellow left to right in 200ms.",
+      "html": "<div class=\"ds-route\" role=\"group\" aria-label=\"Checkpoint\"><div class=\"ds-route-line\"></div><svg class=\"ds-route-break\" style=\"left:83%\" width=\"22\" height=\"30\" viewBox=\"0 0 22 30\" aria-hidden=\"true\"><rect x=\"4\" y=\"0\" width=\"12\" height=\"30\" fill=\"#fafaf7\"/><path d=\"M2 24L10 6M12 24L20 6\" stroke=\"#1f3a7a\" stroke-width=\"3\"/></svg><button class=\"ds-station\" style=\"left:25.6%\" aria-pressed=\"false\"><span class=\"ds-board\">DAY 28</span><small>11% of the course</small></button><button class=\"ds-station\" style=\"left:45.2%\" aria-pressed=\"true\"><span class=\"ds-board\">DAY 56</span><small>21% of the course · viewing</small></button><button class=\"ds-station\" style=\"left:64.8%\" aria-pressed=\"false\"><span class=\"ds-board\">DAY 84</span><small>32% of the course</small></button></div>",
+      "css": ".ds-route { position: relative; height: 132px; background: var(--ground, #fafaf7); border-bottom: 1px solid var(--rule, #d9dbd3); font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); } .ds-route-line { position: absolute; left: 48px; right: 48px; top: 64px; height: 6px; background: var(--blue, #1f3a7a); } .ds-route-break { position: absolute; top: 52px; transform: translateX(-50%); } .ds-station { position: absolute; top: 30px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; } .ds-board { display: block; border: 2px solid #b9bbb3; color: var(--ink-3, #6a6d64); padding: 6px 16px; font-weight: 800; font-stretch: 78%; font-size: 1.25rem; letter-spacing: 0.05em; line-height: 1.1; background: linear-gradient(var(--yellow, #f5c518), var(--yellow, #f5c518)) left / 0% 100% no-repeat, var(--surface, #ffffff); transition: background-size 200ms cubic-bezier(0.16, 1, 0.3, 1), font-size 200ms cubic-bezier(0.16, 1, 0.3, 1), padding 200ms cubic-bezier(0.16, 1, 0.3, 1), color 120ms; } .ds-station:hover .ds-board { border-color: var(--ink, #16181d); color: var(--ink, #16181d); } .ds-station[aria-pressed=\"true\"] .ds-board { background-size: 100% 100%; border-color: var(--ink, #16181d); color: var(--ink, #16181d); font-size: 2.05rem; padding: 6px 22px; } .ds-station small { font-size: 0.8125rem; color: var(--ink-2, #474a43); white-space: nowrap; } .ds-station[aria-pressed=\"true\"] small { color: var(--ink, #16181d); font-weight: 600; } .ds-station:focus-visible { outline: 3px solid var(--blue, #1f3a7a); outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "The Chart",
+      "kind": "custom",
+      "refersTo": "chart-cell",
+      "description": "The passenger chart: one 15px size, uppercase header over a 2px Carbon rule, hairline rows, a pinned red urgent row and the yellow found row.",
+      "html": "<table class=\"ds-chart\"><thead><tr><th>Student</th><th>Support</th><th class=\"ds-num\">Estimate</th><th>Check-in</th></tr></thead><tbody><tr class=\"ds-urgent\"><td><a class=\"ds-rowlink\" href=\"#\">650050</a></td><td colspan=\"2\">Check-in paused for safety. A person needs to contact this student today.</td><td><span class=\"ds-cpill ds-cpill-urgent\">Contact today</span></td></tr><tr class=\"ds-found\"><td><a class=\"ds-rowlink\" href=\"#\">675059</a></td><td><span class=\"ds-ctier\"><i class=\"ds-cdot\"></i>Priority check-in</span></td><td class=\"ds-num\">93%</td><td><span class=\"ds-cpill ds-cpill-shared\">Shared</span></td></tr><tr><td><a class=\"ds-rowlink\" href=\"#\">693934</a></td><td><span class=\"ds-ctier\"><i class=\"ds-cring\"></i>Check-in suggested</span></td><td class=\"ds-num\">61%</td><td><span class=\"ds-cpill ds-cpill-invited\">Invited</span></td></tr></tbody></table>",
+      "css": ".ds-chart { width: 100%; border-collapse: collapse; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink, #16181d); } .ds-chart th { text-align: left; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2, #474a43); border-bottom: 2px solid var(--ink, #16181d); padding: 8px 12px; white-space: nowrap; } .ds-chart td { padding: 10px 12px; border-bottom: 1px solid var(--rule-soft, #e9eae4); vertical-align: middle; } .ds-chart tbody tr { transition: background-color 160ms; } .ds-chart tbody tr:hover td { background: var(--surface, #ffffff); } .ds-chart .ds-num { text-align: right; white-space: nowrap; } .ds-chart tr.ds-found td { background: var(--yellow, #f5c518); } .ds-chart tr.ds-urgent td { background: var(--red, #c8102e); color: #fff; font-weight: 650; } .ds-rowlink { color: var(--ink, #16181d); text-decoration: none; font-family: var(--mono, ui-monospace, 'Cascadia Mono', Consolas, monospace); font-size: 0.92em; } .ds-rowlink:hover { text-decoration: underline; } .ds-chart tr.ds-urgent .ds-rowlink { color: #fff; } .ds-rowlink:focus-visible { outline: 3px solid var(--blue, #1f3a7a); outline-offset: 2px; border-radius: 2px; } .ds-ctier { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .ds-cdot, .ds-cring { display: inline-block; width: 13px; height: 13px; border-radius: 50%; box-sizing: border-box; } .ds-cdot { background: var(--red, #c8102e); } .ds-cring { border: 2.5px solid var(--blue, #1f3a7a); } .ds-cpill { display: inline-flex; border: 1.5px solid currentColor; border-radius: 3px; padding: 1px 8px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; line-height: 1.5; } .ds-cpill-invited { border-style: dashed; color: var(--blue, #1f3a7a); } .ds-cpill-shared { background: var(--blue, #1f3a7a); border-color: var(--blue, #1f3a7a); color: #fff; } .ds-cpill-urgent { background: var(--red, #c8102e); border-color: var(--red, #c8102e); color: #fff; }"
+    },
+    {
+      "name": "Student Quote",
+      "kind": "custom",
+      "refersTo": "quote",
+      "description": "The student's own words on a highlighter wash, curly quotes added by CSS, followed by a link to the transcript turn.",
+      "html": "<p class=\"ds-quote-line\"><span class=\"ds-quote\">Two deadlines landed in the same week as extra shifts and I just stopped opening the website.</span><a class=\"ds-turnref\" href=\"#\">turn 3</a></p>",
+      "css": ".ds-quote-line { margin: 0; max-width: 58ch; font-family: var(--font, 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif); line-height: 1.45; color: var(--ink, #16181d); } .ds-quote { font-size: 0.9375rem; background: var(--yellow-wash, #fdf3c4); padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .ds-quote::before { content: \"\\201C\"; } .ds-quote::after { content: \"\\201D\"; } .ds-turnref { font-size: 0.8125rem; margin-left: 6px; white-space: nowrap; color: var(--blue, #1f3a7a); text-underline-offset: 3px; text-decoration-thickness: 1px; } .ds-turnref:hover { text-decoration-thickness: 2px; } .ds-turnref:focus-visible { outline: 3px solid var(--blue, #1f3a7a); outline-offset: 2px; border-radius: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Reservation Chart",
+    "overview": "The mentor's screen reads like the passenger chart pasted up on a station platform. A blue railway shell runs across the top. Under it the course is drawn as a line, and its checkpoints (day 28, 56 and 84) are stations with yellow boards. Below the line is the chart for that stop: one row per student, one text size, hairline rules, and a mark at the start of each row that shows its state. The student side uses the same paper and the same left edge, but drops the chart for a single readable column: the invitation, the conversation, the summary in their own words, and the choice to share.\n\nThe density is a working list, not a dashboard. A busy mentor scans it top to bottom, and a projector at the review has to carry it. Colour works like ink on paper, never like light from a screen. Chart-white paper and carbon text do most of the work. Blue is the railway and every action. Yellow means \"you are here\" or \"look here\". Red is the signal that a person must act. Nothing floats: depth comes from rule weight and solid fills, never shadow. There is one authored motion moment: the new station board fills yellow from left to right, then the chart reorders in place. Everything else is a short state change or a calm waiting indicator.\n\nThe system is defined against the usual early-warning product, the sidebar-plus-KPI-tile analytics dashboard. There are no tiles, no hero numbers and no side navigation. Navigation is the top bar, and the route strip is the checkpoint switcher.",
+    "keyCharacteristics": [
+      "Chart-white paper (#fafaf7), carbon ink, Indian Railways blue shell, station-board yellow, signal red.",
+      "One condensed variable face, Anek Latin. Its width axis narrows the boards and headings, and running text stays at normal width.",
+      "State is a shape before it is a colour: a dot, a ring or a dash for the tier, and an outlined, dashed or filled pill for check-in progress.",
+      "15px everywhere inside a chart. Hierarchy comes from weight, case and rule thickness.",
+      "Flat surfaces: hairline rules, 1.5–2px carbon borders, 4px corners at most, no shadows.",
+      "One 272px rail edge that every screen lines up on, for mentors and students alike."
+    ],
+    "rules": [
+      {
+        "name": "The Signal Red Rule",
+        "body": "Red marks priority, safety and failure: the priority dot, Contact today, the urgent row and plate, the safety turn, the call and stop buttons, and errors. It is never used for emphasis, branding or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Yellow Means Here Rule",
+        "body": "Yellow fill is position and attention: the board you are viewing, the row you came from, the selected or over-limit row, and the estimate marker. Yellow wash is always the student's own words, or a model scenario that is clearly labelled as one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Is the Railway Rule",
+        "body": "Blue draws the shell, the line and every action. A blue element is either part of the railway or something you can press.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Chart Size Rule",
+        "body": "Every cell, header, pill, small button and row link inside a chart is 15px. Weight, case and rule thickness carry the hierarchy, never a second size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Narrow Lettering Rule",
+        "body": "Only boards, headings, the estimate marker and the plate quote use the narrowed width axis (78–88%). Running text, controls and charts stay at normal width.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Numbers Rule",
+        "body": "Numerals are tabular and right-aligned in `.num` columns. Student IDs are the only monospace text.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Shadow Rule",
+        "body": "No `box-shadow`, glow or blur anywhere. If something needs to stand forward, give it a heavier rule or a solid fill.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Rule-Weight Ladder",
+        "body": "Rules step 1px, then 1.5px, then 2px, then 3px. Heavier means \"read this first\", and a fill outranks any rule.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Board Rule",
+        "body": "Boards, rows, bars and highlights are never rounded. A 4px corner is the most any container gets.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep every cell, header, pill, small button and row link in a chart at 15px (`--chart`). Use a 2px Carbon rule under the header and 1px Faint Hairlines between rows.",
+      "**Do** show every state as a shape, then a word. Tiers are a filled red dot, a hollow 2.5px blue ring and a 2px dash. Pills are dashed for invited, outlined for in progress or completed, and filled for shared or urgent.",
+      "**Do** keep Station-Board Yellow for \"here\" and \"look here\": the active board, the found row, the selected row and the estimate marker. Keep Highlighter Wash for the student's own words and labelled model scenarios.",
+      "**Do** line every screen up on the 272px rail: mentor grids use rail plus 1fr, and the student column is offset by rail + 8px.",
+      "**Do** use Railways Blue for every action and link. Focus is a 3px outline offset 2px, blue on paper and yellow on the blue bar.",
+      "**Do** confirm Invite and Share inside a 1.5px Carbon notice in the page flow, with a primary and a quiet button.",
+      "**Do** theme the browser surfaces: yellow selection with Carbon text, a blue caret, a thin #9a9c94 scrollbar, and links with a 3px underline offset that thicken from 1px to 2px on hover.",
+      "**Do** keep motion to the board fill and the in-place reorder (200ms, `cubic-bezier(0.16, 1, 0.3, 1)`), 120–160ms colour changes and calm waiting loops. Set every duration to 0ms under `prefers-reduced-motion`.",
+      "**Do** draw figures as inline SVG using `var()` tokens."
+    ],
+    "donts": [
+      "**Don't** build the analytics dashboard: no KPI tiles, no hero numbers and no sidebar nav. Navigation lives in the 56px blue bar, and the checkpoint switcher is the route strip.",
+      "**Don't** let colour alone carry a state. Every red, blue or yellow state has a shape or a word beside it.",
+      "**Don't** use Signal Red for emphasis, branding or decoration. It marks priority, safety and failure only.",
+      "**Don't** add shadows, glows or blur. Depth is rule weight and fill.",
+      "**Don't** round a container past 4px, and don't round boards, chart rows, quote highlights or bars at all.",
+      "**Don't** set a second text size inside a chart for emphasis. Use weight, as urgent rows do at 650, or a fill.",
+      "**Don't** use the narrowed width axis on running text, controls or charts.",
+      "**Don't** put an uppercase label above a heading as a kicker. The Label style is for form fields, speaker names, transcript roles and the area name above a quote.",
+      "**Don't** use monospace for anything except student IDs."
+    ]
+  }
+}

@@ -50,7 +50,7 @@ LIMITATIONS = [
     "Predicts non-completion (Fail or Withdrawn), not marks or grades.",
     "Assessment scores are assumed known on the submission day; real marking delays would make early estimates less informed.",
     "Calibrated probabilities reflect the OULAD base rate (about 40%); they do not transfer to a population with a different base rate.",
-    "Students from more deprived areas receive more false alarms; see the fairness section. Every flag is a prompt for a supportive human check-in, never an automated decision.",
+    "False-alarm rates differ between groups even though demographics are not inputs. On the 2014 holdout the largest gap is by gender (female students get about 15 points more false alarms); students from more deprived areas also get more. See the fairness section. Every flag is a prompt for a supportive human check-in, never an automated decision.",
     "SHAP explains the model's reasoning, not the causes of a student's situation; the what-if tool shows model responses, not guaranteed outcomes.",
 ]
 

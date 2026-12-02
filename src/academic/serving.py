@@ -17,6 +17,7 @@ import joblib
 import pandas as pd
 
 from src.academic.explain import ModelExplainer
+from src.academic.features import chart_reasons
 from src.academic.tiers import TIER_LABELS, assign_tier
 from src.academic.training import predict_proba
 from src.academic.whatif import apply_scenario, lever_bounds
@@ -105,7 +106,11 @@ class AcademicService:
         tier: str | None = None,
         limit: int = 50,
         offset: int = 0,
+        keys: set[str] | None = None,
+        exclude_keys: set[str] | None = None,
     ) -> dict[str, Any]:
+        """Students sorted by estimate. `keys` / `exclude_keys` narrow the list (the API uses them for the
+        check-in status filter); tier counts are taken before that narrowing."""
         m = self._model(checkpoint)
         df = m.cohort
         if module:
@@ -115,19 +120,38 @@ class AcademicService:
         counts = {t: int((df.tier == t).sum()) for t in TIER_LABELS}
         if tier:
             df = df[df.tier == tier]
+        if keys is not None:
+            df = df[df.key.isin(keys)]
+        if exclude_keys:
+            df = df[~df.key.isin(exclude_keys)]
         df = df.sort_values("probability", ascending=False)
         page = df.iloc[offset: offset + limit]
-        items = [{
-            "key": r.key,
-            "id_student": int(r.id_student),
-            "module": r.code_module,
-            "presentation": r.code_presentation,
-            "probability": round(float(r.probability), 4),
-            "tier": r.tier,
-            "top_drivers": json.loads(r.top_drivers),
-        } for r in page.itertuples()]
+        items = []
+        for r in page.to_dict("records"):
+            drivers = json.loads(r["top_drivers"])
+            items.append({
+                "key": r["key"],
+                "id_student": int(r["id_student"]),
+                "module": r["code_module"],
+                "presentation": r["code_presentation"],
+                "probability": round(float(r["probability"]), 4),
+                "tier": r["tier"],
+                "top_drivers": drivers,
+                "reasons": chart_reasons(r, drivers),
+            })
         return {"checkpoint": checkpoint, "total": int(len(df)), "tier_counts": counts,
                 "offset": offset, "limit": limit, "items": items}
+
+    def cohort_keys(self, checkpoint: str, module: str | None = None, presentation: str | None = None,
+                    tier: str | None = None) -> set[str]:
+        df = self._model(checkpoint).cohort
+        if module:
+            df = df[df.code_module == module]
+        if presentation:
+            df = df[df.code_presentation == presentation]
+        if tier:
+            df = df[df.tier == tier]
+        return set(df.key)
 
     def student(self, checkpoint: str, key: str) -> dict[str, Any]:
         m = self._model(checkpoint)

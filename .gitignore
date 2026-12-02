@@ -17,8 +17,10 @@ data/processed/
 *.zip
 artifacts/experiments/**/test_predictions.csv
 
-# App runtime
+# App runtime (SQLite store and its WAL side-files)
 *.db
+*.db-shm
+*.db-wal
 *.sqlite3
 logs/
 emissions.csv
@@ -35,3 +37,8 @@ Thumbs.db
 
 # AWS run keys and state
 .aws-run/
+
+# Impeccable screenshot captures and question logs stay local (15 MB of PNGs)
+.impeccable/review/
+.impeccable/questions/
+*.tsbuildinfo

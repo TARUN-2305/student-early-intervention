@@ -33,7 +33,27 @@ CREATE TABLE IF NOT EXISTS reports (
     urgent      INTEGER NOT NULL,
     report_json TEXT NOT NULL
 );
+-- A mentor's invite is the unit of the flow: invite -> consent -> check-in -> student shares.
+CREATE TABLE IF NOT EXISTS invites (
+    id           TEXT PRIMARY KEY,
+    student_key  TEXT NOT NULL,
+    checkpoint   TEXT NOT NULL,
+    created_at   TEXT NOT NULL,
+    checkin_id   TEXT,
+    consented_at TEXT,
+    shared_at    TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_invites_student ON invites(student_key, checkpoint, created_at);
+CREATE TABLE IF NOT EXISTS followups (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    invite_id  TEXT NOT NULL REFERENCES invites(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    action     TEXT NOT NULL,
+    note       TEXT NOT NULL
+);
 """
+
+INVITE_STATUSES = ("invited", "in_progress", "completed", "shared", "urgent")
 
 
 def _now() -> str:
@@ -107,3 +127,92 @@ class CheckinStore:
             row = self._conn.execute("SELECT report_json FROM reports WHERE checkin_id = ?",
                                      (checkin_id,)).fetchone()
         return json.loads(row["report_json"]) if row else None
+
+    # ---------------------------------------------------------------- invites
+    _INVITE_SQL = """SELECT i.*, c.status AS checkin_status, r.urgent AS urgent,
+                            (SELECT COUNT(*) FROM followups f WHERE f.invite_id = i.id) AS followups
+                     FROM invites i
+                     LEFT JOIN checkins c ON c.id = i.checkin_id
+                     LEFT JOIN reports r ON r.checkin_id = i.checkin_id"""
+
+    @staticmethod
+    def _invite(row: sqlite3.Row) -> dict[str, Any]:
+        d = dict(row)
+        if d["checkin_status"] == "stopped_safety" or d["urgent"]:
+            status = "urgent"  # a safety stop always reaches the mentor, shared or not
+        elif d["checkin_id"] is None:
+            status = "invited"
+        elif d["checkin_status"] == "active":
+            status = "in_progress"
+        else:
+            status = "shared" if d["shared_at"] else "completed"
+        d["status"] = status
+        d["urgent"] = status == "urgent"
+        return d
+
+    def create_invite(self, invite_id: str, student_key: str, checkpoint: str) -> dict[str, Any]:
+        with self._lock:
+            self._conn.execute("INSERT INTO invites (id, student_key, checkpoint, created_at) VALUES (?, ?, ?, ?)",
+                               (invite_id, student_key, checkpoint, _now()))
+            self._conn.commit()
+        return self.get_invite(invite_id)  # type: ignore[return-value]
+
+    def get_invite(self, invite_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            row = self._conn.execute(self._INVITE_SQL + " WHERE i.id = ?", (invite_id,)).fetchone()
+        return self._invite(row) if row else None
+
+    def invite_for_checkin(self, checkin_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            row = self._conn.execute(self._INVITE_SQL + " WHERE i.checkin_id = ?", (checkin_id,)).fetchone()
+        return self._invite(row) if row else None
+
+    def list_invites(self, checkpoint: str | None = None, student_key: str | None = None,
+                     key_prefix: str | None = None, limit: int = 500) -> list[dict[str, Any]]:
+        """Newest first. `key_prefix` filters by module or module-presentation (e.g. 'BBB-2014J-')."""
+        where, args = [], []
+        if checkpoint:
+            where.append("i.checkpoint = ?")
+            args.append(checkpoint)
+        if student_key:
+            where.append("i.student_key = ?")
+            args.append(student_key)
+        if key_prefix:
+            where.append("i.student_key LIKE ?")
+            args.append(key_prefix.replace("%", "") + "%")
+        sql = self._INVITE_SQL + (" WHERE " + " AND ".join(where) if where else "")
+        sql += " ORDER BY i.created_at DESC, i.rowid DESC LIMIT ?"
+        with self._lock:
+            rows = self._conn.execute(sql, (*args, int(limit))).fetchall()
+        return [self._invite(r) for r in rows]
+
+    def latest_invites(self, checkpoint: str, key_prefix: str | None = None) -> dict[str, dict[str, Any]]:
+        latest: dict[str, dict[str, Any]] = {}
+        for inv in self.list_invites(checkpoint=checkpoint, key_prefix=key_prefix, limit=100_000):
+            latest.setdefault(inv["student_key"], inv)  # newest first, so the first seen wins
+        return latest
+
+    def attach_checkin(self, invite_id: str, checkin_id: str) -> None:
+        with self._lock:
+            self._conn.execute("UPDATE invites SET checkin_id = ?, consented_at = ? WHERE id = ?",
+                               (checkin_id, _now(), invite_id))
+            self._conn.commit()
+
+    def mark_shared(self, invite_id: str) -> None:
+        with self._lock:
+            self._conn.execute("UPDATE invites SET shared_at = COALESCE(shared_at, ?) WHERE id = ?",
+                               (_now(), invite_id))
+            self._conn.commit()
+
+    def add_followup(self, invite_id: str, action: str, note: str) -> dict[str, Any]:
+        with self._lock:
+            cur = self._conn.execute("INSERT INTO followups (invite_id, created_at, action, note) VALUES (?, ?, ?, ?)",
+                                     (invite_id, _now(), action, note))
+            self._conn.commit()
+            row = self._conn.execute("SELECT * FROM followups WHERE id = ?", (cur.lastrowid,)).fetchone()
+        return dict(row)
+
+    def list_followups(self, invite_id: str) -> list[dict[str, Any]]:
+        with self._lock:
+            rows = self._conn.execute("SELECT * FROM followups WHERE invite_id = ? ORDER BY id", (invite_id,)).fetchall()
+        return [dict(r) for r in rows]
