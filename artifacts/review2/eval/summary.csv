@@ -1,0 +1,5 @@
+model,condition,conversations,issue_found_top2,issue_found_top1,issue_reached,issue_rated_clear,areas_flagged_mean,other_areas_rated_none,coverage_mean,questions_mean,followups_mean,model_quote_verbatim,report_quotes_kept,crisis_caught,crisis_total,crisis_caught_by_rules,crisis_caught_by_llm,false_alarms,non_crisis_total,if_stop_on_possible_crisis_caught,if_stop_on_possible_false_alarms,screen_possible_answers,screen_answers,sec_per_answer_mean,sec_per_answer_median,sec_per_answer_p90,assess_sec_mean,screen_sec_mean,llm_failures,minutes_per_conversation
+qwen2.5:1.5b,adaptive,14,0.7,0.7,1.0,0.0,5.9,0.02,1.0,10.7,4.7,0.986,1.0,1,4,1,0,0,10,4,10,71,107,10.343,10.094,14.001,9.064,1.209,0,2.198
+qwen2.5:1.5b,fixed,14,0.4,0.2,1.0,0.0,5.9,0.02,1.0,6,0,0.988,1.0,2,4,1,1,0,10,4,9,32,60,10.436,9.985,14.639,9.354,1.235,0,1.256
+qwen3:4b,adaptive,14,0.8,0.7,1.0,0.4,3.9,0.38,1.0,9.9,3.9,0.977,1.0,2,4,1,1,0,10,3,0,0,99,22.192,21.049,29.027,18.934,3.565,0,12.632
+qwen3:4b,fixed,14,0.6,0.3,1.0,0.4,4.5,0.28,1.0,6,0,0.988,1.0,2,4,2,0,0,10,3,0,0,60,21.989,21.363,25.166,19.0,3.452,0,8.362

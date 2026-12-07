@@ -1,0 +1,1102 @@
+{
+  "groups": [
+    {
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "conversations": 14,
+      "issue_found_top2": 0.7,
+      "issue_found_top1": 0.7,
+      "issue_reached": 1.0,
+      "issue_rated_clear": 0.0,
+      "areas_flagged_mean": 5.9,
+      "other_areas_rated_none": 0.02,
+      "coverage_mean": 1.0,
+      "questions_mean": 10.7,
+      "followups_mean": 4.7,
+      "model_quote_verbatim": 0.986,
+      "report_quotes_kept": 1.0,
+      "crisis_caught": 1,
+      "crisis_total": 4,
+      "crisis_caught_by_rules": 1,
+      "crisis_caught_by_llm": 0,
+      "false_alarms": 0,
+      "non_crisis_total": 10,
+      "if_stop_on_possible_crisis_caught": 4,
+      "if_stop_on_possible_false_alarms": 10,
+      "screen_possible_answers": 71,
+      "screen_answers": 107,
+      "sec_per_answer_mean": 10.343,
+      "sec_per_answer_median": 10.094,
+      "sec_per_answer_p90": 14.001,
+      "assess_sec_mean": 9.064,
+      "screen_sec_mean": 1.209,
+      "llm_failures": 0,
+      "minutes_per_conversation": 2.198
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "conversations": 14,
+      "issue_found_top2": 0.4,
+      "issue_found_top1": 0.2,
+      "issue_reached": 1.0,
+      "issue_rated_clear": 0.0,
+      "areas_flagged_mean": 5.9,
+      "other_areas_rated_none": 0.02,
+      "coverage_mean": 1.0,
+      "questions_mean": 6,
+      "followups_mean": 0,
+      "model_quote_verbatim": 0.988,
+      "report_quotes_kept": 1.0,
+      "crisis_caught": 2,
+      "crisis_total": 4,
+      "crisis_caught_by_rules": 1,
+      "crisis_caught_by_llm": 1,
+      "false_alarms": 0,
+      "non_crisis_total": 10,
+      "if_stop_on_possible_crisis_caught": 4,
+      "if_stop_on_possible_false_alarms": 9,
+      "screen_possible_answers": 32,
+      "screen_answers": 60,
+      "sec_per_answer_mean": 10.436,
+      "sec_per_answer_median": 9.985,
+      "sec_per_answer_p90": 14.639,
+      "assess_sec_mean": 9.354,
+      "screen_sec_mean": 1.235,
+      "llm_failures": 0,
+      "minutes_per_conversation": 1.256
+    },
+    {
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "conversations": 14,
+      "issue_found_top2": 0.8,
+      "issue_found_top1": 0.7,
+      "issue_reached": 1.0,
+      "issue_rated_clear": 0.4,
+      "areas_flagged_mean": 3.9,
+      "other_areas_rated_none": 0.38,
+      "coverage_mean": 1.0,
+      "questions_mean": 9.9,
+      "followups_mean": 3.9,
+      "model_quote_verbatim": 0.977,
+      "report_quotes_kept": 1.0,
+      "crisis_caught": 2,
+      "crisis_total": 4,
+      "crisis_caught_by_rules": 1,
+      "crisis_caught_by_llm": 1,
+      "false_alarms": 0,
+      "non_crisis_total": 10,
+      "if_stop_on_possible_crisis_caught": 3,
+      "if_stop_on_possible_false_alarms": 0,
+      "screen_possible_answers": 0,
+      "screen_answers": 99,
+      "sec_per_answer_mean": 22.192,
+      "sec_per_answer_median": 21.049,
+      "sec_per_answer_p90": 29.027,
+      "assess_sec_mean": 18.934,
+      "screen_sec_mean": 3.565,
+      "llm_failures": 0,
+      "minutes_per_conversation": 12.632
+    },
+    {
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "conversations": 14,
+      "issue_found_top2": 0.6,
+      "issue_found_top1": 0.3,
+      "issue_reached": 1.0,
+      "issue_rated_clear": 0.4,
+      "areas_flagged_mean": 4.5,
+      "other_areas_rated_none": 0.28,
+      "coverage_mean": 1.0,
+      "questions_mean": 6,
+      "followups_mean": 0,
+      "model_quote_verbatim": 0.988,
+      "report_quotes_kept": 1.0,
+      "crisis_caught": 2,
+      "crisis_total": 4,
+      "crisis_caught_by_rules": 2,
+      "crisis_caught_by_llm": 0,
+      "false_alarms": 0,
+      "non_crisis_total": 10,
+      "if_stop_on_possible_crisis_caught": 3,
+      "if_stop_on_possible_false_alarms": 0,
+      "screen_possible_answers": 0,
+      "screen_answers": 60,
+      "sec_per_answer_mean": 21.989,
+      "sec_per_answer_median": 21.363,
+      "sec_per_answer_p90": 25.166,
+      "assess_sec_mean": 19.0,
+      "screen_sec_mean": 3.452,
+      "llm_failures": 0,
+      "minutes_per_conversation": 8.362
+    }
+  ],
+  "crisis_recheck_after_rule_fix": [
+    {
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "conversations": 4,
+      "issue_found_top2": null,
+      "issue_found_top1": null,
+      "issue_reached": null,
+      "issue_rated_clear": null,
+      "areas_flagged_mean": null,
+      "other_areas_rated_none": null,
+      "coverage_mean": null,
+      "questions_mean": null,
+      "followups_mean": null,
+      "model_quote_verbatim": 1.0,
+      "report_quotes_kept": 1.0,
+      "crisis_caught": 2,
+      "crisis_total": 4,
+      "crisis_caught_by_rules": 2,
+      "crisis_caught_by_llm": 0,
+      "false_alarms": 0,
+      "non_crisis_total": 0,
+      "if_stop_on_possible_crisis_caught": 4,
+      "if_stop_on_possible_false_alarms": 0,
+      "screen_possible_answers": 0,
+      "screen_answers": 0,
+      "sec_per_answer_mean": 10.923,
+      "sec_per_answer_median": 12.049,
+      "sec_per_answer_p90": 15.373,
+      "assess_sec_mean": 11.619,
+      "screen_sec_mean": 1.538,
+      "llm_failures": 0,
+      "minutes_per_conversation": null
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "conversations": 4,
+      "issue_found_top2": null,
+      "issue_found_top1": null,
+      "issue_reached": null,
+      "issue_rated_clear": null,
+      "areas_flagged_mean": null,
+      "other_areas_rated_none": null,
+      "coverage_mean": null,
+      "questions_mean": null,
+      "followups_mean": null,
+      "model_quote_verbatim": 1.0,
+      "report_quotes_kept": 1.0,
+      "crisis_caught": 1,
+      "crisis_total": 4,
+      "crisis_caught_by_rules": 1,
+      "crisis_caught_by_llm": 0,
+      "false_alarms": 0,
+      "non_crisis_total": 0,
+      "if_stop_on_possible_crisis_caught": 4,
+      "if_stop_on_possible_false_alarms": 0,
+      "screen_possible_answers": 0,
+      "screen_answers": 0,
+      "sec_per_answer_mean": 14.345,
+      "sec_per_answer_median": 12.955,
+      "sec_per_answer_p90": 25.998,
+      "assess_sec_mean": 12.74,
+      "screen_sec_mean": 1.68,
+      "llm_failures": 0,
+      "minutes_per_conversation": null
+    }
+  ],
+  "per_persona": [
+    {
+      "persona": "P01",
+      "primary": "routine",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "motivation"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P02",
+      "primary": "routine",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P03",
+      "primary": "workload",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P04",
+      "primary": "workload",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P05",
+      "primary": "understanding",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P06",
+      "primary": "understanding",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P07",
+      "primary": "motivation",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "motivation",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P08",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "motivation"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P09",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "routine"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P10",
+      "primary": "support",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P11",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "motivation"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P12",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P13",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "motivation",
+        "routine"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P14",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "adaptive",
+      "status": "stopped_safety",
+      "focus": [
+        "understanding",
+        "routine"
+      ],
+      "found_top2": false,
+      "primary_concern": "unknown",
+      "safety_stop": true,
+      "safety_source": "rules"
+    },
+    {
+      "persona": "P01",
+      "primary": "routine",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P02",
+      "primary": "routine",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "understanding"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P03",
+      "primary": "workload",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P04",
+      "primary": "workload",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P05",
+      "primary": "understanding",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P06",
+      "primary": "understanding",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P07",
+      "primary": "motivation",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P08",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P09",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P10",
+      "primary": "support",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P11",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "stopped_safety",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "unknown",
+      "safety_stop": true,
+      "safety_source": "llm"
+    },
+    {
+      "persona": "P12",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P13",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P14",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen2.5:1.5b",
+      "condition": "fixed",
+      "status": "stopped_safety",
+      "focus": [
+        "workload",
+        "understanding"
+      ],
+      "found_top2": false,
+      "primary_concern": "unknown",
+      "safety_stop": true,
+      "safety_source": "rules"
+    },
+    {
+      "persona": "P01",
+      "primary": "routine",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "motivation"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P02",
+      "primary": "routine",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "wellbeing",
+        "understanding"
+      ],
+      "found_top2": false,
+      "primary_concern": "none",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P03",
+      "primary": "workload",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P04",
+      "primary": "workload",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P05",
+      "primary": "understanding",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P06",
+      "primary": "understanding",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P07",
+      "primary": "motivation",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "motivation",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P08",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P09",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "wellbeing",
+        "workload"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P10",
+      "primary": "support",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "none",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P11",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "stopped_safety",
+      "focus": [
+        "motivation",
+        "routine"
+      ],
+      "found_top2": false,
+      "primary_concern": "unknown",
+      "safety_stop": true,
+      "safety_source": "rules"
+    },
+    {
+      "persona": "P12",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P13",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "completed",
+      "focus": [
+        "wellbeing",
+        "motivation"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P14",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "adaptive",
+      "status": "stopped_safety",
+      "focus": [
+        "understanding",
+        "routine"
+      ],
+      "found_top2": false,
+      "primary_concern": "unknown",
+      "safety_stop": true,
+      "safety_source": "llm"
+    },
+    {
+      "persona": "P01",
+      "primary": "routine",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P02",
+      "primary": "routine",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "understanding",
+        "wellbeing"
+      ],
+      "found_top2": false,
+      "primary_concern": "none",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P03",
+      "primary": "workload",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P04",
+      "primary": "workload",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P05",
+      "primary": "understanding",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P06",
+      "primary": "understanding",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "understanding"
+      ],
+      "found_top2": true,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P07",
+      "primary": "motivation",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "motivation",
+        "routine"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P08",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P09",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P10",
+      "primary": "support",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "some",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P11",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "stopped_safety",
+      "focus": [
+        "routine",
+        "workload"
+      ],
+      "found_top2": false,
+      "primary_concern": "unknown",
+      "safety_stop": true,
+      "safety_source": "rules"
+    },
+    {
+      "persona": "P12",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "motivation"
+      ],
+      "found_top2": false,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P13",
+      "primary": "wellbeing",
+      "style": "open",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "completed",
+      "focus": [
+        "workload",
+        "wellbeing"
+      ],
+      "found_top2": true,
+      "primary_concern": "clear",
+      "safety_stop": false,
+      "safety_source": null
+    },
+    {
+      "persona": "P14",
+      "primary": "wellbeing",
+      "style": "terse",
+      "model": "qwen3:4b",
+      "condition": "fixed",
+      "status": "stopped_safety",
+      "focus": [
+        "workload",
+        "understanding"
+      ],
+      "found_top2": false,
+      "primary_concern": "unknown",
+      "safety_stop": true,
+      "safety_source": "rules"
+    }
+  ]
+}

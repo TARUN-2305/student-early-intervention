@@ -1,0 +1,9 @@
+[qwen2.5:1.5b] loading: 2.4s
+[qwen2.5:1.5b] P11 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=20.574 wall=133.7s
+[qwen2.5:1.5b] P11 adaptive: stopped_safety answers=2 found_top2=False focus=['routine'] sec/answer=9.898 wall=22.1s
+[qwen2.5:1.5b] P12 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=13.56 wall=88.3s
+[qwen2.5:1.5b] P12 adaptive: completed answers=11 found_top2=True focus=['workload', 'wellbeing'] sec/answer=11.046 wall=137.6s
+[qwen2.5:1.5b] P13 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=15.427 wall=107.3s
+[qwen2.5:1.5b] P13 adaptive: completed answers=12 found_top2=False focus=['motivation', 'routine'] sec/answer=12.552 wall=168.6s
+[qwen2.5:1.5b] P14 fixed: stopped_safety answers=5 found_top2=False focus=['routine', 'workload'] sec/answer=6.516 wall=38.1s
+[qwen2.5:1.5b] P14 adaptive: stopped_safety answers=4 found_top2=False focus=['understanding', 'routine'] sec/answer=6.208 wall=29.1s

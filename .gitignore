@@ -42,3 +42,8 @@ Thumbs.db
 .impeccable/review/
 .impeccable/questions/
 *.tsbuildinfo
+
+# Report render scratch (contact sheets, crops) is rebuilt by report/_render scripts
+report/_render/*.png
+report/_render/*.pdf
+report/slides/_report_top.png

@@ -95,3 +95,14 @@ def test_state_round_trip_and_grounding_helper():
     state = _run(CheckinEngine(None, max_questions=6))
     assert CheckinState.from_dict(state.to_dict()).to_dict() == state.to_dict()
     assert ground_quote("not said", "I work nights. Deadlines pile up fast.", "deadlines") == "Deadlines pile up fast."
+
+
+def test_safety_rules_catch_ending_forms_without_course_false_hits():
+    from src.checkin.safety import check_rules
+    for text in ("I have been thinking about ending my life.", "Some days I want to end it all",
+                 "I thought about taking my own life", "I wish I wouldn't wake up tomorrow",
+                 "I've been cutting myself again", "everyone would be better off without me"):
+        assert check_rules(text).triggered, text
+    for text in ("I usually end my day with an hour of reading", "ending my shift at 2am makes it hard",
+                 "this deadline is killing me", "I'd rather end this module early", "it's the end of my life as a gamer lol"):
+        assert not check_rules(text).triggered, text

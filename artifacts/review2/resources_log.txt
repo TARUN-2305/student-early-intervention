@@ -1,0 +1,75 @@
+[codecarbon INFO @ 15:30:54] offline tracker init
+[codecarbon WARNING @ 15:30:54] Multiple instances of codecarbon are allowed to run at the same time.
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+2026-12-07 15:31:00 [INFO] [src.data.oulad_pipeline]: Generating OULAD checkpoint dataset 'week_8' (Cutoff Day 56)...
+2026-12-07 15:31:01 [INFO] [src.data.oulad_pipeline]: Cohort built at cutoff day 56: N=26,522 (At-Risk=11,137, Safe=15,385, Base Rate=0.420)
+2026-12-07 15:31:01 [INFO] [src.data.oulad_pipeline]: Aggregated 51,578 assessment submissions for 24,375 students at day 56.
+2026-12-07 15:31:01 [INFO] [src.data.oulad_pipeline]: Vectorized streaming of studentVle chunks up to cutoff day 56...
+2026-12-07 15:31:09 [INFO] [src.data.oulad_pipeline]: Vectorized aggregation complete for 29,083 students at cutoff day 56.
+2026-12-07 15:31:10 [INFO] [src.data.oulad_pipeline]: Saved week_8 checkpoint matrix to C:\Users\tarun\AppData\Local\Temp\tmp_pi8b7r1\oulad_checkpoint_week_8.parquet and C:\Users\tarun\AppData\Local\Temp\tmp_pi8b7r1\oulad_checkpoint_week_8.csv
+{"task": "etl_week8_chunked", "seconds": 9.73, "peak_rss_mb": 417.2, "rss_increase_mb": 187.9, "cpu_busy_seconds": 38.14, "energy_wh_est": 0.0741, "co2_g_est": 0.0496, "rows_out": 26522}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "vle_full_load_in_memory", "seconds": 7.68, "peak_rss_mb": 824.3, "rss_increase_mb": 578.7, "cpu_busy_seconds": 40.64, "energy_wh_est": 0.0696, "co2_g_est": 0.0466, "rows_in": 10655280}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=4', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=4', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=4', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+  warnings.warn(
+C:\Users\tarun\Downloads\files\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1435: FutureWarning: 'n_jobs' has no effect since 1.8 and will be removed in 1.10. You provided 'n_jobs=4', please leave it unspecified.
+  warnings.warn(msg, category=FutureWarning)
+{"task": "train_logistic_regression_week8", "seconds": 0.457, "peak_rss_mb": 275.1, "rss_increase_mb": 8.8, "cpu_busy_seconds": 12.02, "energy_wh_est": 0.004, "co2_g_est": 0.0027, "train_rows": 11430}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "score_logistic_regression_week8", "seconds": 0.051, "peak_rss_mb": 270.9, "rss_increase_mb": 2.6, "cpu_busy_seconds": 12.89, "energy_wh_est": 0.0005, "co2_g_est": 0.0003, "test_rows": 15092}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "train_random_forest_week8", "seconds": 2.358, "peak_rss_mb": 307.1, "rss_increase_mb": 36.2, "cpu_busy_seconds": 15.64, "energy_wh_est": 0.0203, "co2_g_est": 0.0136, "train_rows": 11430}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "score_random_forest_week8", "seconds": 0.203, "peak_rss_mb": 307.0, "rss_increase_mb": 6.5, "cpu_busy_seconds": 5.3, "energy_wh_est": 0.0018, "co2_g_est": 0.0012, "test_rows": 15092}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "train_xgboost_week8", "seconds": 2.122, "peak_rss_mb": 290.0, "rss_increase_mb": 21.1, "cpu_busy_seconds": 15.72, "energy_wh_est": 0.0188, "co2_g_est": 0.0126, "train_rows": 11430}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "score_xgboost_week8", "seconds": 0.102, "peak_rss_mb": 272.3, "rss_increase_mb": 5.1, "cpu_busy_seconds": 9.23, "energy_wh_est": 0.0008, "co2_g_est": 0.0006, "test_rows": 15092}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "train_lightgbm_week8", "seconds": 1.163, "peak_rss_mb": 277.8, "rss_increase_mb": 16.4, "cpu_busy_seconds": 13.03, "energy_wh_est": 0.0098, "co2_g_est": 0.0066, "train_rows": 11430}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "score_lightgbm_week8", "seconds": 0.204, "peak_rss_mb": 272.3, "rss_increase_mb": 7.2, "cpu_busy_seconds": 9.22, "energy_wh_est": 0.002, "co2_g_est": 0.0013, "test_rows": 15092}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "shap_reasons_200_students", "seconds": 3.262, "peak_rss_mb": 287.1, "rss_increase_mb": 1.1, "cpu_busy_seconds": 18.44, "energy_wh_est": 0.0273, "co2_g_est": 0.0183, "students": 200, "served_model": "random_forest"}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "stt_local_whisper_small", "seconds": 4.052, "peak_rss_mb": 659.0, "rss_increase_mb": 149.2, "cpu_busy_seconds": 32.92, "energy_wh_est": 0.036, "co2_g_est": 0.0241, "audio_seconds": 10.62, "words": 28}
+{"task": "stt_groq_whisper_large_v3_turbo", "seconds": 10.434, "peak_rss_mb": 484.6, "rss_increase_mb": 6.2, "cpu_busy_seconds": 18.59, "energy_wh_est": 0.0568, "co2_g_est": 0.038, "audio_seconds": 10.62, "words": 28}
+{"task": "llm_qwen2.5_1.5b_6_answers", "seconds": 80.293, "peak_rss_mb": 183.7, "rss_increase_mb": 5.6, "cpu_busy_seconds": 741.3, "energy_wh_est": 0.765, "co2_g_est": 0.5127, "answers": 6, "completion_tokens": 553}
+skip qwen3:4b: LLMError
+wrote C:\Users\tarun\Downloads\files\artifacts\review2\resources\resources.json
+[codecarbon INFO @ 15:35:20] offline tracker init
+[codecarbon WARNING @ 15:35:20] Multiple instances of codecarbon are allowed to run at the same time.
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "llm_qwen2.5_1.5b_6_answers", "seconds": 92.168, "peak_rss_mb": 170.8, "rss_increase_mb": 1.5, "cpu_busy_seconds": 750.08, "energy_wh_est": 0.8195, "co2_g_est": 0.5492, "answers": 6, "completion_tokens": 570}
+{"model_process_rss_mb": 849.2, "model_process_private_mb": 1244.6}
+C:\Users\tarun\Downloads\files\scripts\measure_resources.py:87: FutureWarning: The save_to_* parameters are deprecated and will be removed in a future version. Use output_methods=[OutputMethod.CSV, ...] instead.
+  tracker = OfflineEmissionsTracker(country_iso_code="IND", measure_power_secs=1, save_to_file=False,
+{"task": "llm_qwen3_4b_6_answers", "seconds": 149.513, "peak_rss_mb": 174.3, "rss_increase_mb": 0.7, "cpu_busy_seconds": 1117.94, "energy_wh_est": 1.349, "co2_g_est": 0.904, "answers": 6, "completion_tokens": 542}
+{"model_process_rss_mb": 2537.2, "model_process_private_mb": 3229.6}
+wrote C:\Users\tarun\Downloads\files\artifacts\review2\resources\resources.json

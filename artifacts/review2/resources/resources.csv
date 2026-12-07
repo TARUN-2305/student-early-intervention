@@ -1,0 +1,16 @@
+task,seconds,peak_rss_mb,rss_increase_mb,cpu_busy_seconds,energy_wh_est,co2_g_est,note,rows_out,rows_in,train_rows,test_rows,ms_per_student,students,served_model,audio_seconds,words,seconds_per_audio_minute,answers,completion_tokens,seconds_per_answer,energy_wh_per_answer_est,model_process_rss_mb,model_process_private_mb
+etl_week8_chunked,9.73,417.2,187.9,38.14,0.0741,0.0496,"Builds the day-56 feature table, streaming the 10.6M-row click log in chunks",26522,,,,,,,,,,,,,,,
+vle_full_load_in_memory,7.68,824.3,578.7,40.64,0.0696,0.0466,For comparison: loading the whole click log into memory at once (what chunking avoids),,10655280,,,,,,,,,,,,,,
+train_logistic_regression_week8,0.457,275.1,8.8,12.02,0.004,0.0027,"Preprocess + fit + isotonic calibration (3-fold) + threshold, 2013 students",,,11430,,,,,,,,,,,,,
+score_logistic_regression_week8,0.051,270.9,2.6,12.89,0.0005,0.0003,Calibrated estimates for every 2014 student at day 56,,,,15092,0.0034,,,,,,,,,,,
+train_random_forest_week8,2.358,307.1,36.2,15.64,0.0203,0.0136,"Preprocess + fit + isotonic calibration (3-fold) + threshold, 2013 students",,,11430,,,,,,,,,,,,,
+score_random_forest_week8,0.203,307.0,6.5,5.3,0.0018,0.0012,Calibrated estimates for every 2014 student at day 56,,,,15092,0.0135,,,,,,,,,,,
+train_xgboost_week8,2.122,290.0,21.1,15.72,0.0188,0.0126,"Preprocess + fit + isotonic calibration (3-fold) + threshold, 2013 students",,,11430,,,,,,,,,,,,,
+score_xgboost_week8,0.102,272.3,5.1,9.23,0.0008,0.0006,Calibrated estimates for every 2014 student at day 56,,,,15092,0.0068,,,,,,,,,,,
+train_lightgbm_week8,1.163,277.8,16.4,13.03,0.0098,0.0066,"Preprocess + fit + isotonic calibration (3-fold) + threshold, 2013 students",,,11430,,,,,,,,,,,,,
+score_lightgbm_week8,0.204,272.3,7.2,9.22,0.002,0.0013,Calibrated estimates for every 2014 student at day 56,,,,15092,0.0135,,,,,,,,,,,
+shap_reasons_200_students,3.262,287.1,1.1,18.44,0.0273,0.0183,Reasons (SHAP) for 200 students with the served model,,,,,16.31,200,random_forest,,,,,,,,,
+stt_local_whisper_small,4.052,659.0,149.2,32.92,0.036,0.0241,"faster-whisper small, int8 on CPU, warm",,,,,,,,10.62,28,22.89,,,,,,
+stt_groq_whisper_large_v3_turbo,10.434,484.6,6.2,18.59,0.0568,0.038,"Hosted; laptop energy covers upload and waiting only, not the provider's servers",,,,,,,,10.62,28,58.93,,,,,,
+llm_qwen2.5_1.5b_6_answers,92.168,170.8,1.5,750.08,0.8195,0.5492,Safety screen + understanding step for 6 fixed answers (Ollama runs as its own process; machine-mode energy includes it),,,,,,,,,,,6,570,15.36,0.1366,849.2,1244.6
+llm_qwen3_4b_6_answers,149.513,174.3,0.7,1117.94,1.349,0.904,Safety screen + understanding step for 6 fixed answers (Ollama runs as its own process; machine-mode energy includes it),,,,,,,,,,,6,542,24.92,0.2248,2537.2,3229.6

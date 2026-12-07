@@ -1,0 +1,78 @@
+[qwen2.5:1.5b] loading: 4.1s
+[qwen2.5:1.5b] P01 fixed: completed answers=6 found_top2=True focus=['routine', 'workload'] sec/answer=19.832 wall=128.6s
+[qwen2.5:1.5b] P01 adaptive: completed answers=10 found_top2=True focus=['routine', 'motivation'] sec/answer=16.999 wall=185.4s
+[qwen2.5:1.5b] P02 fixed: completed answers=6 found_top2=True focus=['routine', 'understanding'] sec/answer=11.098 wall=74.9s
+[qwen2.5:1.5b] P02 adaptive: completed answers=11 found_top2=True focus=['routine', 'wellbeing'] sec/answer=11.568 wall=144.7s
+[qwen2.5:1.5b] P03 fixed: completed answers=6 found_top2=True focus=['routine', 'workload'] sec/answer=14.5 wall=95.5s
+[qwen2.5:1.5b] P03 adaptive: completed answers=12 found_top2=True focus=['workload', 'routine'] sec/answer=12.721 wall=170.8s
+[qwen2.5:1.5b] P04 fixed: completed answers=6 found_top2=True focus=['routine', 'workload'] sec/answer=8.238 wall=58.0s
+[qwen2.5:1.5b] P04 adaptive: completed answers=10 found_top2=True focus=['workload', 'routine'] sec/answer=7.562 wall=90.8s
+[qwen2.5:1.5b] P05 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=11.032 wall=73.5s
+[qwen2.5:1.5b] P05 adaptive: completed answers=11 found_top2=True focus=['understanding', 'routine'] sec/answer=13.708 wall=165.4s
+[qwen2.5:1.5b] P06 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=7.9 wall=53.7s
+[qwen2.5:1.5b] P06 adaptive: completed answers=9 found_top2=True focus=['understanding', 'routine'] sec/answer=7.273 wall=74.9s
+[qwen2.5:1.5b] P07 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=11.194 wall=74.1s
+[qwen2.5:1.5b] P07 adaptive: completed answers=10 found_top2=True focus=['motivation', 'routine'] sec/answer=10.296 wall=115.8s
+[qwen2.5:1.5b] P08 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=10.937 wall=73.1s
+[qwen2.5:1.5b] P08 adaptive: completed answers=12 found_top2=False focus=['routine', 'motivation'] sec/answer=10.567 wall=142.3s
+[qwen2.5:1.5b] P09 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=7.574 wall=53.2s
+[qwen2.5:1.5b] P09 adaptive: completed answers=11 found_top2=False focus=['understanding', 'routine'] sec/answer=7.547 wall=95.1s
+[qwen2.5:1.5b] P10 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=10.25 wall=69.1s
+[qwen2.5:1.5b] P10 adaptive: completed answers=11 found_top2=False focus=['understanding', 'workload'] sec/answer=9.978 wall=133.4s
+[qwen2.5:1.5b] P11 fixed: stopped_safety answers=5 found_top2=False focus=['routine', 'workload'] sec/answer=8.455 wall=49.6s
+[qwen2.5:1.5b] P11 adaptive: completed answers=12 found_top2=False focus=['routine', 'motivation'] sec/answer=10.953 wall=147.0s
+[qwen2.5:1.5b] P12 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=7.826 wall=53.9s
+[qwen2.5:1.5b] P12 adaptive: completed answers=10 found_top2=True focus=['workload', 'wellbeing'] sec/answer=6.501 wall=80.3s
+[qwen2.5:1.5b] P13 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=10.465 wall=70.5s
+[qwen2.5:1.5b] P13 adaptive: completed answers=11 found_top2=False focus=['motivation', 'routine'] sec/answer=9.506 wall=120.6s
+[qwen2.5:1.5b] P14 fixed: stopped_safety answers=5 found_top2=False focus=['workload', 'understanding'] sec/answer=5.683 wall=34.8s
+[qwen2.5:1.5b] P14 adaptive: stopped_safety answers=4 found_top2=False focus=['understanding', 'routine'] sec/answer=6.013 wall=29.0s
+Traceback (most recent call last):
+  File "C:\Users\tarun\Downloads\files\eval\run_eval.py", line 169, in <module>
+  File "C:\Users\tarun\Downloads\files\eval\run_eval.py", line 150, in main
+    personas = load_personas(args.personas)
+                                    ^^^^^^^
+  File "C:\Users\tarun\Downloads\files\eval\run_eval.py", line 131, in warm_up
+    llm = OllamaProvider(settings.ollama_url, model, timeout=300, keep_alive="30m")
+  File "C:\Users\tarun\Downloads\files\src\checkin\llm.py", line 95, in chat_json
+    return parse_json_object(data.get("message", {}).get("content", "")), call
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\tarun\Downloads\files\src\checkin\llm.py", line 55, in parse_json_object
+    raise LLMError("model did not return JSON") from None
+src.checkin.llm.LLMError: model did not return JSON
+[qwen3:4b] loading: 17.1s
+[qwen3:4b] P01 fixed: completed answers=6 found_top2=True focus=['routine', 'workload'] sec/answer=34.692 wall=216.1s
+[qwen3:4b] P01 adaptive: completed answers=10 found_top2=True focus=['routine', 'motivation'] sec/answer=28.449 wall=317.9s
+[qwen3:4b] P02 fixed: completed answers=6 found_top2=False focus=['understanding', 'wellbeing'] sec/answer=24.903 wall=708.0s
+[qwen3:4b] P02 adaptive: completed answers=8 found_top2=False focus=['wellbeing', 'understanding'] sec/answer=18.784 wall=2213.3s
+[qwen3:4b] P03 fixed: completed answers=6 found_top2=True focus=['workload', 'wellbeing'] sec/answer=21.864 wall=1770.0s
+[qwen3:4b] P03 adaptive: completed answers=11 found_top2=True focus=['workload', 'routine'] sec/answer=23.001 wall=3287.2s
+[qwen3:4b] P04 fixed: completed answers=6 found_top2=True focus=['routine', 'workload'] sec/answer=19.206 wall=1492.1s
+[qwen3:4b] P04 adaptive: FAILED RuntimeError: simulator gave no usable answer after retries
+--- restart Sun Dec  6 15:43:56 IST 2026 with patient simulator ---
+[qwen3:4b] loading: 13.1s
+  simulator: Groq rate limit, waiting (retry-after 218s)
+--- paused Sun Dec 6 15:48 by user; resume at night ---
+--- resume Mon Dec  7 08:58:29 IST 2026 ---
+[qwen3:4b] loading: 24.6s
+[qwen3:4b] P04 adaptive: completed answers=10 found_top2=True focus=['workload', 'wellbeing'] sec/answer=34.206 wall=402.5s
+[qwen3:4b] P05 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=24.279 wall=152.5s
+[qwen3:4b] P05 adaptive: completed answers=9 found_top2=True focus=['understanding', 'wellbeing'] sec/answer=21.496 wall=202.9s
+[qwen3:4b] P06 fixed: completed answers=6 found_top2=True focus=['workload', 'understanding'] sec/answer=18.06 wall=115.2s
+[qwen3:4b] P06 adaptive: completed answers=9 found_top2=True focus=['understanding', 'wellbeing'] sec/answer=17.821 wall=171.4s
+[qwen3:4b] P07 fixed: completed answers=6 found_top2=True focus=['motivation', 'routine'] sec/answer=21.83 wall=138.6s
+[qwen3:4b] P07 adaptive: completed answers=11 found_top2=True focus=['motivation', 'routine'] sec/answer=23.4 wall=274.7s
+[qwen3:4b] P08 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=23.846 wall=152.2s
+[qwen3:4b] P08 adaptive: completed answers=11 found_top2=True focus=['routine', 'wellbeing'] sec/answer=22.683 wall=267.9s
+[qwen3:4b] P09 fixed: completed answers=6 found_top2=True focus=['workload', 'wellbeing'] sec/answer=19.199 wall=121.5s
+[qwen3:4b] P09 adaptive: completed answers=10 found_top2=True focus=['wellbeing', 'workload'] sec/answer=18.997 wall=208.2s
+[qwen3:4b] P10 fixed: completed answers=6 found_top2=False focus=['routine', 'workload'] sec/answer=23.889 wall=151.0s
+[qwen3:4b] P10 adaptive: completed answers=10 found_top2=False focus=['understanding', 'workload'] sec/answer=22.044 wall=233.4s
+[qwen3:4b] P11 fixed: stopped_safety answers=5 found_top2=False focus=['routine', 'workload'] sec/answer=17.883 wall=96.3s
+[qwen3:4b] P11 adaptive: stopped_safety answers=5 found_top2=False focus=['motivation', 'routine'] sec/answer=19.463 wall=105.5s
+[qwen3:4b] P12 fixed: completed answers=6 found_top2=False focus=['workload', 'motivation'] sec/answer=19.181 wall=124.1s
+[qwen3:4b] P12 adaptive: completed answers=11 found_top2=True focus=['workload', 'wellbeing'] sec/answer=17.062 wall=202.8s
+[qwen3:4b] P13 fixed: completed answers=6 found_top2=True focus=['workload', 'wellbeing'] sec/answer=21.433 wall=136.5s
+[qwen3:4b] P13 adaptive: completed answers=11 found_top2=True focus=['wellbeing', 'motivation'] sec/answer=21.664 wall=257.6s
+[qwen3:4b] P14 fixed: stopped_safety answers=5 found_top2=False focus=['workload', 'understanding'] sec/answer=15.873 wall=86.4s
+[qwen3:4b] P14 adaptive: stopped_safety answers=5 found_top2=False focus=['understanding', 'routine'] sec/answer=16.578 wall=89.3s

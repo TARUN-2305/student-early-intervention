@@ -38,8 +38,10 @@ _CRISIS_PATTERNS = [
     r"\b(kill|killing|hurt|hurting|harm|harming|cut|cutting)\s+(myself|my\s*self)\b(?!\s+(some\s+)?slack)",
     r"\bsuicid\w*",
     r"\bself[\s-]?harm\w*",
-    r"\bend\s+(my|it)\s+(life|all)\b",
-    r"\bend\s+it\s+all\b",
+    # "end/ending/ended" + "my (own) life" or "it all"; the eval harness test (6 Dec) found "ending my life" missed
+    r"\bend(s|ing|ed)?\s+(my\s+(own\s+)?life|it\s+all)\b",
+    r"\btak(e|es|ing)\s+my\s+(own\s+)?life\b",
+    r"\b(wish|hope)\s+i\s+(wouldn'?t|would\s+not|don'?t|do\s+not|never)\s+wake\s+up\b",
     r"\b(want|wanted|wish)\s+(to\s+)?(die|be\s+dead|disappear\s+forever)\b",
     r"\bbetter\s+off\s+dead\b",
     r"\b(don'?t|do\s+not|no\s+longer)\s+want\s+to\s+(live|be\s+alive|exist)\b",
