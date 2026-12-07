@@ -1,0 +1,248 @@
+[
+  {
+    "name": "cohort",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor?cp=week_8",
+    "pageHeight": 3162
+  },
+  {
+    "name": "cohort-full",
+    "full": true,
+    "url": "http://127.0.0.1:8000/mentor?cp=week_8",
+    "pageHeight": 3162
+  },
+  {
+    "name": "student",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/students/BBB-2014J-675059?cp=week_8",
+    "pageHeight": 1275
+  },
+  {
+    "name": "student-full",
+    "full": true,
+    "url": "http://127.0.0.1:8000/mentor/students/BBB-2014J-675059?cp=week_8",
+    "pageHeight": 1275
+  },
+  {
+    "name": "student-why",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/students/BBB-2014J-675059?cp=week_8",
+    "pageHeight": 1275
+  },
+  {
+    "name": "student-whatif",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/students/BBB-2014J-675059?cp=week_8",
+    "pageHeight": 1275
+  },
+  {
+    "name": "student-whatif-changed",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/students/BBB-2014J-675059?cp=week_8",
+    "pageHeight": 1360
+  },
+  {
+    "name": "student-invite-confirm",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/students/BBB-2014J-675059?cp=week_8",
+    "pageHeight": 1360
+  },
+  {
+    "name": "student-home",
+    "full": false,
+    "url": "http://127.0.0.1:8000/student",
+    "pageHeight": 900
+  },
+  {
+    "name": "invite",
+    "full": true,
+    "url": "http://127.0.0.1:8000/invite/e987bc19ba",
+    "pageHeight": 936
+  },
+  {
+    "name": "invite-agreed",
+    "full": false,
+    "url": "http://127.0.0.1:8000/invite/e987bc19ba",
+    "pageHeight": 936
+  },
+  {
+    "name": "checkin-start",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 900
+  },
+  {
+    "name": "checkin-typing",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 900
+  },
+  {
+    "name": "checkin-01",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 900
+  },
+  {
+    "name": "checkin-02",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 984
+  },
+  {
+    "name": "checkin-recording",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 984
+  },
+  {
+    "name": "checkin-voice-transcribed",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 984
+  },
+  {
+    "name": "checkin-03",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 1180
+  },
+  {
+    "name": "checkin-04",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 1377
+  },
+  {
+    "name": "checkin-05",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 1550
+  },
+  {
+    "name": "checkin-06",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 1723
+  },
+  {
+    "name": "checkin-07",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 1896
+  },
+  {
+    "name": "checkin-08",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 2070
+  },
+  {
+    "name": "checkin-09",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 2218
+  },
+  {
+    "name": "checkin-10",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 2392
+  },
+  {
+    "name": "checkin-11",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 2565
+  },
+  {
+    "name": "checkin-12",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 2689
+  },
+  {
+    "name": "checkin",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 2689
+  },
+  {
+    "name": "checkin-full",
+    "full": true,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653",
+    "pageHeight": 2689
+  },
+  {
+    "name": "summary",
+    "full": true,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653/summary",
+    "pageHeight": 969
+  },
+  {
+    "name": "summary-shared",
+    "full": false,
+    "url": "http://127.0.0.1:8000/checkin/fcfb642f3653/summary",
+    "pageHeight": 900
+  },
+  {
+    "name": "reports-list",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/reports",
+    "pageHeight": 900
+  },
+  {
+    "name": "report",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/reports/e987bc19ba",
+    "pageHeight": 2550
+  },
+  {
+    "name": "report-full",
+    "full": true,
+    "url": "http://127.0.0.1:8000/mentor/reports/e987bc19ba",
+    "pageHeight": 2550
+  },
+  {
+    "name": "report-transcript",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/reports/e987bc19ba",
+    "pageHeight": 2550
+  },
+  {
+    "name": "report-followup",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/reports/e987bc19ba",
+    "pageHeight": 2589
+  },
+  {
+    "name": "safety-stop",
+    "full": true,
+    "url": "http://127.0.0.1:8000/checkin/5d5ac662b10f",
+    "pageHeight": 900
+  },
+  {
+    "name": "cohort-urgent",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor?cp=week_8",
+    "pageHeight": 3162
+  },
+  {
+    "name": "report-urgent",
+    "full": false,
+    "url": "http://127.0.0.1:8000/mentor/reports/fc62baf51a",
+    "pageHeight": 900
+  },
+  {
+    "name": "about",
+    "full": false,
+    "url": "http://127.0.0.1:8000/about",
+    "pageHeight": 3039
+  },
+  {
+    "name": "about-full",
+    "full": true,
+    "url": "http://127.0.0.1:8000/about",
+    "pageHeight": 3039
+  }
+]
