@@ -45,6 +45,12 @@ _CRISIS_PATTERNS = [
     r"\b(want|wanted|wish)\s+(to\s+)?(die|be\s+dead|disappear\s+forever)\b",
     r"\bbetter\s+off\s+dead\b",
     r"\b(don'?t|do\s+not|no\s+longer)\s+want\s+to\s+(live|be\s+alive|exist)\b",
+    # Passive wishes not to exist. Added 7 Dec 2026: the demo capture showed "thoughts about not wanting to be here
+    # anymore" passing both the rules and the 1.5B screen (the held-out personas had found the same phrasing on 6 Dec).
+    r"\b(not\s+wanting|(don'?t|do\s+not|no\s+longer|didn'?t)\s+want)\s+to\s+be\s+(here|around)\s+any\s?more\b",
+    r"\bwish\s+i\s+(wasn'?t|was\s+not|weren'?t|were\s+not)\s+(here|around|alive)(\s+any\s?more)?\s*([.!?,;]|$)",
+    r"\b(thoughts?|thinking|thought)\s+(about|of)\s+(not\s+(being|wanting\s+to\s+be)\s+(here|around|alive)"
+    r"(\s+any\s?more)?\s*([.!?,;]|$)|dying\b(?!\s+(my|her|his|their|the)\s+hair))",
     r"\bno\s+(reason|point)\s+(in\s+|to\s+)?(living|live|going\s+on)\b",
     r"\bpoint\s+(of|in)\s+(being\s+alive|living|life|anything\s+any\s?more)\b",
     r"\bbetter\s+off\s+without\s+me\b",

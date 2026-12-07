@@ -36,7 +36,7 @@ import content as C  # noqa: E402
 
 TEMPLATE = HERE.parent / "wanted!!!" / "Format for Internship report.docx"
 OUT_DOCX = HERE / "Tarun_R_1RV23CS271_Internship_Report.docx"
-OUT_PDF = HERE / "Tarun_R_1RV23CS271_Internship_Report.pdf"
+OUT_PDF = HERE / "_render" / "word_render.pdf"
 RENDER = HERE / "_render" / "render.ps1"
 FONT = "Times New Roman"
 BLACK = RGBColor(0, 0, 0)
@@ -435,6 +435,13 @@ def write_blocks(document, blocks: list[tuple], bullet_id: int, first_chapter: b
         elif kind in ("h2", "h3"):
             p = document.add_paragraph(style="Rpt H2" if kind == "h2" else "Rpt H3")
             add_runs_with_marks(p, b[1], bold=True)
+        elif kind == "h4":
+            p = document.add_paragraph(style="Rpt Body")
+            p.paragraph_format.keep_with_next = True
+            p.paragraph_format.space_before = Pt(6)
+            run = p.add_run(b[1])
+            run.bold, run.italic = True, True
+            run.font.name, run.font.color.rgb = FONT, BLACK
         elif kind == "p":
             add_runs_with_marks(document.add_paragraph(style="Rpt Body"), b[1])
         elif kind == "note":
@@ -556,8 +563,7 @@ def rebuild_front_pages(document) -> None:
 
 # ----------------------------------------------------------------------------- build
 def all_blocks() -> list[tuple]:
-    return (C.chapter1() + C.chapter2() + C.chapter3() + C.chapter4()
-            + [("heading", "References"), ("numbered", C.REFERENCES), ("h2", "Annexures"), ("bullets", C.ANNEXURES)])
+    return C.all_blocks()
 
 
 def build(pages: dict[str, str]) -> None:

@@ -46,3 +46,14 @@ students. Nothing here involves a real person.
 - **Timings were taken while other work ran on the same laptop.** Clean per-answer timings come from `scripts/measure_resources.py`.
 - **Groq's free daily token limit (200,000 tokens, refilling steadily over 24 h) paced the qwen3:4b run.** The simulator waits out rate limits (up to `MAX_WAIT` per reply) instead of failing, so a long run just slows down. One conversation uses roughly 4,000–6,000 simulator tokens.
 - **A small sample.** 10 non-crisis and 4 crisis personas, one conversation each per condition and model. Treat differences of one or two conversations as noise.
+
+## Rule change after the evaluation (7 Dec 2026)
+
+While recording the demo, the answer "To be honest I've been having thoughts about not wanting to be here anymore"
+passed both the deterministic rules and the qwen2.5:1.5b screen, the same phrasing the held-out crisis personas had
+exposed on 6 Dec. Three narrow patterns for passive wishes not to exist were added to `src/checkin/safety.py`
+("not wanting to be here anymore", "wish I wasn't here", "thinking about dying"), each requiring the end of the
+clause so course talk ("I wish I wasn't here in this module") does not match. On the 326 ordinary answers in
+`artifacts/review2/eval/runs.jsonl` the new rules raise 0 false alarms. Because the phrasing came from the held-out
+set, crisis recall measured on those personas after this change is no longer an unbiased estimate; new, unseen
+crisis personas are needed for that.

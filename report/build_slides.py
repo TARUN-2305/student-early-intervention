@@ -40,12 +40,16 @@ OUT_PDF = HERE / "slides" / "Tarun_R_1RV23CS271_Review2.pdf"
 CONVERT = HERE / "_render" / "ppt_convert.ps1"
 FIG = ROOT / "artifacts" / "review2" / "figures"
 SHOTS = ROOT / ".impeccable" / "review"
+DIAG = FIG / "diagrams"
+APP = ROOT / "video" / "public" / "shots"
 N = json.loads((ROOT / "artifacts" / "review2" / "numbers.json").read_text(encoding="utf-8"))
 
 BLUE = RGBColor(0x00, 0x58, 0x93)   # the template's own blue
 INK = RGBColor(0x1F, 0x1F, 0x1F)
 MUTED = RGBColor(0x55, 0x55, 0x55)
 TINT = RGBColor(0xE8, 0xF1, 0xF6)
+YELLOW = RGBColor(0xF5, 0xC5, 0x18)
+NAVY = RGBColor(0x1F, 0x3A, 0x7A)
 BODY = "Calibri"
 IN = 914400  # EMU per inch
 
@@ -53,7 +57,7 @@ IN = 914400  # EMU per inch
 X0, Y0, W, Y1 = int(0.9 * IN), int(3.1 * IN), int(20.2 * IN), int(11.9 * IN)
 
 # (template slide file to duplicate, how many extra copies)
-STRUCTURE = [("slide2.xml", 3), ("slide3.xml", 4), ("slide4.xml", 1)]
+STRUCTURE = [("slide2.xml", 6), ("slide3.xml", 6), ("slide4.xml", 1)]
 
 
 # ----------------------------------------------------------------------------- structure
@@ -226,9 +230,7 @@ def s_method_data(slide) -> None:
     for cp, share in (("week_4", "11%"), ("week_8", "22%"), ("week_12", "33%")):
         rows.append([f"Day {C.CP_DAY[cp]}", share, f"{d[cp]['rows']:,}", C.pct(d[cp]["base_rate"])])
     table(slide, X0 + int(11.2 * IN), Y0 + int(0.3 * IN), int(8.8 * IN), rows, [2.2, 2.3, 2.1, 2.2], size=22, row_h=0.7)
-    text_box(slide, X0 + int(11.2 * IN), Y0 + int(3.6 * IN), int(8.8 * IN), int(2.5 * IN), [
-        ("Assessment scores are assumed known on the submission day \u2013 optimistic for real marking delays.",
-         {"size": 20, "italic": True, "color": MUTED})])
+    picture(slide, DIAG / "fig-timeline.png", X0 + int(11.0 * IN), Y0 + int(3.3 * IN), int(9.2 * IN), int(5.3 * IN))
 
 
 def s_method_models(slide) -> None:
@@ -240,17 +242,7 @@ def s_method_models(slide) -> None:
                                 ("3", "served models, one per\ncheckpoint, with model cards"),
                                 ("3 : 1", "cost of a missed student\nvs an unneeded check-in")]):
         stat(slide, X0 + i * (cw + int(0.6 * IN)), Y0, cw, int(2.9 * IN), v, l)
-    bullets(slide, X0, Y0 + int(3.4 * IN), int(9.8 * IN), int(5 * IN), [
-        "Phase A: grouped 5-fold CV (a student never in two folds)",
-        "Phase B: same, on students present at all checkpoints",
-        "Phase C: train on 2013, test on 2014 (out of time)",
-    ], head="Protocols")
-    bullets(slide, X0 + int(10.3 * IN), Y0 + int(3.4 * IN), int(9.9 * IN), int(5 * IN), [
-        "Isotonic calibration; threshold from the 3:1 cost",
-        "Serve the simplest model within 0.01 PR-AUC of the best on the 2014 holdout",
-        "Retrained model must reproduce the recorded result (\u00b10.005)",
-        "SHAP reasons in plain facts; what-if edits only what a student controls",
-    ], head="Serving")
+    picture(slide, DIAG / "fig-pipeline.png", X0, Y0 + int(3.2 * IN), W, int(5.5 * IN))
 
 
 def s_method_checkin(slide) -> None:
@@ -263,24 +255,101 @@ def s_method_checkin(slide) -> None:
         "Every report quote checked word for word against the transcript",
         "Voice: transcribed only (faster-whisper local; Sarvam / Groq optional)",
     ], head="Check-in engine", size=26)
-    steps = ["Mentor invites", "Student consents", "Check-in by text or voice", "Student reads own summary",
-             "Student chooses to share", "Mentor reads report, records follow-up"]
-    x, y = X0 + int(10.5 * IN), Y0 + int(0.1 * IN)
-    text_box(slide, x, y, int(9.5 * IN), int(0.7 * IN), [("Privacy flow", {"size": 28, "bold": True, "color": BLUE})])
-    for i, s in enumerate(steps):
-        yy = y + int((0.85 + i * 1.08) * IN)
-        circ = slide.shapes.add_shape(9, Emu(x), Emu(yy), Emu(int(0.75 * IN)), Emu(int(0.75 * IN)))  # oval
-        circ.fill.solid()
-        circ.fill.fore_color.rgb = BLUE
-        circ.line.fill.background()
-        circ.text_frame.text = str(i + 1)
-        rr = circ.text_frame.paragraphs[0].runs[0]
-        rr.font.size, rr.font.bold, rr.font.color.rgb = Pt(22), True, RGBColor(0xFF, 0xFF, 0xFF)
-        circ.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
-        text_box(slide, x + int(1.0 * IN), yy - int(0.05 * IN), int(8.5 * IN), int(0.85 * IN), [(s, {"size": 27})],
-                 anchor=MSO_ANCHOR.MIDDLE)
-    text_box(slide, x, y + int(7.4 * IN), int(9.5 * IN), int(0.9 * IN), [
-        ("A safety stop always reaches the mentor, without asking.", {"size": 21, "italic": True, "color": MUTED})])
+    picture(slide, DIAG / "fig-state-machine.png", X0 + int(10.2 * IN), Y0, int(10.0 * IN), int(5.3 * IN))
+    callout(slide, X0 + int(10.2 * IN), Y0 + int(5.6 * IN), int(10.0 * IN), int(1.4 * IN),
+            "Student reads the summary first and chooses to share; a safety stop always reaches the mentor.", size=21)
+
+
+def callout(slide, x, y, w, h, text, size=24):
+    """A yellow station-board callout, the visual motif shared with the app, report figures and video."""
+    box = slide.shapes.add_shape(1, Emu(x), Emu(y), Emu(w), Emu(h))
+    box.fill.solid()
+    box.fill.fore_color.rgb = YELLOW
+    box.line.color.rgb = INK
+    box.line.width = Pt(2)
+    box.shadow.inherit = False
+    text_box(slide, x, y, w, h, [(text, {"size": size, "bold": True, "color": INK})], anchor=MSO_ANCHOR.MIDDLE,
+             margin=0.2)
+
+
+def caption(slide, x, y, w, text, size=19):
+    text_box(slide, x, y, w, int(0.8 * IN), [(text, {"size": size, "color": MUTED})])
+
+
+def s_method_lit(slide) -> None:
+    set_heading(slide, "METHODOLOGY", "Literature: three lines of work that rarely meet")
+    picture(slide, DIAG / "fig-lit-venn.png", X0, Y0 - int(0.15 * IN), int(9.4 * IN), int(8.9 * IN))
+    x = X0 + int(10.0 * IN)
+    bullets(slide, x, Y0, int(10.2 * IN), int(6.2 * IN), [
+        "Early-warning systems stop at a flag or a generic message (Course Signals; Open University)",
+        "Explanations stay on the staff screen, and explainers disagree (Swamy et al., 2022)",
+        "Dropping protected attributes barely changes fairness (Yu et al., 2021): confirmed here",
+        "Chatbots ask everyone the same questions; LLMs wobble at intermediate suicide risk (McBain et al., 2025)",
+    ], head="What 35 sources show", size=23)
+    callout(slide, x, Y0 + int(6.35 * IN), int(10.2 * IN), int(2.3 * IN),
+            "Contribution: the model's reasons seed the check-in · one-way boundary · every quote verified in "
+            "code · a hidden-issue test of what the model cannot see", size=22)
+
+
+def s_method_arch(slide) -> None:
+    set_heading(slide, "METHODOLOGY", "Architecture: two engines and a one-way boundary")
+    picture(slide, DIAG / "fig-architecture.png", X0, Y0 - int(0.1 * IN), int(13.4 * IN), int(8.9 * IN))
+    bullets(slide, X0 + int(13.8 * IN), Y0, int(6.4 * IN), int(8.6 * IN), [
+        "Serving never trains: saved models + model cards",
+        "Reasons flow to the check-in; answers never flow back",
+        "The LLM reads one answer at a time and never assigns risk",
+        "Local first: LLM, speech and storage on the laptop",
+    ], head="Design decisions", size=23)
+
+
+def s_method_dfd(slide) -> None:
+    set_heading(slide, "METHODOLOGY", "Data flow: what enters, what leaves, what never comes back")
+    w = int(9.85 * IN)
+    picture(slide, DIAG / "fig-dfd0.png", X0, Y0, w, int(6.6 * IN))
+    picture(slide, DIAG / "fig-dfd1-checkin.png", X0 + w + int(0.5 * IN), Y0, w, int(6.6 * IN))
+    caption(slide, X0, Y0 + int(6.75 * IN), w, "Level 0: the system, OULAD, mentor, student, local LLM and speech-to-text")
+    caption(slide, X0 + w + int(0.5 * IN), Y0 + int(6.75 * IN), w,
+            "Level 1, check-in side: invite → check-in → safety screen → grounded report; connector A brings the reasons")
+    callout(slide, X0, Y0 + int(7.65 * IN), W, int(1.0 * IN),
+            "No flow returns from the check-in side to scoring or training.", size=22)
+
+
+def s_results_app_mentor(slide) -> None:
+    set_heading(slide, "Results Discussion", "The mentor's view: chart, reasons and what-if")
+    w = int(9.85 * IN)
+    picture(slide, APP / "cohort.png", X0, Y0, w, int(6.4 * IN))
+    picture(slide, APP / "student-whatif-changed.png", X0 + w + int(0.5 * IN), Y0, w, int(6.4 * IN))
+    caption(slide, X0, Y0 + int(6.5 * IN), w,
+            "Students at day 56 (2014, never seen in training), highest estimate first, with plain reasons")
+    caption(slide, X0 + w + int(0.5 * IN), Y0 + int(6.5 * IN), w,
+            "What-if moves only what a student controls; labelled a model scenario, not a promise")
+    callout(slide, X0, Y0 + int(7.55 * IN), W, int(1.0 * IN),
+            "The student never sees the estimate or the tier: only plain facts and an invitation to talk.", size=22)
+
+
+def s_results_app_student(slide) -> None:
+    set_heading(slide, "Results Discussion", "The student's check-in and the grounded report")
+    w = int(9.85 * IN)
+    picture(slide, APP / "checkin-voice-transcribed.png", X0, Y0, w, int(6.4 * IN))
+    picture(slide, APP / "report.png", X0 + w + int(0.5 * IN), Y0, w, int(6.4 * IN))
+    caption(slide, X0, Y0 + int(6.5 * IN), w,
+            "Seeded check-in; a voice answer is turned into text the student can correct before sending")
+    caption(slide, X0 + w + int(0.5 * IN), Y0 + int(6.5 * IN), w,
+            "Shared only if the student agrees; every observation sits beside the student's own words")
+    callout(slide, X0, Y0 + int(7.55 * IN), W, int(1.0 * IN),
+            "Every quote is checked word for word against the transcript; anything that does not match is dropped.", size=22)
+
+
+def s_results_safety(slide) -> None:
+    set_heading(slide, "Results Discussion", "Safety: a crisis phrase ends the check-in at once")
+    w = int(9.85 * IN)
+    picture(slide, APP / "safety-stop.png", X0, Y0, w, int(6.4 * IN))
+    picture(slide, APP / "cohort-urgent.png", X0 + w + int(0.5 * IN), Y0, w, int(6.4 * IN))
+    caption(slide, X0, Y0 + int(6.5 * IN), w, "Fixed rules run first on every answer; helpline 14416 shown at once")
+    caption(slide, X0 + w + int(0.5 * IN), Y0 + int(6.5 * IN), w, "The mentor's chart pins the student as 'contact today'")
+    callout(slide, X0, Y0 + int(7.55 * IN), W, int(1.0 * IN),
+            "Weakest part, stated openly: indirect hints still slip past the 1.5B screen; a real pilot needs new crisis tests.",
+            size=21)
 
 
 def s_results_models(slide) -> None:
@@ -426,8 +495,10 @@ def s_references(slide) -> None:
     proto = copy.deepcopy(tf.paragraphs[0]._p)
     for p in list(tf.paragraphs):
         p._p.getparent().remove(p._p)
-    lines = [("Research papers", True)] + [(r, False) for r in C.REFERENCES[:5]] + \
-            [("Reports and helpline", True)] + [(C.REFERENCES[11], False)] + \
+    keys = ["kuzilek2017", "herodotou2020", "lundberg2017", "swamy2022", "yu2021", "xiao2020", "mcbain2025",
+            "gao2023", "luccioni2024"]
+    lines = [("Research papers (35 in the report)", True)] + [(C.REFS[k], False) for k in keys] + \
+            [("Reports and helpline", True)] + [(C.REFS["telemanas"], False)] + \
             [("Web links / software", True), ("OULAD: analyse.kmi.open.ac.uk/open_dataset", False),
              ("faster-whisper: github.com/SYSTRAN/faster-whisper  \u00b7  Ollama: ollama.com  \u00b7  "
               "CodeCarbon: github.com/mlco2/codecarbon", False)]
@@ -439,15 +510,17 @@ def s_references(slide) -> None:
             p.remove(r)
         runs[0].find(qn("a:t")).text = text
         rpr = runs[0].find(qn("a:rPr"))
-        rpr.set("sz", "2400" if head else "1900")
+        rpr.set("sz", "2200" if head else "1600")
         rpr.set("b", "1" if head else "0")
     box.top, box.height, box.width = Emu(int(2.2 * IN)), Emu(int(9.6 * IN)), Emu(int(18.5 * IN))
     box.left = Emu(int(1.2 * IN))
 
 
 # ----------------------------------------------------------------------------- build
-PLAN = [s_title, s_method_flow, s_method_data, s_method_models, s_method_checkin,
-        s_results_models, s_results_served, s_results_fairness, s_results_checkin, s_results_demo,
+PLAN = [s_title, s_method_flow, s_method_lit, s_method_arch, s_method_dfd, s_method_data, s_method_models,
+        s_method_checkin,
+        s_results_models, s_results_served, s_results_fairness, s_results_app_mentor, s_results_app_student,
+        s_results_safety, s_results_checkin,
         s_resources, s_resources_plan, s_environment, s_references]
 
 

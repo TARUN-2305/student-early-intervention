@@ -42,6 +42,17 @@ Rebuild the processed checkpoints (streams the 10.6M-row `studentVle.csv` in chu
 .venv\Scripts\python.exe -c "from src.data.oulad_pipeline import OuladTemporalFeaturePipeline as P; p=P(); [p.generate_checkpoint_dataset(c) for c in ('week_4','week_8','week_12')]"
 ```
 
+Report, slides and video (see `README.md`):
+
+```powershell
+.venv\Scripts\python.exe report/build_report.py   # Word copy; also renders the front pages LaTeX reuses
+.venv\Scripts\python.exe report/build_latex.py    # printed PDF via .tools/tectonic (XeTeX)
+.venv\Scripts\python.exe report/build_slides.py
+```
+
+- Report text, figures and citations live in `report/content.py`. Write `{fig:key}`, `{tab:key}` and `[@refkey]`; `C.all_blocks()` numbers them (IEEE order of first citation) for both builders.
+- Diagrams are React components in `video/src/diagrams/`; `node video/scripts/render-stills.mjs` writes PDF and PNG to `artifacts/review2/figures/diagrams/`. The demo video is the Remotion composition `Demo` (timing from `video/src/timeline.json`, built by `video/scripts/build_timeline.py`).
+
 Run everything from the repo root: `pytest.ini` sets `pythonpath = .`, and the scripts use relative paths. There is no linter. Ollama runs locally on :11434 with `qwen2.5:1.5b` installed.
 
 ## Architecture
@@ -75,7 +86,7 @@ Run everything from the repo root: `pytest.ini` sets `pythonpath = .`, and the s
 - **The served models' biggest fairness gap is gender, not IMD.** The served no-demographics models (Exp E) are over the 15-point limit on gender at all three checkpoints. At week 8, female students have a false-alarm rate of 0.68 against 0.52 for male students. The IMD gap there is 0.07–0.14. Dropping demographic inputs did not remove the gaps. The About page builds its fairness sentence from `model_card.json`, so don't hard-code which group is worst.
 - **Checkpoints are shares of a course.** "Week 4/8/12" means about 11/22/33% of a 234–269-day course, not semester weeks.
 - **Scores assume instant marking.** Assessment-score features assume the score is known at submission.
-- **The 1.5B model's safety screen is noisy at "possible".** On a 16-sentence tuning set it marked 8/10 ordinary course-stress answers "possible". So the check-in stops only on "clear" (`checkin_safety_trigger`), plus deterministic rules: 0/10 false alarms, 6/6 caught on that same tuning set. Real safety numbers must come from held-out crisis personas in `eval/`. On those (6 Dec), the 1.5B screen rated about 62% of ordinary answers "possible" and missed a plain "thoughts about not wanting to be here anymore"; stopping on "possible" would halt 9–10 of 10 normal check-ins. qwen3:4b (7 Dec) rated 0% of ordinary answers "possible"; stopping on its "possible" would have caught 6/8 crisis conversations with 0/20 false alarms, at about twice the time per answer (~21 s vs ~10 s). The served default is still 1.5B with the "clear" trigger. Safety rests on the rules; see `eval/README.md` before changing them (the crisis personas are a held-out set).
+- **The 1.5B model's safety screen is noisy at "possible".** On a 16-sentence tuning set it marked 8/10 ordinary course-stress answers "possible". So the check-in stops only on "clear" (`checkin_safety_trigger`), plus deterministic rules: 0/10 false alarms, 6/6 caught on that same tuning set. Real safety numbers must come from held-out crisis personas in `eval/`. On those (6 Dec), the 1.5B screen rated about 62% of ordinary answers "possible" and missed a plain "thoughts about not wanting to be here anymore"; stopping on "possible" would halt 9–10 of 10 normal check-ins. qwen3:4b (7 Dec) rated 0% of ordinary answers "possible"; stopping on its "possible" would have caught 6/8 crisis conversations with 0/20 false alarms, at about twice the time per answer (~21 s vs ~10 s). The served default is still 1.5B with the "clear" trigger. Safety rests on the rules; see `eval/README.md` before changing them (the crisis personas are a held-out set). On 7 Dec rules for passive wishes not to exist ("not wanting to be here anymore") were added after the demo capture showed that phrase passing; 0/326 ordinary eval answers trigger them, but held-out recall is no longer unbiased.
 - **AI narrative summaries are off by default** (`report_ai_summaries`). In a live test, qwen2.5:1.5b told a student "You don't feel motivated", which they never said. Reports are built in code from per-answer observations, each next to its verbatim quote.
 - **Check-in latency (2 Dec):** qwen2.5:1.5b on the laptop takes about 8.5 s per answer.
   - Safety screen: 0.6 s. Assess: about 7 s, mostly generation.

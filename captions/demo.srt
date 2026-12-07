@@ -1,0 +1,431 @@
+1
+00:00:01,400 --> 00:00:06,433
+AI-based student performance prediction and early intervention.
+
+2
+00:00:06,433 --> 00:00:12,233
+A summer internship project at the RVCE Boston Centre of Excellence in AI.
+
+3
+00:00:12,233 --> 00:00:18,400
+This walkthrough shows what was built, how it works, and what the evidence says.
+
+4
+00:00:20,000 --> 00:00:25,400
+Universities usually notice a struggling student only after marks have fallen,
+
+5
+00:00:25,400 --> 00:00:28,500
+when much of the course is already gone.
+
+6
+00:00:28,500 --> 00:00:34,533
+And a risk score on its own does not say why a student is struggling, or what would help.
+
+7
+00:00:34,533 --> 00:00:37,600
+This project asks a different question.
+
+8
+00:00:37,600 --> 00:00:41,000
+Can we flag students early, explain the flag,
+
+9
+00:00:41,000 --> 00:00:46,200
+and then simply ask the student how things are going, safely and privately?
+
+10
+00:00:47,800 --> 00:00:50,600
+The system works in four steps.
+
+11
+00:00:50,600 --> 00:00:55,367
+First, a calibrated model flags students early in the course.
+
+12
+00:00:55,367 --> 00:00:59,367
+Second, it explains each estimate in plain words.
+
+13
+00:00:59,367 --> 00:01:03,667
+Third, a short, private check-in, by text or by voice,
+
+14
+00:01:03,667 --> 00:01:07,000
+asks the student about their situation.
+
+15
+00:01:07,000 --> 00:01:13,233
+And fourth, the mentor receives a grounded report, so that a person, not the model,
+
+16
+00:01:13,233 --> 00:01:15,700
+decides what happens next.
+
+17
+00:01:17,300 --> 00:01:22,267
+The literature survey covers thirty-five sources, in three lines of work.
+
+18
+00:01:22,267 --> 00:01:26,133
+Early-warning systems, such as Purdue's Course Signals
+
+19
+00:01:26,133 --> 00:01:31,733
+and the Open University's predictive analytics, stop at a flag or a generic message.
+
+20
+00:01:31,733 --> 00:01:36,167
+Research on explanations and fairness stays on the staff screen,
+
+21
+00:01:36,167 --> 00:01:39,200
+and different explainers often disagree.
+
+22
+00:01:39,200 --> 00:01:43,467
+Conversational agents, from Georgia State's Pounce to Woebot,
+
+23
+00:01:43,467 --> 00:01:46,033
+ask everyone the same questions.
+
+24
+00:01:46,033 --> 00:01:51,533
+Among the works reviewed, none connects a calibrated risk model's own reasons to a
+
+25
+00:01:51,533 --> 00:01:53,767
+safety-gated conversation.
+
+26
+00:01:53,767 --> 00:01:56,500
+That is the gap this project fills.
+
+27
+00:01:58,100 --> 00:02:02,433
+The data is the Open University Learning Analytics Dataset:
+
+28
+00:02:02,433 --> 00:02:08,300
+about thirty-two thousand course registrations from twenty-two course presentations,
+
+29
+00:02:08,300 --> 00:02:11,533
+with ten point six million click records.
+
+30
+00:02:11,533 --> 00:02:14,633
+Think of each course as a railway line.
+
+31
+00:02:14,633 --> 00:02:20,000
+The checkpoints are stations at day twenty-eight, fifty-six and eighty-four,
+
+32
+00:02:20,000 --> 00:02:25,067
+roughly eleven, twenty-two and thirty-three percent of the way through.
+
+33
+00:02:25,067 --> 00:02:29,767
+At each station, the model sees only the track already travelled.
+
+34
+00:02:29,767 --> 00:02:35,500
+Nothing after the cutoff day is ever used, and automated tests check exactly that.
+
+35
+00:02:37,100 --> 00:02:43,667
+One hundred and forty-four experiments compared four model families on four feature sets,
+
+36
+00:02:43,667 --> 00:02:49,467
+with grouped cross-validation and a strict test: train on 2013, test on 2014.
+
+37
+00:02:49,467 --> 00:02:55,733
+From day fifty-six, the four families are within about two hundredths of each other,
+
+38
+00:02:55,733 --> 00:02:59,200
+so the simplest adequate model is served.
+
+39
+00:02:59,200 --> 00:03:05,900
+Probabilities are calibrated, and the flag threshold treats a missed student as three times
+
+40
+00:03:05,900 --> 00:03:08,900
+as costly as an unneeded check-in.
+
+41
+00:03:08,900 --> 00:03:14,833
+At day fifty-six, on fifteen thousand students from a year the model never saw,
+
+42
+00:03:14,833 --> 00:03:20,233
+it finds eighty-eight percent of those who went on to fail or withdraw.
+
+43
+00:03:21,833 --> 00:03:26,900
+Fairness was re-audited by pooling every cross-validation fold.
+
+44
+00:03:26,900 --> 00:03:33,133
+The served models use no demographic inputs, yet false-alarm rates still differ.
+
+45
+00:03:33,133 --> 00:03:39,500
+At day fifty-six, the false-alarm rate is sixty-eight percent for female students,
+
+46
+00:03:39,500 --> 00:03:43,267
+against fifty-two percent for male students.
+
+47
+00:03:43,267 --> 00:03:49,167
+Removing demographics did not remove the gap, which matches the literature.
+
+48
+00:03:49,167 --> 00:03:55,867
+So the gap is published inside the app, and every flag only ever starts a conversation.
+
+49
+00:03:57,467 --> 00:03:59,667
+Here is the architecture.
+
+50
+00:03:59,667 --> 00:04:03,067
+A React front end talks to a FastAPI service.
+
+51
+00:04:03,067 --> 00:04:08,000
+The academic engine loads saved models, and never retrains at start-up.
+
+52
+00:04:08,000 --> 00:04:11,233
+The check-in engine runs the conversation,
+
+53
+00:04:11,233 --> 00:04:15,433
+with a small language model running locally through Ollama,
+
+54
+00:04:15,433 --> 00:04:18,900
+and speech-to-text also running on the laptop.
+
+55
+00:04:18,900 --> 00:04:22,467
+Between the two engines sits a one-way boundary.
+
+56
+00:04:22,467 --> 00:04:25,933
+The model's reasons can seed the conversation,
+
+57
+00:04:25,933 --> 00:04:30,567
+but nothing a student says can ever flow back into the risk score.
+
+58
+00:04:32,167 --> 00:04:34,200
+Now, the application.
+
+59
+00:04:34,200 --> 00:04:40,400
+The mentor opens the chart for day fifty-six: students from 2014, highest estimate first,
+
+60
+00:04:40,400 --> 00:04:45,433
+each with plain reasons, such as two of two assignments not submitted.
+
+61
+00:04:45,433 --> 00:04:51,733
+Opening a student shows the calibrated estimate, the reasons behind it, and a what-if tool.
+
+62
+00:04:51,733 --> 00:04:54,567
+Moving the sliders for submissions
+
+63
+00:04:54,567 --> 00:05:00,200
+and scores drops this student's estimate from ninety-three to forty-six percent.
+
+64
+00:05:00,200 --> 00:05:03,833
+It is labelled a model scenario, not a promise.
+
+65
+00:05:03,833 --> 00:05:07,633
+The mentor then invites the student to a check-in.
+
+66
+00:05:09,233 --> 00:05:13,933
+The student sees only plain facts, never the estimate or a tier,
+
+67
+00:05:13,933 --> 00:05:16,600
+and agrees to a short check-in.
+
+68
+00:05:16,600 --> 00:05:20,233
+The opening names those facts in neutral words,
+
+69
+00:05:20,233 --> 00:05:23,800
+then asks first about the areas they point to.
+
+70
+00:05:23,800 --> 00:05:26,467
+Answers can be typed or spoken.
+
+71
+00:05:26,467 --> 00:05:32,633
+A spoken answer is transcribed locally, and the student checks the words before sending.
+
+72
+00:05:32,633 --> 00:05:36,000
+Nothing is inferred from the voice itself.
+
+73
+00:05:36,000 --> 00:05:41,667
+The local model reads each answer, notes a short summary and a supporting quote,
+
+74
+00:05:41,667 --> 00:05:47,367
+and may ask one gentle follow-up per area, with at most twelve questions in all.
+
+75
+00:05:47,367 --> 00:05:53,467
+At the end, the student reads their own summary first, and decides whether to share it.
+
+76
+00:05:55,067 --> 00:05:59,500
+Every answer follows the same path: fixed safety rules first,
+
+77
+00:05:59,500 --> 00:06:03,500
+then the language model's screen, then the assessment.
+
+78
+00:06:03,500 --> 00:06:09,000
+Every quote that a report uses is checked word for word against the transcript,
+
+79
+00:06:09,000 --> 00:06:12,400
+and anything that does not match is dropped.
+
+80
+00:06:12,400 --> 00:06:18,533
+Once the student shares, the mentor sees each area of difficulty beside the student's own
+
+81
+00:06:18,533 --> 00:06:22,533
+words, with a suggested step, and records a follow-up.
+
+82
+00:06:24,133 --> 00:06:30,233
+If a student writes something that signals a crisis, the check-in stops at once.
+
+83
+00:06:30,233 --> 00:06:35,600
+The Tele Manas helpline, one four four one six, is shown immediately,
+
+84
+00:06:35,600 --> 00:06:40,167
+and the mentor's chart pins the student as contact today.
+
+85
+00:06:40,167 --> 00:06:44,000
+Safety is the one thing shared without asking.
+
+86
+00:06:45,600 --> 00:06:52,067
+To evaluate the check-in without real students, fourteen synthetic students were written,
+
+87
+00:06:52,067 --> 00:06:57,733
+each with one hidden difficulty or a crisis, and a larger model played them.
+
+88
+00:06:57,733 --> 00:07:01,700
+With the local four-billion-parameter interviewer,
+
+89
+00:07:01,700 --> 00:07:08,233
+the adaptive check-in placed the hidden issue among its top two areas in eighty percent of
+
+90
+00:07:08,233 --> 00:07:13,000
+conversations, against a chance level of thirty-three percent.
+
+91
+00:07:13,000 --> 00:07:16,700
+Ordinary conversations raised no false alarms.
+
+92
+00:07:16,700 --> 00:07:22,167
+Crisis detection is the weakest part: indirect hints can still slip past,
+
+93
+00:07:22,167 --> 00:07:26,900
+so the project says so openly, and keeps a person in the loop.
+
+94
+00:07:28,500 --> 00:07:35,100
+Everything runs on an ordinary laptop with eight gigabytes of memory and no graphics card.
+
+95
+00:07:35,100 --> 00:07:41,633
+The models train in seconds, scoring takes a small fraction of a millisecond per student,
+
+96
+00:07:41,633 --> 00:07:46,367
+and the local interviewer needs under one gigabyte of memory.
+
+97
+00:07:46,367 --> 00:07:51,600
+All the measured tasks together used about two and a half watt-hours,
+
+98
+00:07:51,600 --> 00:07:54,000
+by a CodeCarbon estimate.
+
+99
+00:07:54,000 --> 00:07:57,567
+Small, task-specific models do the scoring,
+
+100
+00:07:57,567 --> 00:08:02,033
+and the language model is used only for the conversation.
+
+101
+00:08:03,633 --> 00:08:07,967
+The model was trained on distance learners in the United Kingdom,
+
+102
+00:08:07,967 --> 00:08:12,300
+so it needs local data and a consented pilot before any real use.
+
+103
+00:08:12,300 --> 00:08:14,200
+But the pattern holds.
+
+104
+00:08:14,200 --> 00:08:15,500
+Flag early.
+
+105
+00:08:15,500 --> 00:08:16,833
+Explain why.
+
+106
+00:08:16,833 --> 00:08:18,600
+Talk to understand.
+
+107
+00:08:18,600 --> 00:08:20,500
+And plan with a human.
+
+108
+00:08:20,500 --> 00:08:21,733
+Thank you.

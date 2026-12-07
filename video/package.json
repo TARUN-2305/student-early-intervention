@@ -1,0 +1,27 @@
+{
+  "name": "review2-demo-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Animated demo video and diagrams for the Review 2 project (Remotion).",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Demo out/demo.mp4",
+    "stills": "node scripts/render-stills.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/source-serif-4": "^5.2.5",
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/bundler": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "puppeteer-core": "^24.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,696 @@
+{
+ "fps": 30,
+ "total": 15172,
+ "scenes": [
+  {
+   "id": "title",
+   "section": "Start",
+   "from": 0,
+   "dur": 582,
+   "audioFrom": 42,
+   "audioSeconds": 16.993,
+   "cues": [
+    {
+     "text": "AI-based student performance prediction and early intervention.",
+     "from": 42,
+     "to": 193
+    },
+    {
+     "text": "A summer internship project at the RVCE Boston Centre of Excellence in AI.",
+     "from": 193,
+     "to": 367
+    },
+    {
+     "text": "This walkthrough shows what was built, how it works, and what the evidence says.",
+     "from": 367,
+     "to": 552
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "section": "Problem",
+   "from": 582,
+   "dur": 834,
+   "audioFrom": 18,
+   "audioSeconds": 26.189,
+   "cues": [
+    {
+     "text": "Universities usually notice a struggling student only after marks have fallen,",
+     "from": 18,
+     "to": 180
+    },
+    {
+     "text": "when much of the course is already gone.",
+     "from": 180,
+     "to": 273
+    },
+    {
+     "text": "And a risk score on its own does not say why a student is struggling, or what would help.",
+     "from": 273,
+     "to": 454
+    },
+    {
+     "text": "This project asks a different question.",
+     "from": 454,
+     "to": 546
+    },
+    {
+     "text": "Can we flag students early, explain the flag,",
+     "from": 546,
+     "to": 648
+    },
+    {
+     "text": "and then simply ask the student how things are going, safely and privately?",
+     "from": 648,
+     "to": 804
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "section": "Problem",
+   "from": 1416,
+   "dur": 885,
+   "audioFrom": 18,
+   "audioSeconds": 27.89,
+   "cues": [
+    {
+     "text": "The system works in four steps.",
+     "from": 18,
+     "to": 102
+    },
+    {
+     "text": "First, a calibrated model flags students early in the course.",
+     "from": 102,
+     "to": 245
+    },
+    {
+     "text": "Second, it explains each estimate in plain words.",
+     "from": 245,
+     "to": 365
+    },
+    {
+     "text": "Third, a short, private check-in, by text or by voice,",
+     "from": 365,
+     "to": 494
+    },
+    {
+     "text": "asks the student about their situation.",
+     "from": 494,
+     "to": 594
+    },
+    {
+     "text": "And fourth, the mentor receives a grounded report, so that a person, not the model,",
+     "from": 594,
+     "to": 781
+    },
+    {
+     "text": "decides what happens next.",
+     "from": 781,
+     "to": 855
+    }
+   ]
+  },
+  {
+   "id": "literature",
+   "section": "Literature",
+   "from": 2301,
+   "dur": 1224,
+   "audioFrom": 18,
+   "audioSeconds": 39.185,
+   "cues": [
+    {
+     "text": "The literature survey covers thirty-five sources, in three lines of work.",
+     "from": 18,
+     "to": 167
+    },
+    {
+     "text": "Early-warning systems, such as Purdue's Course Signals",
+     "from": 167,
+     "to": 283
+    },
+    {
+     "text": "and the Open University's predictive analytics, stop at a flag or a generic message.",
+     "from": 283,
+     "to": 451
+    },
+    {
+     "text": "Research on explanations and fairness stays on the staff screen,",
+     "from": 451,
+     "to": 584
+    },
+    {
+     "text": "and different explainers often disagree.",
+     "from": 584,
+     "to": 675
+    },
+    {
+     "text": "Conversational agents, from Georgia State's Pounce to Woebot,",
+     "from": 675,
+     "to": 803
+    },
+    {
+     "text": "ask everyone the same questions.",
+     "from": 803,
+     "to": 880
+    },
+    {
+     "text": "Among the works reviewed, none connects a calibrated risk model's own reasons to a",
+     "from": 880,
+     "to": 1045
+    },
+    {
+     "text": "safety-gated conversation.",
+     "from": 1045,
+     "to": 1112
+    },
+    {
+     "text": "That is the gap this project fills.",
+     "from": 1112,
+     "to": 1194
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "section": "Data",
+   "from": 3525,
+   "dur": 1170,
+   "audioFrom": 18,
+   "audioSeconds": 37.395,
+   "cues": [
+    {
+     "text": "The data is the Open University Learning Analytics Dataset:",
+     "from": 18,
+     "to": 148
+    },
+    {
+     "text": "about thirty-two thousand course registrations from twenty-two course presentations,",
+     "from": 148,
+     "to": 324
+    },
+    {
+     "text": "with ten point six million click records.",
+     "from": 324,
+     "to": 421
+    },
+    {
+     "text": "Think of each course as a railway line.",
+     "from": 421,
+     "to": 514
+    },
+    {
+     "text": "The checkpoints are stations at day twenty-eight, fifty-six and eighty-four,",
+     "from": 514,
+     "to": 675
+    },
+    {
+     "text": "roughly eleven, twenty-two and thirty-three percent of the way through.",
+     "from": 675,
+     "to": 827
+    },
+    {
+     "text": "At each station, the model sees only the track already travelled.",
+     "from": 827,
+     "to": 968
+    },
+    {
+     "text": "Nothing after the cutoff day is ever used, and automated tests check exactly that.",
+     "from": 968,
+     "to": 1140
+    }
+   ]
+  },
+  {
+   "id": "models",
+   "section": "Models",
+   "from": 4695,
+   "dur": 1342,
+   "audioFrom": 18,
+   "audioSeconds": 43.146,
+   "cues": [
+    {
+     "text": "One hundred and forty-four experiments compared four model families on four feature sets,",
+     "from": 18,
+     "to": 215
+    },
+    {
+     "text": "with grouped cross-validation and a strict test: train on 2013, test on 2014.",
+     "from": 215,
+     "to": 389
+    },
+    {
+     "text": "From day fifty-six, the four families are within about two hundredths of each other,",
+     "from": 389,
+     "to": 577
+    },
+    {
+     "text": "so the simplest adequate model is served.",
+     "from": 577,
+     "to": 681
+    },
+    {
+     "text": "Probabilities are calibrated, and the flag threshold treats a missed student as three times",
+     "from": 681,
+     "to": 882
+    },
+    {
+     "text": "as costly as an unneeded check-in.",
+     "from": 882,
+     "to": 972
+    },
+    {
+     "text": "At day fifty-six, on fifteen thousand students from a year the model never saw,",
+     "from": 972,
+     "to": 1150
+    },
+    {
+     "text": "it finds eighty-eight percent of those who went on to fail or withdraw.",
+     "from": 1150,
+     "to": 1312
+    }
+   ]
+  },
+  {
+   "id": "fairness",
+   "section": "Models",
+   "from": 6037,
+   "dur": 1069,
+   "audioFrom": 18,
+   "audioSeconds": 34.031,
+   "cues": [
+    {
+     "text": "Fairness was re-audited by pooling every cross-validation fold.",
+     "from": 18,
+     "to": 170
+    },
+    {
+     "text": "The served models use no demographic inputs, yet false-alarm rates still differ.",
+     "from": 170,
+     "to": 357
+    },
+    {
+     "text": "At day fifty-six, the false-alarm rate is sixty-eight percent for female students,",
+     "from": 357,
+     "to": 548
+    },
+    {
+     "text": "against fifty-two percent for male students.",
+     "from": 548,
+     "to": 661
+    },
+    {
+     "text": "Removing demographics did not remove the gap, which matches the literature.",
+     "from": 661,
+     "to": 838
+    },
+    {
+     "text": "So the gap is published inside the app, and every flag only ever starts a conversation.",
+     "from": 838,
+     "to": 1039
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "section": "Design",
+   "from": 7106,
+   "dur": 1041,
+   "audioFrom": 18,
+   "audioSeconds": 33.102,
+   "cues": [
+    {
+     "text": "Here is the architecture.",
+     "from": 18,
+     "to": 84
+    },
+    {
+     "text": "A React front end talks to a FastAPI service.",
+     "from": 84,
+     "to": 186
+    },
+    {
+     "text": "The academic engine loads saved models, and never retrains at start-up.",
+     "from": 186,
+     "to": 334
+    },
+    {
+     "text": "The check-in engine runs the conversation,",
+     "from": 334,
+     "to": 431
+    },
+    {
+     "text": "with a small language model running locally through Ollama,",
+     "from": 431,
+     "to": 557
+    },
+    {
+     "text": "and speech-to-text also running on the laptop.",
+     "from": 557,
+     "to": 661
+    },
+    {
+     "text": "Between the two engines sits a one-way boundary.",
+     "from": 661,
+     "to": 768
+    },
+    {
+     "text": "The model's reasons can seed the conversation,",
+     "from": 768,
+     "to": 872
+    },
+    {
+     "text": "but nothing a student says can ever flow back into the risk score.",
+     "from": 872,
+     "to": 1011
+    }
+   ]
+  },
+  {
+   "id": "mentor",
+   "section": "Demo",
+   "from": 8147,
+   "dur": 1112,
+   "audioFrom": 18,
+   "audioSeconds": 35.465,
+   "cues": [
+    {
+     "text": "Now, the application.",
+     "from": 18,
+     "to": 79
+    },
+    {
+     "text": "The mentor opens the chart for day fifty-six: students from 2014, highest estimate first,",
+     "from": 79,
+     "to": 265
+    },
+    {
+     "text": "each with plain reasons, such as two of two assignments not submitted.",
+     "from": 265,
+     "to": 416
+    },
+    {
+     "text": "Opening a student shows the calibrated estimate, the reasons behind it, and a what-if tool.",
+     "from": 416,
+     "to": 605
+    },
+    {
+     "text": "Moving the sliders for submissions",
+     "from": 605,
+     "to": 690
+    },
+    {
+     "text": "and scores drops this student's estimate from ninety-three to forty-six percent.",
+     "from": 690,
+     "to": 859
+    },
+    {
+     "text": "It is labelled a model scenario, not a promise.",
+     "from": 859,
+     "to": 968
+    },
+    {
+     "text": "The mentor then invites the student to a check-in.",
+     "from": 968,
+     "to": 1082
+    }
+   ]
+  },
+  {
+   "id": "student",
+   "section": "Demo",
+   "from": 9259,
+   "dur": 1375,
+   "audioFrom": 18,
+   "audioSeconds": 44.245,
+   "cues": [
+    {
+     "text": "The student sees only plain facts, never the estimate or a tier,",
+     "from": 18,
+     "to": 159
+    },
+    {
+     "text": "and agrees to a short check-in.",
+     "from": 159,
+     "to": 239
+    },
+    {
+     "text": "The opening names those facts in neutral words,",
+     "from": 239,
+     "to": 348
+    },
+    {
+     "text": "then asks first about the areas they point to.",
+     "from": 348,
+     "to": 455
+    },
+    {
+     "text": "Answers can be typed or spoken.",
+     "from": 455,
+     "to": 535
+    },
+    {
+     "text": "A spoken answer is transcribed locally, and the student checks the words before sending.",
+     "from": 535,
+     "to": 720
+    },
+    {
+     "text": "Nothing is inferred from the voice itself.",
+     "from": 720,
+     "to": 821
+    },
+    {
+     "text": "The local model reads each answer, notes a short summary and a supporting quote,",
+     "from": 821,
+     "to": 991
+    },
+    {
+     "text": "and may ask one gentle follow-up per area, with at most twelve questions in all.",
+     "from": 991,
+     "to": 1162
+    },
+    {
+     "text": "At the end, the student reads their own summary first, and decides whether to share it.",
+     "from": 1162,
+     "to": 1345
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "section": "Demo",
+   "from": 10634,
+   "dur": 872,
+   "audioFrom": 18,
+   "audioSeconds": 27.464,
+   "cues": [
+    {
+     "text": "Every answer follows the same path: fixed safety rules first,",
+     "from": 18,
+     "to": 151
+    },
+    {
+     "text": "then the language model's screen, then the assessment.",
+     "from": 151,
+     "to": 271
+    },
+    {
+     "text": "Every quote that a report uses is checked word for word against the transcript,",
+     "from": 271,
+     "to": 436
+    },
+    {
+     "text": "and anything that does not match is dropped.",
+     "from": 436,
+     "to": 538
+    },
+    {
+     "text": "Once the student shares, the mentor sees each area of difficulty beside the student's own",
+     "from": 538,
+     "to": 722
+    },
+    {
+     "text": "words, with a suggested step, and records a follow-up.",
+     "from": 722,
+     "to": 842
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "section": "Demo",
+   "from": 11506,
+   "dur": 644,
+   "audioFrom": 18,
+   "audioSeconds": 19.856,
+   "cues": [
+    {
+     "text": "If a student writes something that signals a crisis, the check-in stops at once.",
+     "from": 18,
+     "to": 201
+    },
+    {
+     "text": "The Tele Manas helpline, one four four one six, is shown immediately,",
+     "from": 201,
+     "to": 362
+    },
+    {
+     "text": "and the mentor's chart pins the student as contact today.",
+     "from": 362,
+     "to": 499
+    },
+    {
+     "text": "Safety is the one thing shared without asking.",
+     "from": 499,
+     "to": 614
+    }
+   ]
+  },
+  {
+   "id": "evaluation",
+   "section": "Evidence",
+   "from": 12150,
+   "dur": 1287,
+   "audioFrom": 18,
+   "audioSeconds": 41.288,
+   "cues": [
+    {
+     "text": "To evaluate the check-in without real students, fourteen synthetic students were written,",
+     "from": 18,
+     "to": 212
+    },
+    {
+     "text": "each with one hidden difficulty or a crisis, and a larger model played them.",
+     "from": 212,
+     "to": 382
+    },
+    {
+     "text": "With the local four-billion-parameter interviewer,",
+     "from": 382,
+     "to": 501
+    },
+    {
+     "text": "the adaptive check-in placed the hidden issue among its top two areas in eighty percent of",
+     "from": 501,
+     "to": 697
+    },
+    {
+     "text": "conversations, against a chance level of thirty-three percent.",
+     "from": 697,
+     "to": 840
+    },
+    {
+     "text": "Ordinary conversations raised no false alarms.",
+     "from": 840,
+     "to": 951
+    },
+    {
+     "text": "Crisis detection is the weakest part: indirect hints can still slip past,",
+     "from": 951,
+     "to": 1115
+    },
+    {
+     "text": "so the project says so openly, and keeps a person in the loop.",
+     "from": 1115,
+     "to": 1257
+    }
+   ]
+  },
+  {
+   "id": "resources",
+   "section": "Evidence",
+   "from": 13437,
+   "dur": 1054,
+   "audioFrom": 18,
+   "audioSeconds": 33.526,
+   "cues": [
+    {
+     "text": "Everything runs on an ordinary laptop with eight gigabytes of memory and no graphics card.",
+     "from": 18,
+     "to": 216
+    },
+    {
+     "text": "The models train in seconds, scoring takes a small fraction of a millisecond per student,",
+     "from": 216,
+     "to": 412
+    },
+    {
+     "text": "and the local interviewer needs under one gigabyte of memory.",
+     "from": 412,
+     "to": 554
+    },
+    {
+     "text": "All the measured tasks together used about two and a half watt-hours,",
+     "from": 554,
+     "to": 711
+    },
+    {
+     "text": "by a CodeCarbon estimate.",
+     "from": 711,
+     "to": 783
+    },
+    {
+     "text": "Small, task-specific models do the scoring,",
+     "from": 783,
+     "to": 890
+    },
+    {
+     "text": "and the language model is used only for the conversation.",
+     "from": 890,
+     "to": 1024
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "section": "Close",
+   "from": 14491,
+   "dur": 681,
+   "audioFrom": 18,
+   "audioSeconds": 18.089,
+   "cues": [
+    {
+     "text": "The model was trained on distance learners in the United Kingdom,",
+     "from": 18,
+     "to": 148
+    },
+    {
+     "text": "so it needs local data and a consented pilot before any real use.",
+     "from": 148,
+     "to": 278
+    },
+    {
+     "text": "But the pattern holds.",
+     "from": 278,
+     "to": 335
+    },
+    {
+     "text": "Flag early.",
+     "from": 335,
+     "to": 374
+    },
+    {
+     "text": "Explain why.",
+     "from": 374,
+     "to": 414
+    },
+    {
+     "text": "Talk to understand.",
+     "from": 414,
+     "to": 467
+    },
+    {
+     "text": "And plan with a human.",
+     "from": 467,
+     "to": 524
+    },
+    {
+     "text": "Thank you.",
+     "from": 524,
+     "to": 561
+    }
+   ]
+  }
+ ]
+}

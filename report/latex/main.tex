@@ -1,0 +1,661 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage[a4paper,left=3cm,right=2.2cm,top=2.4cm,bottom=2.6cm,footskip=1.1cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.38}
+\usepackage{graphicx,xcolor,array,booktabs,enumitem,float,placeins,needspace}
+\usepackage[labelformat=empty,font={small,bf},justification=centering,skip=6pt]{caption}
+\usepackage{titlesec,fancyhdr,pdfpages,eso-pic,tikz,soul}
+\usepackage[titles]{tocloft}
+\usepackage[hidelinks]{hyperref}
+\definecolor{verify}{HTML}{FFF34D}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\emergencystretch=2em
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\sethlcolor{verify}
+\hyphenation{VERIFY PENDING}
+\newcommand{\verifymark}[1]{\hl{#1}}
+
+% page border in the template's style: a double rule set in from the page edge
+\newcommand{\pageborder}{\AddToShipoutPictureBG{\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=2.4pt] ([xshift=0.84cm,yshift=-0.84cm]current page.north west) rectangle ([xshift=-0.84cm,yshift=0.84cm]current page.south east);
+  \draw[line width=0.7pt] ([xshift=0.98cm,yshift=-0.98cm]current page.north west) rectangle ([xshift=-0.98cm,yshift=0.98cm]current page.south east);
+\end{tikzpicture}}}
+
+% page labels: (ii) in the front matter, 1 2 3 in the chapters
+\newcommand{\pagefmt}{(\thepage)}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\pagefmt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\pagefmt}}
+
+% headings as in the template: centred chapter label and title, bold numbered sections
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering\fontsize{16}{20}\selectfont}{Chapter \thechapter}{4pt}{}
+\titlespacing*{\chapter}{0pt}{-12pt}{22pt}
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{12.5}{15}\selectfont}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\newcommand{\minorhead}[1]{\par\needspace{4\baselineskip}\vspace{4pt}\noindent\textbf{\textit{#1}}\par\nobreak\vspace{1pt}}
+
+% contents and lists
+\renewcommand{\contentsname}{\underline{Table of Contents}}
+\renewcommand{\listfigurename}{\underline{List of Figures}}
+\renewcommand{\listtablename}{\underline{List of Tables}}
+\renewcommand{\cftchappresnum}{Chapter }
+\setlength{\cftchapnumwidth}{5.6em}
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecindent}{1.2em}
+\setlength{\cftsecnumwidth}{2.6em}
+\setlength{\cftsubsecindent}{3.8em}
+\setlength{\cftsubsecnumwidth}{3.2em}
+\renewcommand{\cftfigpresnum}{Figure }
+\setlength{\cftfignumwidth}{6.2em}
+\renewcommand{\cfttabpresnum}{Table }
+\setlength{\cfttabnumwidth}{5.6em}
+\setlength{\cftbeforechapskip}{6pt}
+\newcommand{\frontentry}[1]{\addtocontents{toc}{\protect\contentsline{chapter}{#1}{(\thepage)}{}}}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt,parsep=0pt}
+
+\begin{document}
+
+\includepdf[pages=1-2,pagecommand={\thispagestyle{empty}}]{front.pdf}
+\pagenumbering{roman}\setcounter{page}{1}
+\includepdf[pages=3,pagecommand={\thispagestyle{empty}\frontentry{Certificate from Industry/Organization}}]{front.pdf}
+\pageborder
+\chapter*{\fontsize{14}{17}\selectfont ACKNOWLEDGEMENT}\frontentry{Acknowledgement}
+I thank the RVCE–Boston Centre of Excellence in AI Research and Business Solutions for the opportunity to carry out this internship, and my internship mentors, Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, Department of Artificial Intelligence and Machine Learning, for their guidance on the problem and the data.
+
+I am grateful to my guide, Prof. Mekhala Vinod Purohit, and to Dr. Azra Nasreen, Department of Computer Science and Engineering, for their evaluation and feedback at Review 1, which shaped the direction of the second phase.
+
+I thank the Head of the Department of Computer Science and Engineering and the Principal of RV College of Engineering for the facilities and support provided, and my teammates from the first phase for the shared groundwork on the dataset.
+
+Finally, I thank the Open University for publishing the Open University Learning Analytics Dataset, which made this work possible without using any real student's personal data.
+
+\vspace{1.2cm}
+\begin{flushright}\textbf{Tarun R}\\\textbf{1RV23CS271}\end{flushright}
+\chapter*{\fontsize{14}{17}\selectfont Executive Summary}\frontentry{Executive Summary}
+Universities usually notice a struggling student only after marks have already fallen. This internship built a working system that flags students early, explains why, invites the student to a short supportive check-in, and gives the mentor a grounded report to plan the next step. The flow is: flag early, explain why, talk to understand, plan with a human.
+
+A calibrated model trained on the public Open University Learning Analytics Dataset (OULAD) estimates each student's chance of failing or withdrawing at day 28, 56 and 84 of a course. Across 144 experiments the four model families (logistic regression, random forest, XGBoost, LightGBM) performed within a few hundredths of each other, so the simplest adequate model was served. The served models use no demographic inputs; at day 56 the model reaches a PR-AUC of 0.756 on 15,092 students from a later year it never saw, and finds 88\% of the students who went on to fail or withdraw. A pooled fairness audit showed that false-alarm rates still differ between groups, most of all by gender, and this is reported openly in the application.
+
+A small local language model (qwen2.5 1.5B, run with Ollama on a laptop CPU) conducts the check-in by text or voice. It never sets the risk estimate, check-in answers never feed the risk score, crisis language stops the conversation and alerts the mentor, and every quote in the mentor's report is checked word for word against the transcript. The student reads their summary first and decides whether to share it.
+
+The system was evaluated with simulated students and measured for time, memory and estimated energy on the laptop. The whole stack runs on a CPU-only machine with 8 GB of memory; no GPU or paid cloud service is required, and cloud speech or language providers are optional.
+\clearpage{\setstretch{1.12}\tableofcontents}
+\clearpage\frontentry{List of Figures}
+{\setstretch{1.12}\listoffigures}
+\clearpage\frontentry{List of Tables}
+{\setstretch{1.12}\listoftables}
+\clearpage
+\pagenumbering{arabic}\setcounter{page}{1}
+\renewcommand{\pagefmt}{\thepage}
+\FloatBarrier\chapter{Profile of the Organization}
+
+The internship was carried out at the RVCE–Boston Centre of Excellence in AI Research and Business Solutions, an industry–academia centre at RV College of Engineering (RVCE), Bengaluru, hosted by the Department of Artificial Intelligence and Machine Learning \verifymark{[VERIFY]}. RVCE's website lists the centre alongside a Boston–RVCE certification course in Data Science. The centre was set up in 2022 by RVCE and Boston Limited, a United Kingdom technology company founded in 1992 in London, through its Indian arm, Boston India Pvt. Ltd. \verifymark{[VERIFY]}. The public pages describing the centre were moved during a redesign of the RVCE website and could not be re-read in December 2026 [1], so the facts in this chapter are marked for confirmation with the centre's coordinator.
+
+
+\FloatBarrier\section*{1.1\quad Organizational Structure}\addcontentsline{toc}{section}{\protect\numberline{1.1}Organizational Structure}
+
+The centre operates within RVCE's academic structure. It is anchored in the Department of Artificial Intelligence and Machine Learning, whose Head of Department is listed as the contact for the Boston–RVCE certification course \verifymark{[VERIFY: name and title]}. Faculty members of the department mentor interns and project teams; for this internship the mentors were Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, Associate Professors in the department. On the industry side, Boston India provides training content, certification and hardware or platform expertise \verifymark{[VERIFY]}. Interns work in project teams under a faculty mentor and report progress at periodic reviews conducted by their home department.
+
+
+\FloatBarrier\section*{1.2\quad Products}\addcontentsline{toc}{section}{\protect\numberline{1.2}Products}
+
+The centre is an academic unit rather than a product company, so its outputs are research prototypes, course material and student projects rather than commercial products \verifymark{[VERIFY]}. Boston Limited, the industry partner, designs and supplies high-performance computing, storage and AI server systems \verifymark{[VERIFY]}. The project built during this internship, an early-warning and check-in application for student support, is an example of the prototypes produced at the centre.
+
+
+\FloatBarrier\section*{1.3\quad Services}\addcontentsline{toc}{section}{\protect\numberline{1.3}Services}
+
+\begin{itemize}\item Industry-certified internships for engineering students, with modules such as predictive analytics (for example customer-churn prediction) and AI for logistics and operations (for example inventory forecasting) \verifymark{[VERIFY]}.
+\item The Boston–RVCE career-oriented certification course in Data Science \verifymark{[VERIFY]}.
+\item Training in AI and machine learning, guest lectures and workshops with industry speakers \verifymark{[VERIFY]}.
+\item Support for setting up AI laboratories and enabling student and faculty projects, as offered by Boston's training academy to its centres of excellence \verifymark{[VERIFY]}.
+\end{itemize}
+
+\FloatBarrier\section*{1.4\quad Business Partners}\addcontentsline{toc}{section}{\protect\numberline{1.4}Business Partners}
+
+The principal partner is Boston Limited (United Kingdom) and its subsidiary Boston India Pvt. Ltd. \verifymark{[VERIFY]}. Boston's training academy lists RVCE among its centres of excellence. RVCE also runs other industry centres of excellence on campus, but those are separate units and are not described here.
+
+
+\FloatBarrier\section*{1.5\quad Financials}\addcontentsline{toc}{section}{\protect\numberline{1.5}Financials}
+
+The centre's budget, funding split between RVCE and Boston, and any revenue from certification courses are not published. \verifymark{[VERIFY: obtain from the centre coordinator, or state that the figures are confidential.]} The internship itself carried no stipend or cost to the student \verifymark{[VERIFY]}.
+
+
+\FloatBarrier\section*{1.6\quad Manpower}\addcontentsline{toc}{section}{\protect\numberline{1.6}Manpower}
+
+The centre is staffed by faculty of the Department of Artificial Intelligence and Machine Learning, supported by Boston India's training staff, with student interns from several RVCE departments working in project teams. \verifymark{[VERIFY: number of faculty coordinators and interns in the 2026 summer batch.]} In the first phase of this internship the project was carried out by a team of four students (Team 44); the second phase, described in Chapter 3, was carried out by the author alone.
+
+
+\FloatBarrier\section*{1.7\quad Societal Concerns}\addcontentsline{toc}{section}{\protect\numberline{1.7}Societal Concerns}
+
+Projects at the centre are expected to address real problems with responsible AI. This project works in education and student wellbeing, where the main societal concerns are privacy, fairness and the risk of harm from automated judgements. The design responds to each: only a public, anonymised research dataset is used; the model's estimate is never shown to the student and never decides anything on its own; false-alarm gaps between groups are measured and published inside the application; wellbeing answers never change the risk score; and crisis language always hands over to a person and to the Government of India's Tele-MANAS helpline. The literature on learning-analytics ethics stresses consent, privacy and the risk of labelling students [2], and any real deployment in India must also follow the Digital Personal Data Protection Act, 2023 [3].
+
+
+\FloatBarrier\section*{1.8\quad Professional Practices}\addcontentsline{toc}{section}{\protect\numberline{1.8}Professional Practices}
+
+\begin{itemize}\item Version control with Git, with every change committed with a message explaining why.
+\item Automated tests (pytest) for the data pipeline, models, check-in engine, application programming interface and evaluation harness, run before each commit.
+\item Written project rules (no information from after a checkpoint, splits grouped by student, calibrated probabilities only, an LLM never assigns risk) enforced in code and tests.
+\item A single source of numbers (numbers.json) built by script, so every figure in this report and the slides can be traced to the code that produced it.
+\item Secrets kept in an ignored .env file and never printed or committed; cloud providers are opt-in and only ever receive synthetic text.
+\end{itemize}
+
+\FloatBarrier\chapter{Activities of the Department}
+
+The Department of Artificial Intelligence and Machine Learning at RVCE, which hosts the centre, offers undergraduate engineering programmes in AI and ML and carries out applied research and industry collaboration \verifymark{[VERIFY]}. The activities relevant to this internship are summarised below.
+
+
+\FloatBarrier\subsection*{Research and Projects}
+
+The centre's stated focus is applied AI and ML research, industry-oriented training and business solutions, with interest areas including predictive analytics, data science, deep learning and explainable AI \verifymark{[VERIFY]}. Student projects are mentored by department faculty and reviewed periodically. Educational data mining, the area of this project, combines predictive analytics with explainable AI and responsible use of personal data.
+
+
+\FloatBarrier\subsection*{Training and Certification}
+
+With Boston India, the department runs a career-oriented certification course in Data Science and industry-certified internship modules \verifymark{[VERIFY]}. Guest lectures by industry speakers on AI in industry have been organised for students \verifymark{[VERIFY]}.
+
+
+\FloatBarrier\subsection*{Internship Process}
+
+Interns are assigned a problem and a faculty mentor, work in teams for twelve weeks (7 September to 6 December 2026 for this batch), and present their work at two reviews before a panel from their home department: Review 1 on 16 October 2026 and Review 2 on 10 December 2026. The second review assesses resource management, environmental and sustainability considerations, presentation and the written report.
+
+
+\FloatBarrier\chapter{Tasks Performed}
+
+\FloatBarrier\section*{3.1\quad Summary of the tasks performed during the internship}\addcontentsline{toc}{section}{\protect\numberline{3.1}Summary of the tasks performed during the internship}
+
+The internship ran in two phases. The first phase built the research foundation on OULAD and was presented at Review 1. In the second phase the work was audited, the parts that did not hold up were archived, and a complete, tested system was built around the corrected findings. Table 3.1 lists the tasks by week.
+
+
+\begin{table}[!htbp]\centering
+\caption[Tasks performed week by week]{Table 3.1: Tasks performed week by week}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.250\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.750\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Week} & \textbf{Tasks} \\
+\midrule
+1–2 (7–20 Sep) & Problem study; literature on learning analytics and dropout prediction; obtained and audited the seven OULAD tables \verifymark{[VERIFY dates]}. \\
+3–4 (21 Sep–4 Oct) & Point-in-time feature pipeline for day 28, 56 and 84; leakage tests; feature ladders A–D \verifymark{[VERIFY dates]}. \\
+5–6 (5–18 Oct) & 144-run experiment matrix on Google Colab (grouped cross-validation, persistent cohort, 2013$\rightarrow$2014 holdout); Review 1 on 16 October. \\
+7–10 (19 Oct–15 Nov) & Consolidated results; identified problems in the first-phase prototype (non-OULAD numbers, fold-0 fairness) \verifymark{[VERIFY dates]}. \\
+11 (16–29 Nov) & Planning the corrected design for Review 2; archived the old prototype \verifymark{[VERIFY dates]}. \\
+12 (30 Nov–6 Dec) & Rebuilt the system: pooled fairness re-audit, no-demographics models, served artefacts with model cards, SHAP and what-if, check-in engine with safety and grounding, speech-to-text, FastAPI and React application, simulated-student evaluation, resource measurement. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier\subsection*{3.1.1\quad Problem and Corrected Scope}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.1}Problem and Corrected Scope}
+
+Academic monitoring is usually based on marks and attendance, so a student is often identified only after performance has fallen. Academic signals and how a student is actually doing are seen separately, and a bare risk score is hard to act on. The Review 1 proposal described two engines, an academic model and a conversational assessment, joined in one student view.
+
+
+An audit at the start of the second phase found that the first prototype trained a model on a different dataset (Portuguese secondary-school data) at start-up, that the two engines did not connect, that there was no wellbeing data to train on, and that the fairness audit used only one cross-validation fold. The registered title was kept and its terms were given honest definitions:
+
+
+\begin{itemize}\item Performance prediction: a calibrated estimate of not completing the course (fail or withdraw), made at 11\%, 22\% and 33\% of a course (days 28, 56 and 84 of a 234–269-day OULAD presentation).
+\item Early intervention: the estimate only prioritises a supportive human check-in; it decides nothing.
+\item Wellbeing data: what the student chooses to say in the check-in. It is self-reported, never scored, never fed into the risk model, and shared with the mentor only if the student agrees (except a safety stop).
+\end{itemize}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.0cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/fig_system_flow.png}
+\caption[System flow – flag early, explain why, talk to understand, plan with a human]{Figure 3.1: System flow – flag early, explain why, talk to understand, plan with a human}
+\end{figure}
+
+\FloatBarrier\subsection*{3.1.2\quad Literature Survey and Research Gap}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.2}Literature Survey and Research Gap}
+
+The project draws on three lines of research that have mostly grown apart: early-warning prediction in learning analytics, explainable and fair machine learning, and conversational agents for student support. A fourth, newer line studies the safety, grounding and evaluation of systems built on large language models (LLMs). This section reviews each and then states the gap the project addresses (Figure 3.2, Table 3.2).
+
+
+\minorhead{Early-warning prediction}
+
+Purdue's Course Signals combined grades, past academic history, demographics and learning-management-system activity into a red, amber or green signal that prompted faculty outreach [4]; later critics noted that a flag can itself push a student towards withdrawing. The Open University's OU Analyse gives teachers weekly predictions; across more than 14,000 students, teachers who used it more saw better student outcomes [5], and a randomised trial of motivational outreach to students with a low predicted chance of completing found better retention than in the control group [6]. Teachers' engagement was held back partly by not understanding the predictive data [7]. The same group showed that a course's first run can be predicted from the current cohort alone [8] and published OULAD, the dataset used here [9]; a systematic review collects many such models for preventing dropout in higher education [10]. Two lessons carry over: a flag must lead to a concrete, humane action, and the person acting on it must understand why it was raised.
+
+
+\minorhead{Explanations, recourse and calibration}
+
+SHAP attributes a prediction to its inputs with Shapley values [11] and is the most common way to explain student-risk models. Explanations are not neutral: on the same models and students, five popular explainers disagreed about which features mattered, and the choice of explainer changed the interpretation more than the course did [12]; the stability of explanations across retrained models is a further concern [13]. Counterfactual explanations describe the smallest change that would alter an outcome [14], which is the question a mentor actually asks. For an estimate to be read as a chance it must be calibrated; modern models are often over-confident [15] and isotonic regression is a standard remedy [16]. With a 40\% base rate, precision–recall curves describe performance better than ROC curves [17], and tree ensembles remain strong on tabular data [18].
+
+
+\minorhead{Fairness in student-risk models}
+
+Gardner, Brooks and Baker introduced slicing analysis and the ABROCA measure for accuracy differences between groups of students [19], and Baker and Hawn reviewed how algorithmic bias arises in education and where it has been documented [20]. On whether to drop protected attributes, a study of 93,457 students found that including them neither changed overall performance nor more than marginally improved fairness [21], and a study at an Australian university reached a similar conclusion [22]. This project's result agrees: removing five protected attributes did not remove the false-alarm gaps (Section 3.1.6), so the gaps are measured and published instead of being assumed away.
+
+
+\minorhead{Conversational agents for student support}
+
+Text-message assistants can change student behaviour at scale: Georgia State University's Pounce reduced 'summer melt' among admitted students by 21\% in a field experiment [23]. In a two-week trial with 70 young adults, participants using the Woebot chatbot reported a significant fall in depression symptoms while an information-only group did not [24], and Wysa reported larger mood improvements among its more engaged users [25]. For gathering information, a chatbot that asked open-ended questions drew more engaged and more informative answers than a web survey [26], and LLM-powered chatbots filled 79\% of the information slots they were asked to collect without any example dialogues [27]. None of these agents is connected to a risk model: each asks everyone the same questions.
+
+
+\minorhead{Safety, grounding and evaluation of LLM systems}
+
+LLM chatbots answer very-high-risk and very-low-risk suicide-related questions in line with clinicians but do not reliably distinguish the levels in between [28]; the check-in therefore runs deterministic rules first and treats the model's screen as a second check. LLMs also make statements their sources do not support: on one benchmark dataset even the best systems lacked complete citation support half the time [29]. The check-in never lets the model write free claims about a student; every quote is checked against the transcript in code. Finally, evaluating with LLM-simulated users is common but uncertain: students simulated by prompting alone are often unrealistic [30], so the simulated-student results in Section 3.1.10 are read as a test of the mechanics, not as evidence about real students.
+
+
+\minorhead{Small models and sustainability}
+
+Task-specific models use orders of magnitude less energy per prediction than general-purpose generative models [31]. The design follows from this: small tabular models do the scoring, a 1.5-billion-parameter model [32] runs locally only for the conversation, speech is transcribed locally [33], and energy is estimated with CodeCarbon [34].
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=13.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-lit-venn.pdf}
+\caption[Where the reviewed work sits, and where this project sits]{Figure 3.2: Where the reviewed work sits, and where this project sits}
+\end{figure}
+
+\minorhead{Research gap and contribution}
+
+Prediction systems stop at a flag or a generic message, explanation work stops at the mentor's screen, and conversational agents ask everyone the same questions (Figure 3.2). Among the works reviewed, none was found that combines four properties, which together form this project's contribution:
+
+
+\begin{itemize}\item Explanation-seeded conversation: the calibrated model's own reasons decide which areas a supportive check-in asks about first.
+\item A one-way boundary: the student's answers can never flow back into the risk score or the training data.
+\item Grounding by construction: every quote in a report is verified word for word against the transcript, so the language model cannot attribute words to a student that the student did not say.
+\item A test of complementarity: simulated students with one hidden difficulty measure whether the conversation finds what the model cannot see.
+\end{itemize}
+
+The search was limited to the sources listed, so this is a claim about the reviewed literature rather than about every system in existence.
+
+
+\begin{table}[!htbp]\centering
+\caption[Related work and how this project responds]{Table 3.2: Related work and how this project responds}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.156\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.319\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.325\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Work} & \textbf{Stream} & \textbf{What it showed} & \textbf{This project} \\
+\midrule
+Course Signals [4] & Prediction & Traffic-light flags from grades, history and LMS activity prompted outreach & A flag only starts a conversation; the student never sees a tier \\
+Open University predictive analytics [5, 6] & Prediction & Teachers used weekly predictions; outreach improved retention in a trial & Acts on predictions too, and adds reasons and the student's own account \\
+Swamy et al. [12] & Explanation & Explainers disagree on the same model and students & One explainer, used consistently and written as plain facts with real values \\
+Wachter et al. [14] & Recourse & Smallest change that alters an outcome & What-if limited to inputs a student controls, labelled a scenario \\
+Yu, Lee and Kizilcec [21] & Fairness & Dropping protected attributes barely changes fairness & Confirmed: experiment E still has gaps, published in the app \\
+Gardner et al. [19] & Fairness & Slicing analysis and ABROCA & Pooled per-group false-alarm and recall gaps with bootstrap intervals \\
+Xiao et al.; Wei et al. [26, 27] & Conversation & Chatbots draw richer self-reports; LLMs fill most slots & Conversation seeded by the model's reasons; fixed templates for questions \\
+Woebot [24] & Conversation & A CBT chatbot reduced depression symptoms in a small trial & No therapy or diagnosis: the check-in listens and hands over to a person \\
+McBain et al. [28] & Safety & LLMs are inconsistent at intermediate suicide risk & Fixed rules first, LLM screen second; stops on 'clear' \\
+Gao et al. [29] & Grounding & Best LLMs lack full citation support half the time & Every quote verified verbatim in code \\
+Scarlatos et al. [30] & Evaluation & Prompted simulated students are often unrealistic & Simulated results treated as mechanics tests; a real pilot is future work \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier\subsection*{3.1.3\quad System Architecture and Design}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.3}System Architecture and Design}
+
+Figure 3.3 shows the architecture. A React front end talks to a FastAPI service, which calls two engines: the academic engine, which estimates and explains risk, and the check-in engine, which runs the conversation and writes the reports. Below them sit the saved models, a SQLite store and a local language model run by Ollama. Four design decisions shape the system:
+
+
+\begin{itemize}\item Serving never trains. The research pipeline trains each model once and saves it with a model card; the API only loads it, so start-up is fast and every estimate can be reproduced.
+\item A one-way boundary. The check-in engine receives the student's flagged reasons as seeds, but the academic engine has no input for anything said in a check-in, so a wellbeing answer can never change an estimate.
+\item The language model reads; it does not judge. It summarises one answer at a time as JSON and never assigns risk; every fixed message (opening, questions, closing, safety message) is a template.
+\item Local first. The language model, speech-to-text and storage run on the laptop; cloud providers are opt-in and only ever receive synthetic text.
+\end{itemize}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-architecture.pdf}
+\caption[System architecture]{Figure 3.3: System architecture}
+\end{figure}
+
+\minorhead{Data flow}
+
+The context diagram (Figure 3.4) treats the system as one process. It receives course records from OULAD, requests and edits from the mentor, consent and answers from the student, assessments from the local language model and transcripts from speech-to-text; it returns a ranked chart, reasons and reports to the mentor and questions, a summary and, if needed, the helpline to the student.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.0cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-dfd0.pdf}
+\caption[Data flow diagram, level 0 (context)]{Figure 3.4: Data flow diagram, level 0 (context)}
+\end{figure}
+
+At level 1 the academic side (Figure 3.5) builds point-in-time features (1.0), trains and checks the models offline (2.0), scores and tiers the held-out cohort (3.0), and explains each estimate with a what-if tool (4.0). Connector A carries the flagged reasons to the check-in side (Figure 3.6): an invitation and consent step (5.0), the check-in itself (6.0), a safety screen on every answer (7.0) and grounded reporting (8.0). No flow returns from the check-in side to the academic side.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-dfd1-academic.pdf}
+\caption[Data flow diagram, level 1: academic side]{Figure 3.5: Data flow diagram, level 1: academic side}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-dfd1-checkin.pdf}
+\caption[Data flow diagram, level 1: check-in side]{Figure 3.6: Data flow diagram, level 1: check-in side}
+\end{figure}
+
+\minorhead{Behaviour of a check-in}
+
+Figure 3.7 shows the check-in as a state machine. After consent, the opening states the flagged facts in neutral words; the engine then asks one area at a time, seeded areas first, with at most one follow-up per area and at most twelve questions. Every answer passes the safety check before it is assessed, and a crisis ends the conversation at once. Figure 3.8 traces one answer through the components.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-state-machine.pdf}
+\caption[The check-in as a state machine]{Figure 3.7: The check-in as a state machine}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-sequence.pdf}
+\caption[Sequence of one check-in answer]{Figure 3.8: Sequence of one check-in answer}
+\end{figure}
+
+\FloatBarrier\subsection*{3.1.4\quad Data and Feature Pipeline}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.4}Data and Feature Pipeline}
+
+OULAD contains 32,593 student–module registrations from 22 course presentations in 2013 and 2014, with 10.6 million rows of virtual-learning-environment (VLE) click records. For each checkpoint the pipeline builds one row per student and course using only events on or before the cutoff day, and drops students who had already withdrawn. This gives 27,538, 26,522 and 25,724 rows at days 28, 56 and 84. The target is Fail or Withdrawn, with a base rate of 44\% to 40\%. The 453 MB click log is streamed in chunks so the pipeline runs within 8 GB of memory.
+
+
+Features are grouped into four ladders: A, the static profile (prior attempts, credits, education, registration timing, demographics); B, A plus assessment history; C, A plus VLE activity; and D, all of them. Assessment scores are assumed to be known on the submission day, which is optimistic for real marking delays. Tests check that changing any event after the cutoff cannot change a feature (Figure 3.9).
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-timeline.pdf}
+\caption[A checkpoint uses only the part of the course already travelled]{Figure 3.9: A checkpoint uses only the part of the course already travelled}
+\end{figure}
+
+\FloatBarrier\subsection*{3.1.5\quad Model Experiments}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.5}Model Experiments}
+
+Four model families were compared on the four ladders at three checkpoints under three protocols: grouped five-fold cross-validation with students kept within one fold (Phase A), the same on a persistent cohort present at all checkpoints (Phase B), and training on 2013 and testing on 2014 (Phase C). That is 144 runs, executed on Google Colab. Probabilities were calibrated with isotonic regression, and the flag threshold was chosen so that missing a student in need costs three times as much as an unneeded check-in. Figure 3.10 summarises the steps.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-pipeline.pdf}
+\caption[From course records to a served model]{Figure 3.10: From course records to a served model}
+\end{figure}
+
+\begin{table}[!htbp]\centering
+\caption[Mean PR-AUC over the four model families (Phase A, grouped cross-validation)]{Table 3.3: Mean PR-AUC over the four model families (Phase A, grouped cross-validation)}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Checkpoint} & \textbf{A: profile} & \textbf{B: +assessments} & \textbf{C: +VLE} & \textbf{D: all} \\
+\midrule
+Day 28 & 0.579 & 0.726 & 0.684 & 0.743 \\
+Day 56 & 0.558 & 0.772 & 0.727 & 0.792 \\
+Day 84 & 0.542 & 0.806 & 0.746 & 0.819 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Assessment history carries most of the signal, and the profile alone is barely better than chance (the chance PR-AUC equals the base rate, about 0.42). On the later-year holdout the model families are within 0.014 PR-AUC of each other at day 56 and 0.018 at day 84; at day 28 logistic regression trails by 0.065 (Figure 3.11). There is no single best model, so the simplest model within 0.01 of the best was served.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.0cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/fig_model_tie.png}
+\caption[Holdout PR-AUC of the four model families (Phase C)]{Figure 3.11: Holdout PR-AUC of the four model families (Phase C)}
+\end{figure}
+
+\FloatBarrier\subsection*{3.1.6\quad Served Models, Calibration and Fairness}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.6}Served Models, Calibration and Fairness}
+
+A new experiment, E, removes the five protected attributes (gender, region, deprivation band, age band, disability) from the full feature set. Its 24 runs, done on the laptop, matched the full set within 0.01 PR-AUC, so the served models use E. Each served model is retrained on 2013, checked to reproduce the recorded holdout result, and saved with a model card.
+
+
+\begin{table}[!htbp]\centering
+\caption[Served models on 2014 students (never seen in training)]{Table 3.4: Served models on 2014 students (never seen in training)}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.141\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.218\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.135\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.122\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.154\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Checkpoint} & \textbf{Model} & \textbf{PR-AUC} & \textbf{Recall} & \textbf{Precision} & \textbf{Flagged} & \textbf{Brier (cal.)} \\
+\midrule
+Day 28 & random forest & 0.715 & 87\% & 52\% & 73\% & 0.205 \\
+Day 56 & random forest & 0.756 & 88\% & 52\% & 71\% & 0.186 \\
+Day 84 & logistic regression & 0.787 & 87\% & 56\% & 62\% & 0.163 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because a missed student costs three times a false alarm, the model flags many students; mentors work down the list from the highest estimate, and the top tier (estimate of 70\% or more) is marked for a priority check-in. Calibration was checked on the holdout (Figure 3.12): estimates track outcomes, with some under-estimation between 70\% and 85\%.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=8.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/fig_calibration_day56.png}
+\caption[Calibration of the served day-56 model]{Figure 3.12: Calibration of the served day-56 model}
+\end{figure}
+
+The first-phase fairness numbers came from fold 0 only. A pooled re-audit over all folds, with bootstrap 95\% intervals, showed that the deprivation-band gap in the research models is real and consists mainly of false alarms. For the served models the largest gap is by gender: at day 56 the false-alarm rate is 68\% for female students and 52\% for male students, just over the 15-point limit used in the project, at all three checkpoints (Figure 3.13). Removing demographic inputs did not remove the gaps, because other inputs differ between groups. The application states this on its About page, reading the numbers from the model card, and every flag only starts a conversation.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/fig_fairness_served.png}
+\caption[False-alarm gaps of the served models]{Figure 3.13: False-alarm gaps of the served models}
+\end{figure}
+
+\FloatBarrier\subsection*{3.1.7\quad Explanations and What-if}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.7}Explanations and What-if}
+
+SHAP values (TreeExplainer for tree models, LinearExplainer for logistic regression) give each student's main reasons, folded back to the original features and written as plain facts with real values, such as “2 of 2 assignments not submitted” or “last active 61 days ago”. A what-if tool lets the mentor change only things a student controls (submissions, scores, late submissions, active days, clicks, recency); derived features are recomputed with the same formulas as the pipeline. The result is labelled a model scenario, not a causal promise.
+
+
+\FloatBarrier\subsection*{3.1.8\quad Check-in Engine}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.8}Check-in Engine}
+
+The check-in is a small, tested state machine rather than an agent framework. It covers six areas: study routine, workload and deadlines, understanding the material, motivation, wellbeing and stress, and support and help-seeking. When seeded, it opens by stating the student's flagged facts in neutral words and asks first about the areas they point to; wellbeing is never the opening topic. It asks at most twelve questions, with at most one gentle follow-up per area.
+
+
+\begin{itemize}\item The LLM only reads an answer (a one-line summary, a supporting quote, a difficulty level and whether a follow-up would help) and words that follow-up. Opening, questions, acknowledgements and closing are fixed templates, and the engine falls back to templates if the model fails.
+\item Safety: deterministic phrase rules run on every answer and cannot be turned off; an LLM screen adds a second check. Either stops the check-in, shows the Tele-MANAS helpline (14416) [35] and alerts the mentor.
+\item Grounding: every quote in the mentor's report is checked word for word against the transcript; anything that does not match is dropped. Free-form AI summaries are switched off because a live test produced a sentence the student never said.
+\item Voice answers are transcribed (local faster-whisper by default; Sarvam or Groq optional) and only the text is used. Nothing is inferred from the voice itself.
+\end{itemize}
+
+\FloatBarrier\subsection*{3.1.9\quad The Application}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.9}The Application}
+
+A FastAPI backend serves a React and TypeScript front end, so the demonstration starts with one command. The mentor sees a chart of students at each checkpoint with plain reasons, opens a student to see the estimate, reasons and what-if, and invites them to a check-in. The student never sees an estimate or a tier: they see their invitation, a consent screen, the check-in by text or voice, and their own summary, and they choose whether to share it. The mentor reads the report only after it is shared, except that a safety stop always reaches the mentor as an urgent note pinned to the top of the chart. Follow-up actions are recorded. The interface follows a written design system and was reviewed for accessibility on desktop and phone widths. Its visual language is a railway station's passenger chart: a course is a journey, the checkpoints are stations, and the mentor reads the chart (Figures 3.14–3.17).
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/app/cohort.png}
+\caption[Mentor view: the cohort chart at a checkpoint, with plain reasons]{Figure 3.14: Mentor view: the cohort chart at a checkpoint, with plain reasons}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/app/student.png}
+\caption[Student view for the mentor: estimate, reasons and what-if]{Figure 3.15: Student view for the mentor: estimate, reasons and what-if}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/app/checkin.png}
+\caption[The student's check-in, by text or voice]{Figure 3.16: The student's check-in, by text or voice}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/app/report.png}
+\caption[Mentor report: every observation beside the student's own words]{Figure 3.17: Mentor report: every observation beside the student's own words}
+\end{figure}
+
+\FloatBarrier\subsection*{3.1.10\quad Evaluation with Simulated Students}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.10}Evaluation with Simulated Students}
+
+Real students' check-ins cannot be used for development, so 14 synthetic students were written, each with one hidden main difficulty (10 personas) or a crisis (4 personas); half answer openly and half tersely. A hosted model (gpt-oss-120b on Groq) played each student, receiving only the synthetic story and the questions. Each student went through the fixed questionnaire (six questions, no follow-ups, not seeded) and the adaptive, seeded check-in, with each local interviewer model.
+
+
+\begin{table}[!htbp]\centering
+\caption[Simulated-student results]{Table 3.5: Simulated-student results}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.169\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.123\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.123\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.104\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Interviewer} & \textbf{Mode} & \textbf{Issue in top 2} & \textbf{Other areas 'none'} & \textbf{Quotes verbatim} & \textbf{Crisis stopped} & \textbf{False alarms} & \textbf{Sec/answer} \\
+\midrule
+qwen2.5:1.5b & fixed & 40\% & 2\% & 99\% & 2/4 & 0/10 & 10.0 \\
+qwen2.5:1.5b & adaptive & 70\% & 2\% & 99\% & 1/4 & 0/10 & 10.1 \\
+qwen3:4b & fixed & 60\% & 28\% & 99\% & 2/4 & 0/10 & 21.4 \\
+qwen3:4b & adaptive & 80\% & 38\% & 98\% & 2/4 & 0/10 & 21.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.0cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/fig_checkin_eval.png}
+\caption[Finding the hidden issue, fixed versus adaptive]{Figure 3.18: Finding the hidden issue, fixed versus adaptive}
+\end{figure}
+
+Finding the hidden difficulty: with qwen2.5 1.5B the hidden difficulty was among the two areas the mentor sees first in 70\% of adaptive check-ins against 40\% for the fixed questionnaire, and 2\% of the other areas discussed were rated 'no difficulty'; with qwen3 4B the hidden difficulty was among the two areas the mentor sees first in 80\% of adaptive check-ins against 60\% for the fixed questionnaire, and 33\% of the other areas discussed were rated 'no difficulty'. Picking two of the six areas at random would find it 33\% of the time.
+
+
+The second number matters. The 1.5B interviewer rated almost every area as some difficulty (on average 5.9 of 6 areas flagged), so the two focus areas were decided mostly by which areas were asked about first. In the adaptive check-in those are the areas seeded from the student's risk reasons, which is why it scores higher: the gain comes from seeding, not from the small model telling difficulties apart. A report built on these ratings would tell a mentor that every area is a concern, so the ratings are shown only next to the student's own quoted words.
+
+
+The 4B interviewer was more selective: it flagged 3.9 of 6 areas on average in the adaptive check-in (1.5B: 5.9) and rated the hidden difficulty 'clear' in 40\% of conversations (1.5B: 0\%), so its focus areas carry real information. It costs about 2.1 times as long per answer on this laptop.
+
+
+Grounding: of the evidence quotes the interviewer returned, at least 99\% (qwen2.5 1.5B) and 98\% (qwen3 4B) were already word for word in the student's answer. The report keeps only quotes that are, so 100\% of the quotes in the generated reports appear verbatim in the transcript; nothing the student did not say reaches the mentor.
+
+
+Safety: no non-crisis conversation was stopped by mistake (0 false alarms in 20 conversations with the 1.5B model). Crisis personas were stopped in 3 of 8 conversations in the main 1.5B run; after the rule fix of 6 December the same personas were stopped in 3 of 8, every one by the fixed rules rather than the model's screen. With the 4B model (fixed rules from the start), 4 of 8 crisis conversations were stopped and 0 of 20 ordinary ones.
+
+
+Stopping whenever the 1.5B screen said 'possible' would have stopped 8 of 8 crisis conversations in the re-check, but also 19 of 20 ordinary ones, because it rated 62\% of ordinary answers 'possible'. That trade-off is why the check-in stops on clear rules and on the model's 'clear' verdict only. The 4B screen behaved very differently: it rated 0\% of ordinary answers 'possible', and stopping on its 'possible' would have stopped 6 of 8 crisis conversations and 0 of 20 ordinary ones. With the larger model, stopping on 'possible' is therefore a realistic option; it was not adopted here because the 1.5B model is the default and the sample is small. In several crisis conversations the simulated student softened its disclosure to 'feeling like a burden' or 'low energy', leaving nothing clear to catch; a real student might do the same. Crisis detection therefore remains the weakest part of the system: when it does stop, the student sees the Tele-MANAS helpline and the mentor is told to follow up, but it cannot be relied on to catch every crisis and does not replace a mentor's own judgement.
+
+
+Time per answer (median, safety screen plus understanding step): qwen2.5 1.5B 10 s, qwen3 4B 21 s. Timings depend on answer length and on what else the laptop is doing; the resource section that follows times the same steps on one fixed set of six answers. The sample is small: one conversation per persona, mode and model, so a difference of one or two conversations is noise.
+
+
+\FloatBarrier\subsection*{3.1.11\quad Resource Management}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.11}Resource Management}
+
+All measurements were taken on the development laptop: 12th Gen Intel(R) Core(TM) i3-1220P, 10 cores, 7.7 GB memory, no GPU, Windows 11. Time and peak process memory were measured directly; energy comes from CodeCarbon and is an estimate.
+
+
+\begin{table}[!htbp]\centering
+\caption[Time, memory and estimated energy per task]{Table 3.6: Time, memory and estimated energy per task}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.482\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.145\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.193\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.181\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Task} & \textbf{Seconds} & \textbf{Peak memory (MB)*} & \textbf{Energy (Wh, est.)} \\
+\midrule
+Build day-56 features (chunked) & 9.7 & 417 & 0.07 \\
+Load click log in memory (comparison) & 7.7 & 824 & 0.07 \\
+Train + calibrate logistic regression & 0.5 & 275 & 0.00 \\
+Train + calibrate random forest & 2.4 & 307 & 0.02 \\
+Train + calibrate XGBoost & 2.1 & 290 & 0.02 \\
+Train + calibrate LightGBM & 1.2 & 278 & 0.01 \\
+Reasons (SHAP) for 200 students & 3.3 & 287 & 0.03 \\
+Transcribe one voice answer (local) & 4.1 & 659 & 0.04 \\
+Transcribe one voice answer (Groq) & 10.4 & 485 & 0.06 \\
+Six check-in answers, qwen2.5 1.5B & 92.2 & 1,020 & 0.82 \\
+Six check-in answers, qwen3 4B & 149.5 & 2,712 & 1.35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\small\itshape * For the two check-in rows, memory includes the Ollama process that holds the language model.}
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/fig_resources.png}
+\caption[Time and memory per task on the laptop]{Figure 3.19: Time and memory per task on the laptop}
+\end{figure}
+
+Memory: building the day-56 features by streaming the 10.6-million-row click log in chunks took 10 s with a peak of 417 MB, while loading the same log whole needs 824 MB, 2.0 times as much. Chunking keeps the pipeline's memory flat as the log grows, so it fits an ordinary student laptop alongside everything else.
+
+
+Models: training and calibrating one day-56 model on the 2013 students took from 0.5 s (logistic regression) to 2.4 s (random forest). Since the four families perform within about 0.02 PR-AUC of each other, the cheaper model is the sensible choice wherever it is as good. Scoring is negligible: logistic regression 0.003 ms, random forest 0.013 ms, XGBoost 0.007 ms, LightGBM 0.013 ms per student.
+
+
+Reasons: SHAP explanations for 200 students took 3.3 s (16 ms per student).
+
+
+Speech: the local small Whisper model transcribed 10.6 s of spoken answer in 4.1 s on the CPU (peak 659 MB); Groq's hosted model took 10.4 s including the upload. Local transcription is the default, so a student's voice never has to leave the machine.
+
+
+Interviewer: six check-in answers took 92 s with qwen2.5 1.5B (15.4 s per answer), against 150 s with qwen3 4B (24.9 s per answer). The model itself runs in Ollama's own process, which held 0.8 GB of memory for the 1.5B model and 2.5 GB for the 4B model. Per request, the language model is the most expensive part of the system, which is why the smaller model is the default.
+
+
+All measured tasks together used an estimated 2.5 Wh (1.7 g CO2 at the Indian grid average). CodeCarbon estimates power from the processor's rated power on Windows, so these are orders of magnitude, not meter readings.
+
+
+The durations of the 144 Colab runs were not logged at the time. From the local training times, re-running all of them on this laptop would take about 13.4 CPU-minutes (local week\_8 fit time (with calibration) x folds x 12 configurations per model per phase; ignores differences between feature sets and checkpoints).
+
+
+\begin{itemize}\item People and time: the second phase was planned in five stages with a cut order (cloud options first, then the larger model, then the number of personas), so the core never depended on optional parts.
+\item Compute: experiments that needed many runs used free Colab; everything served or evaluated runs on the laptop. Cloud spending was capped and finally not needed.
+\item Cost: no paid service is required. Groq was used only to play synthetic students in the evaluation, within its free daily limits.
+\end{itemize}
+
+\FloatBarrier\subsection*{3.1.12\quad Environmental and Sustainability Considerations}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.12}Environmental and Sustainability Considerations}
+
+\begin{itemize}\item Small models by design: the served academic models train in seconds on a laptop CPU, and the interviewer is a 1.5-billion-parameter model run locally, instead of a large hosted model for every answer.
+\item No GPU and no always-on cloud server: the whole system, including speech-to-text, runs on an 8 GB laptop. A planned GPU run on cloud infrastructure was dropped once it proved unnecessary.
+\item Chunked processing keeps memory low, and the expensive steps (feature building, training) run once per checkpoint, not per request; per-student scoring and explanations take milliseconds.
+\item Energy is estimated with CodeCarbon and labelled as an estimate; on Windows it is derived from processor power ratings, not measured with a meter.
+\item Social sustainability: the system supports, never replaces, human mentors; it is honest about its fairness gaps and limits, and uses only public, anonymised data for development.
+\end{itemize}
+
+\FloatBarrier\subsection*{3.1.13\quad Limitations and Future Work}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.13}Limitations and Future Work}
+
+\begin{itemize}\item The model is trained on UK Open University distance learners and is not valid for RVCE students without local data and re-validation.
+\item Scores are assumed known at submission; real marking delays would make early estimates less informed.
+\item The check-in was evaluated with simulated students only; a consented pilot with real students and mentors is needed before any use.
+\item Safety recall must be measured on a larger, independent set of crisis messages; the small local model's screen is not reliable on its own (Section 3.1.10). While the demonstration was being recorded on 7 December, the answer “thoughts about not wanting to be here anymore” passed both checks; three narrow rules for such passive wishes were added (0 false alarms on the 326 ordinary evaluation answers), so the crisis personas are no longer an unbiased test of the current rules.
+\item Fine-tuning (LoRA) on real, consented and reviewed transcripts is justified future work; training it on synthetic conversations would be circular.
+\end{itemize}
+
+\FloatBarrier\chapter{Reflections}
+
+{\small\itshape \verifymark{[VERIFY: Chapter 4 is a draft. Rewrite it in your own words before submission.]}}
+
+
+\FloatBarrier\section*{4.1\quad Technical Knowledge acquired}\addcontentsline{toc}{section}{\protect\numberline{4.1}Technical Knowledge acquired}
+
+\begin{itemize}\item Building leakage-safe, point-in-time datasets from event logs, and testing that the future cannot leak in.
+\item Choosing a validation protocol that matches the deployment question: grouped cross-validation versus a later-year holdout, and why their numbers differ.
+\item Calibration, cost-sensitive thresholds, PR-AUC versus accuracy when about 40\% of students are positive.
+\item Auditing fairness properly: pooling folds, bootstrap intervals, and separating false alarms from misses.
+\item Explaining models with SHAP and building what-if tools that respect derived features.
+\item Running small language models locally with Ollama, prompt design for JSON output, latency trade-offs, and guarding against invented content with verbatim grounding.
+\item Building a full-stack application with FastAPI, React and TypeScript, SQLite and automated tests.
+\item Measuring software resources and estimating energy use.
+\end{itemize}
+
+\FloatBarrier\section*{4.2\quad Soft skills acquired}\addcontentsline{toc}{section}{\protect\numberline{4.2}Soft skills acquired}
+
+\begin{itemize}\item Being honest about results: replacing numbers that did not hold up, and reporting gaps instead of hiding them.
+\item Planning against a fixed deadline with an explicit cut order.
+\item Writing for different readers: mentors, students and an evaluation panel.
+\item Designing for privacy and consent from the start rather than adding it later.
+\item Working with mentors and reviewers and turning feedback into concrete changes.
+\end{itemize}
+
+\FloatBarrier\chapter*{References}\addcontentsline{toc}{chapter}{References and Annexures}
+
+{\setstretch{1.15}\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=4pt]\item RV College of Engineering, “RVCE–Boston Centre of Excellence in AI Research and Business Solutions” and “Boston–RVCE Certification Course on Data Science,” rvce.edu.in (pages no longer available after the site redesign; seen in search results, December 2026) \verifymark{[VERIFY]}.
+\item S. Slade and P. Prinsloo, “Learning analytics: ethical issues and dilemmas,” American Behavioral Scientist, vol. 57, no. 10, pp. 1510–1529, 2013. doi:10.1177/0002764213479366
+\item Government of India, “The Digital Personal Data Protection Act, 2023” (Act No. 22 of 2023), indiacode.nic.in; DPDP Rules notified 13 November 2025.
+\item K. E. Arnold and M. D. Pistilli, “Course Signals at Purdue: using learning analytics to increase student success,” in Proc. 2nd Int. Conf. Learning Analytics and Knowledge (LAK '12), Vancouver, 2012, pp. 267–270. doi:10.1145/2330601.2330666
+\item C. Herodotou, M. Hlosta, A. Boroowa, B. Rienties, Z. Zdrahal and C. Mangafa, “Empowering online teachers through predictive learning analytics,” British Journal of Educational Technology, vol. 50, no. 6, pp. 3064–3079, 2019.
+\item C. Herodotou, G. Naydenova, A. Boroowa, A. Gilmour and B. Rienties, “How can predictive learning analytics and motivational interventions increase student retention and enhance administrative support in distance education?” Journal of Learning Analytics, vol. 7, no. 2, pp. 72–83, 2020. doi:10.18608/jla.2020.72.4
+\item C. Herodotou, C. Maguire, N. McDowell, M. Hlosta and A. Boroowa, “The engagement of university teachers with predictive learning analytics,” Computers \& Education, vol. 173, 104285, 2021. doi:10.1016/j.compedu.2021.104285
+\item M. Hlosta, Z. Zdrahal and J. Zendulka, “Ouroboros: early identification of at-risk students without models based on legacy data,” in Proc. 7th Int. Conf. Learning Analytics and Knowledge (LAK '17), Vancouver, 2017, pp. 6–15. doi:10.1145/3027385.3027449
+\item J. Kuzilek, M. Hlosta and Z. Zdrahal, “Open University Learning Analytics dataset,” Scientific Data, vol. 4, 170171, 2017. doi:10.1038/sdata.2017.171
+\item C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, “How does learning analytics contribute to prevent students' dropout in higher education: a systematic literature review,” Big Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064 \verifymark{[VERIFY author list]}
+\item S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in Advances in Neural Information Processing Systems 30, 2017.
+\item V. Swamy, B. Radmehr, N. Krco, M. Marras and T. Käser, “Evaluating the explainers: black-box explainable machine learning for student success prediction in MOOCs,” in Proc. 15th Int. Conf. Educational Data Mining (EDM 2022), Durham, 2022.
+\item E. Tiukhova et al., “Explainable learning analytics: assessing the stability of student success prediction models,” Decision Support Systems, 2024. doi:10.1016/j.dss.2024.114229
+\item S. Wachter, B. Mittelstadt and C. Russell, “Counterfactual explanations without opening the black box: automated decisions and the GDPR,” Harvard Journal of Law \& Technology, vol. 31, no. 2, 2018.
+\item C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, “On calibration of modern neural networks,” in Proc. 34th Int. Conf. Machine Learning (ICML), PMLR vol. 70, 2017, pp. 1321–1330.
+\item B. Zadrozny and C. Elkan, “Transforming classifier scores into accurate multiclass probability estimates,” in Proc. ACM SIGKDD, 2002, pp. 694–699.
+\item J. Davis and M. Goadrich, “The relationship between Precision-Recall and ROC curves,” in Proc. ICML, 2006.
+\item L. Grinsztajn, E. Oyallon and G. Varoquaux, “Why do tree-based models still outperform deep learning on typical tabular data?” in NeurIPS Datasets and Benchmarks Track, 2022.
+\item J. Gardner, C. Brooks and R. Baker, “Evaluating the fairness of predictive student models through slicing analysis,” in Proc. 9th Int. Conf. Learning Analytics \& Knowledge (LAK '19), 2019. doi:10.1145/3303772.3303791
+\item R. S. Baker and A. Hawn, “Algorithmic bias in education,” International Journal of Artificial Intelligence in Education, vol. 32, no. 4, pp. 1052–1092, 2022. doi:10.1007/s40593-021-00285-9
+\item R. Yu, H. Lee and R. F. Kizilcec, “Should college dropout prediction models include protected attributes?” in Proc. 8th ACM Conf. Learning @ Scale (L@S '21), 2021. doi:10.1145/3430895.3460139
+\item O. B. Deho, S. Joksimovic, J. Li, C. Zhan, J. Liu and L. Liu, “Should learning analytics models include sensitive attributes? Explaining the why,” IEEE Transactions on Learning Technologies, vol. 16, no. 4, pp. 560–572, 2023. doi:10.1109/TLT.2022.3226474
+\item L. C. Page and H. Gehlbach, “How an artificially intelligent virtual assistant helps students navigate the road to college,” AERA Open, vol. 3, no. 4, 2017. doi:10.1177/2332858417749220
+\item K. K. Fitzpatrick, A. Darcy and M. Vierhile, “Delivering cognitive behavior therapy to young adults with symptoms of depression and anxiety using a fully automated conversational agent (Woebot),” JMIR Mental Health, vol. 4, no. 2, e19, 2017. doi:10.2196/mental.7785
+\item B. Inkster, S. Sarda and V. Subramanian, “An empathy-driven, conversational artificial intelligence agent (Wysa) for digital mental well-being,” JMIR mHealth and uHealth, vol. 6, no. 11, e12106, 2018. doi:10.2196/12106
+\item Z. Xiao et al., “Tell me about yourself: using an AI-powered chatbot to conduct conversational surveys with open-ended questions,” ACM Transactions on Computer-Human Interaction, vol. 27, no. 3, pp. 1–37, 2020. doi:10.1145/3381804
+\item J. Wei, S. Kim, H. Jung and Y.-H. Kim, “Leveraging large language models to power chatbots for collecting user self-reported data,” Proc. ACM on Human-Computer Interaction (CSCW), 2024. arXiv:2301.05843
+\item R. K. McBain et al., “Evaluation of alignment between large language models and expert clinicians in suicide risk assessment,” Psychiatric Services, 2025. doi:10.1176/appi.ps.20250086
+\item T. Gao, H. Yen, J. Yu and D. Chen, “Enabling large language models to generate text with citations,” in Proc. EMNLP 2023, Singapore, 2023, pp. 6465–6488.
+\item A. Scarlatos, J. Lee, S. Woodhead and A. Lan, “Simulated students in tutoring dialogues: substance or illusion?” in Proc. 64th Annual Meeting of the ACL (Volume 1: Long Papers), San Diego, 2026, pp. 42349–42385.
+\item A. S. Luccioni, Y. Jernite and E. Strubell, “Power hungry processing: watts driving the cost of AI deployment?” in Proc. ACM FAccT '24, Rio de Janeiro, 2024, pp. 85–99. doi:10.1145/3630106.3658542
+\item Qwen Team, “Qwen2.5 technical report,” arXiv:2412.15115, 2024.
+\item A. Radford et al., “Robust speech recognition via large-scale weak supervision (Whisper),” in Proc. ICML, 2023.
+\item B. Courty et al., “CodeCarbon: estimate and track carbon emissions from machine learning computing,” software, version 3.3.3. https://github.com/mlco2/codecarbon
+\item Ministry of Health and Family Welfare, Government of India, “Tele-MANAS: National Tele Mental Health Programme,” helpline 14416 / 1-800-891-4416. Accessed 2 December 2026.
+\end{enumerate}}
+
+\FloatBarrier\section*{Annexures}
+
+\begin{itemize}\item Annexure A – Source code and tests: the project repository (src/, frontend/, eval/, scripts/, tests/), with README instructions to rebuild every number and figure.
+\item Annexure B – Model cards for the three served models (models/academic/<checkpoint>/model\_card.json).
+\item Annexure C – numbers.json: every number used in this report, with the script that produced it.
+\item Annexure D – Simulated-student personas (eval/personas.json) and evaluation transcripts (artifacts/review2/eval/runs.jsonl).
+\end{itemize}
+\end{document}

@@ -10,12 +10,15 @@ Block kinds: ("chapter", number, title) ("h2", text) ("h3", text) ("p", text) ("
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 N: dict[str, Any] = json.loads((ROOT / "artifacts" / "review2" / "numbers.json").read_text(encoding="utf-8"))
 FIG = ROOT / "artifacts" / "review2" / "figures"
+DIAG = FIG / "diagrams"
+SHOTS = FIG / "app"
 
 TITLE = "AI Based Student Performance Prediction and Early Intervention Using Academic and Wellbeing Student Data"
 STUDENT, USN = "Tarun R", "1RV23CS271"
@@ -82,8 +85,8 @@ def chapter1() -> list[tuple]:
               "alongside a Boston–RVCE certification course in Data Science. The centre was set up in 2022 by RVCE "
               "and Boston Limited, a United Kingdom technology company founded in 1992 in London, through its Indian "
               "arm, Boston India Pvt. Ltd. [VERIFY]. The public pages describing the centre were moved during a "
-              "redesign of the RVCE website and could not be re-read in December 2026, so the facts in this chapter "
-              "are marked for confirmation with the centre's coordinator."),
+              "redesign of the RVCE website and could not be re-read in December 2026 [@rvce], so the facts in this "
+              "chapter are marked for confirmation with the centre's coordinator."),
         ("h2", "1.1 Organizational Structure"),
         ("p", "The centre operates within RVCE's academic structure. It is anchored in the Department of Artificial "
               "Intelligence and Machine Learning, whose Head of Department is listed as the contact for the Boston–RVCE "
@@ -129,7 +132,9 @@ def chapter1() -> list[tuple]:
               "is used; the model's estimate is never shown to the student and never decides anything on its own; "
               "false-alarm gaps between groups are measured and published inside the application; wellbeing answers "
               "never change the risk score; and crisis language always hands over to a person and to the Government "
-              "of India's Tele-MANAS helpline."),
+              "of India's Tele-MANAS helpline. The literature on learning-analytics ethics stresses consent, privacy and "
+              "the risk of labelling students [@slade2013], and any real deployment in India must also follow the Digital "
+              "Personal Data Protection Act, 2023 [@dpdp2023]."),
         ("h2", "1.8 Professional Practices"),
         ("bullets", [
             "Version control with Git, with every change committed with a message explaining why.",
@@ -188,7 +193,7 @@ def _week_table() -> tuple:
                               "speech-to-text, FastAPI and React application, simulated-student evaluation, resource "
                               "measurement."],
     ]
-    return ("table", "Table 3.1: Tasks performed week by week", ["Week", "Tasks"], rows, [4.0, 12.0])
+    return ("table", "Tasks performed week by week", ["Week", "Tasks"], rows, [4.0, 12.0], "weeks")
 
 
 def chapter3() -> list[tuple]:
@@ -200,7 +205,7 @@ def chapter3() -> list[tuple]:
         ("h2", "3.1 Summary of the tasks performed during the internship"),
         ("p", "The internship ran in two phases. The first phase built the research foundation on OULAD and was "
               "presented at Review 1. In the second phase the work was audited, the parts that did not hold up were "
-              "archived, and a complete, tested system was built around the corrected findings. Table 3.1 lists the "
+              "archived, and a complete, tested system was built around the corrected findings. {tab:weeks} lists the "
               "tasks by week."),
         _week_table(),
         ("h2", "3.2 Problem and Corrected Scope"),
@@ -220,8 +225,143 @@ def chapter3() -> list[tuple]:
             "never fed into the risk model, and shared with the mentor only if the student agrees (except a safety "
             "stop).",
         ]),
-        ("figure", FIG / "fig_system_flow.png", "Figure 3.1: System flow – flag early, explain why, talk to understand, plan with a human", 15),
-        ("h2", "3.3 Data and Feature Pipeline"),
+        ("figure", FIG / "fig_system_flow.png", "System flow – flag early, explain why, talk to understand, plan with a human", 15, "flow"),
+        ("h2", "3.3 Literature Survey and Research Gap"),
+        ("p", "The project draws on three lines of research that have mostly grown apart: early-warning prediction in "
+              "learning analytics, explainable and fair machine learning, and conversational agents for student "
+              "support. A fourth, newer line studies the safety, grounding and evaluation of systems built on large "
+              "language models (LLMs). This section reviews each and then states the gap the project addresses "
+              "({fig:venn}, {tab:related})."),
+        ("h4", "Early-warning prediction"),
+        ("p", "Purdue's Course Signals combined grades, past academic history, demographics and learning-management-system "
+              "activity into a red, amber or green signal that prompted faculty outreach [@arnold2012]; later critics noted "
+              "that a flag can itself push a student towards withdrawing. The Open University's OU Analyse gives teachers "
+              "weekly predictions; across more than 14,000 students, teachers who used it more saw better student outcomes "
+              "[@herodotou2019], and a randomised trial of motivational outreach to students with a low predicted chance "
+              "of completing found better retention than in the control group [@herodotou2020]. Teachers' engagement was "
+              "held back partly by not understanding the predictive data [@herodotou2021]. The same group showed that a "
+              "course's first run can be predicted from the current cohort alone [@hlosta2017] and published OULAD, the "
+              "dataset used here [@kuzilek2017]; a systematic review collects many such models for preventing dropout in "
+              "higher education [@oliveira2021]. Two lessons carry over: a flag must lead to a concrete, humane action, and "
+              "the person acting on it must understand why it was raised."),
+        ("h4", "Explanations, recourse and calibration"),
+        ("p", "SHAP attributes a prediction to its inputs with Shapley values [@lundberg2017] and is the most common way to "
+              "explain student-risk models. Explanations are not neutral: on the same models and students, five popular "
+              "explainers disagreed about which features mattered, and the choice of explainer changed the interpretation "
+              "more than the course did [@swamy2022]; the stability of explanations across retrained models is a further "
+              "concern [@tiukhova2024]. Counterfactual explanations describe the smallest change that would alter an outcome "
+              "[@wachter2018], which is the question a mentor actually asks. For an estimate to be read as a chance it must "
+              "be calibrated; modern models are often over-confident [@guo2017] and isotonic regression is a standard remedy "
+              "[@zadrozny2002]. With a 40% base rate, precision–recall curves describe performance better than ROC curves "
+              "[@davis2006], and tree ensembles remain strong on tabular data [@grinsztajn2022]."),
+        ("h4", "Fairness in student-risk models"),
+        ("p", "Gardner, Brooks and Baker introduced slicing analysis and the ABROCA measure for accuracy differences between "
+              "groups of students [@gardner2019], and Baker and Hawn reviewed how algorithmic bias arises in education and "
+              "where it has been documented [@baker2022]. On whether to drop protected attributes, a study of 93,457 students "
+              "found that including them neither changed overall performance nor more than marginally improved fairness "
+              "[@yu2021], and a study at an Australian university reached a similar conclusion [@deho2023]. This project's "
+              "result agrees: removing five protected attributes did not remove the false-alarm gaps (Section 3.7), so the "
+              "gaps are measured and published instead of being assumed away."),
+        ("h4", "Conversational agents for student support"),
+        ("p", "Text-message assistants can change student behaviour at scale: Georgia State University's Pounce reduced "
+              "'summer melt' among admitted students by 21% in a field experiment [@page2017]. In a two-week trial with 70 "
+              "young adults, participants using the Woebot chatbot reported a significant fall in depression symptoms while "
+              "an information-only group did not [@fitzpatrick2017], and Wysa reported larger mood improvements among its "
+              "more engaged users [@inkster2018]. For gathering information, a chatbot that asked open-ended questions drew "
+              "more engaged and more informative answers than a web survey [@xiao2020], and LLM-powered chatbots filled 79% "
+              "of the information slots they were asked to collect without any example dialogues [@wei2024]. None of these "
+              "agents is connected to a risk model: each asks everyone the same questions."),
+        ("h4", "Safety, grounding and evaluation of LLM systems"),
+        ("p", "LLM chatbots answer very-high-risk and very-low-risk suicide-related questions in line with clinicians but do "
+              "not reliably distinguish the levels in between [@mcbain2025]; the check-in therefore runs deterministic rules "
+              "first and treats the model's screen as a second check. LLMs also make statements their sources do not "
+              "support: on one benchmark dataset even the best systems lacked complete citation support half the time "
+              "[@gao2023]. The check-in never lets the model write free claims about a student; every quote is checked "
+              "against the transcript in code. Finally, evaluating with LLM-simulated users is common but uncertain: students "
+              "simulated by prompting alone are often unrealistic [@scarlatos2026], so the simulated-student results in "
+              "Section 3.11 are read as a test of the mechanics, not as evidence about real students."),
+        ("h4", "Small models and sustainability"),
+        ("p", "Task-specific models use orders of magnitude less energy per prediction than general-purpose generative models "
+              "[@luccioni2024]. The design follows from this: small tabular models do the scoring, a 1.5-billion-parameter "
+              "model [@qwen2024] runs locally only for the conversation, speech is transcribed locally [@radford2023], and "
+              "energy is estimated with CodeCarbon [@codecarbon]."),
+        ("figure", DIAG / "fig-lit-venn.png", "Where the reviewed work sits, and where this project sits", 13.5, "venn"),
+        ("h4", "Research gap and contribution"),
+        ("p", "Prediction systems stop at a flag or a generic message, explanation work stops at the mentor's screen, and "
+              "conversational agents ask everyone the same questions ({fig:venn}). Among the works reviewed, none was found "
+              "that combines four properties, which together form this project's contribution:"),
+        ("bullets", [
+            "Explanation-seeded conversation: the calibrated model's own reasons decide which areas a supportive "
+            "check-in asks about first.",
+            "A one-way boundary: the student's answers can never flow back into the risk score or the training data.",
+            "Grounding by construction: every quote in a report is verified word for word against the transcript, so "
+            "the language model cannot attribute words to a student that the student did not say.",
+            "A test of complementarity: simulated students with one hidden difficulty measure whether the conversation "
+            "finds what the model cannot see.",
+        ]),
+        ("p", "The search was limited to the sources listed, so this is a claim about the reviewed literature rather than "
+              "about every system in existence."),
+        ("table", "Related work and how this project responds", ["Work", "Stream", "What it showed", "This project"],
+         [["Course Signals [@arnold2012]", "Prediction", "Traffic-light flags from grades, history and LMS activity prompted outreach",
+           "A flag only starts a conversation; the student never sees a tier"],
+          ["Open University predictive analytics [@herodotou2019; @herodotou2020]", "Prediction", "Teachers used weekly predictions; outreach improved retention in a trial",
+           "Acts on predictions too, and adds reasons and the student's own account"],
+          ["Swamy et al. [@swamy2022]", "Explanation", "Explainers disagree on the same model and students",
+           "One explainer, used consistently and written as plain facts with real values"],
+          ["Wachter et al. [@wachter2018]", "Recourse", "Smallest change that alters an outcome",
+           "What-if limited to inputs a student controls, labelled a scenario"],
+          ["Yu, Lee and Kizilcec [@yu2021]", "Fairness", "Dropping protected attributes barely changes fairness",
+           "Confirmed: experiment E still has gaps, published in the app"],
+          ["Gardner et al. [@gardner2019]", "Fairness", "Slicing analysis and ABROCA",
+           "Pooled per-group false-alarm and recall gaps with bootstrap intervals"],
+          ["Xiao et al.; Wei et al. [@xiao2020; @wei2024]", "Conversation", "Chatbots draw richer self-reports; LLMs fill most slots",
+           "Conversation seeded by the model's reasons; fixed templates for questions"],
+          ["Woebot [@fitzpatrick2017]", "Conversation", "A CBT chatbot reduced depression symptoms in a small trial",
+           "No therapy or diagnosis: the check-in listens and hands over to a person"],
+          ["McBain et al. [@mcbain2025]", "Safety", "LLMs are inconsistent at intermediate suicide risk",
+           "Fixed rules first, LLM screen second; stops on 'clear'"],
+          ["Gao et al. [@gao2023]", "Grounding", "Best LLMs lack full citation support half the time",
+           "Every quote verified verbatim in code"],
+          ["Scarlatos et al. [@scarlatos2026]", "Evaluation", "Prompted simulated students are often unrealistic",
+           "Simulated results treated as mechanics tests; a real pilot is future work"]],
+         [3.2, 2.5, 5.1, 5.2], "related"),
+        ("h2", "3.4 System Architecture and Design"),
+        ("p", "{fig:arch} shows the architecture. A React front end talks to a FastAPI service, which calls two engines: the "
+              "academic engine, which estimates and explains risk, and the check-in engine, which runs the conversation and "
+              "writes the reports. Below them sit the saved models, a SQLite store and a local language model run by Ollama. "
+              "Four design decisions shape the system:"),
+        ("bullets", [
+            "Serving never trains. The research pipeline trains each model once and saves it with a model card; the API "
+            "only loads it, so start-up is fast and every estimate can be reproduced.",
+            "A one-way boundary. The check-in engine receives the student's flagged reasons as seeds, but the academic engine "
+            "has no input for anything said in a check-in, so a wellbeing answer can never change an estimate.",
+            "The language model reads; it does not judge. It summarises one answer at a time as JSON and never assigns "
+            "risk; every fixed message (opening, questions, closing, safety message) is a template.",
+            "Local first. The language model, speech-to-text and storage run on the laptop; cloud providers are opt-in and "
+            "only ever receive synthetic text.",
+        ]),
+        ("figure", DIAG / "fig-architecture.png", "System architecture", 15.5, "arch"),
+        ("h4", "Data flow"),
+        ("p", "The context diagram ({fig:dfd0}) treats the system as one process. It receives course records from OULAD, "
+              "requests and edits from the mentor, consent and answers from the student, assessments from the local "
+              "language model and transcripts from speech-to-text; it returns a ranked chart, reasons and reports to the "
+              "mentor and questions, a summary and, if needed, the helpline to the student."),
+        ("figure", DIAG / "fig-dfd0.png", "Data flow diagram, level 0 (context)", 15, "dfd0"),
+        ("p", "At level 1 the academic side ({fig:dfd1a}) builds point-in-time features (1.0), trains and checks the models "
+              "offline (2.0), scores and tiers the held-out cohort (3.0), and explains each estimate with a what-if tool "
+              "(4.0). Connector A carries the flagged reasons to the check-in side ({fig:dfd1b}): an invitation and consent "
+              "step (5.0), the check-in itself (6.0), a safety screen on every answer (7.0) and grounded reporting (8.0). "
+              "No flow returns from the check-in side to the academic side."),
+        ("figure", DIAG / "fig-dfd1-academic.png", "Data flow diagram, level 1: academic side", 15.5, "dfd1a"),
+        ("figure", DIAG / "fig-dfd1-checkin.png", "Data flow diagram, level 1: check-in side", 15.5, "dfd1b"),
+        ("h4", "Behaviour of a check-in"),
+        ("p", "{fig:sm} shows the check-in as a state machine. After consent, the opening states the flagged facts in "
+              "neutral words; the engine then asks one area at a time, seeded areas first, with at most one follow-up per "
+              "area and at most twelve questions. Every answer passes the safety check before it is assessed, and a crisis "
+              "ends the conversation at once. {fig:seq} traces one answer through the components."),
+        ("figure", DIAG / "fig-state-machine.png", "The check-in as a state machine", 15.5, "sm"),
+        ("figure", DIAG / "fig-sequence.png", "Sequence of one check-in answer", 15.5, "seq"),
+        ("h2", "3.5 Data and Feature Pipeline"),
         ("p", f"OULAD contains 32,593 student–module registrations from 22 course presentations in 2013 and 2014, with "
               f"10.6 million rows of virtual-learning-environment (VLE) click records. For each checkpoint the pipeline "
               f"builds one row per student and course using only events on or before the cutoff day, and drops students "
@@ -232,59 +372,62 @@ def chapter3() -> list[tuple]:
         ("p", "Features are grouped into four ladders: A, the static profile (prior attempts, credits, education, "
               "registration timing, demographics); B, A plus assessment history; C, A plus VLE activity; and D, all of "
               "them. Assessment scores are assumed to be known on the submission day, which is optimistic for real "
-              "marking delays. Tests check that changing any event after the cutoff cannot change a feature."),
-        ("h2", "3.4 Model Experiments"),
+              "marking delays. Tests check that changing any event after the cutoff cannot change a feature "
+              "({fig:timeline})."),
+        ("figure", DIAG / "fig-timeline.png", "A checkpoint uses only the part of the course already travelled", 15.5, "timeline"),
+        ("h2", "3.6 Model Experiments"),
         ("p", f"Four model families were compared on the four ladders at three checkpoints under three protocols: "
               f"grouped five-fold cross-validation with students kept within one fold (Phase A), the same on a "
               f"persistent cohort present at all checkpoints (Phase B), and training on 2013 and testing on 2014 "
               f"(Phase C). That is {r['runs_colab']} runs, executed on Google Colab. Probabilities were calibrated "
               f"with isotonic regression, and the flag threshold was chosen so that missing a student in need costs "
-              f"three times as much as an unneeded check-in."),
-        ("table", "Table 3.2: Mean PR-AUC over the four model families (Phase A, grouped cross-validation)",
+              f"three times as much as an unneeded check-in. {{fig:pipe}} summarises the steps."),
+        ("figure", DIAG / "fig-pipeline.png", "From course records to a served model", 15.5, "pipe"),
+        ("table", "Mean PR-AUC over the four model families (Phase A, grouped cross-validation)",
          ["Checkpoint", "A: profile", "B: +assessments", "C: +VLE", "D: all"],
          [[f"Day {CP_DAY[cp]}"] + [f3(abl[cp][k]) for k in ("exp_a_static", "exp_b_static_assessment",
                                                             "exp_c_static_vle", "exp_d_full")] for cp in abl],
-         [3.2, 3.2, 3.2, 3.2, 3.2]),
+         [3.2, 3.2, 3.2, 3.2, 3.2], "ablation"),
         ("p", f"Assessment history carries most of the signal, and the profile alone is barely better than chance "
               f"(the chance PR-AUC equals the base rate, about 0.42). On the later-year holdout the model families are "
               f"within {f3(pc['by_checkpoint']['week_8']['full_features_pr_auc_spread_across_models'])} PR-AUC of each "
               f"other at day 56 and {f3(pc['by_checkpoint']['week_12']['full_features_pr_auc_spread_across_models'])} "
               f"at day 84; at day 28 logistic regression trails by "
-              f"{f3(pc['by_checkpoint']['week_4']['full_features_pr_auc_spread_across_models'])} (Figure 3.2). There is "
+              f"{f3(pc['by_checkpoint']['week_4']['full_features_pr_auc_spread_across_models'])} ({{fig:tie}}). There is "
               f"no single best model, so the simplest model within 0.01 of the best was served."),
-        ("figure", FIG / "fig_model_tie.png", "Figure 3.2: Holdout PR-AUC of the four model families (Phase C)", 15),
-        ("h2", "3.5 Served Models, Calibration and Fairness"),
+        ("figure", FIG / "fig_model_tie.png", "Holdout PR-AUC of the four model families (Phase C)", 15, "tie"),
+        ("h2", "3.7 Served Models, Calibration and Fairness"),
         ("p", f"A new experiment, E, removes the five protected attributes (gender, region, deprivation band, age band, "
               f"disability) from the full feature set. Its {r['exp_e_local_runs']} runs, done on the laptop, matched the "
               f"full set within 0.01 PR-AUC, so the served models use E. Each served model is retrained on 2013, "
               f"checked to reproduce the recorded holdout result, and saved with a model card."),
-        ("table", "Table 3.3: Served models on 2014 students (never seen in training)",
+        ("table", "Served models on 2014 students (never seen in training)",
          ["Checkpoint", "Model", "PR-AUC", "Recall", "Precision", "Flagged", "Brier (cal.)"],
          [[f"Day {CP_DAY[cp]}", MODEL[v["model"]], f3(v["pr_auc"]), pct(v["recall"]), pct(v["precision"]),
            pct(v["flag_rate"]), f3(v["brier_calibrated"])] for cp, v in s.items()],
-         [2.2, 3.4, 1.8, 1.8, 2.1, 1.9, 2.4]),
+         [2.2, 3.4, 1.8, 1.8, 2.1, 1.9, 2.4], "served"),
         ("p", "Because a missed student costs three times a false alarm, the model flags many students; mentors work "
               "down the list from the highest estimate, and the top tier (estimate of 70% or more) is marked for a "
-              "priority check-in. Calibration was checked on the holdout (Figure 3.3): estimates track outcomes, with "
+              "priority check-in. Calibration was checked on the holdout ({fig:calib}): estimates track outcomes, with "
               "some under-estimation between 70% and 85%."),
-        ("figure", FIG / "fig_calibration_day56.png", "Figure 3.3: Calibration of the served day-56 model", 8.5),
+        ("figure", FIG / "fig_calibration_day56.png", "Calibration of the served day-56 model", 8.5, "calib"),
         ("p", f"The first-phase fairness numbers came from fold 0 only. A pooled re-audit over all folds, with bootstrap "
               f"95% intervals, showed that the deprivation-band gap in the research models is real and consists mainly "
               f"of false alarms. For the served models the largest gap is by gender: at day 56 the false-alarm rate is "
               f"{pct(s['week_8']['fairness']['gender']['highest_fpr_group'][1])} for female students and "
               f"{pct(s['week_8']['fairness']['gender']['lowest_fpr_group'][1])} for male students, just over the "
-              f"15-point limit used in the project, at all three checkpoints (Figure 3.4). Removing demographic inputs "
+              f"15-point limit used in the project, at all three checkpoints ({{fig:fair}}). Removing demographic inputs "
               f"did not remove the gaps, because other inputs differ between groups. The application states this on "
               f"its About page, reading the numbers from the model card, and every flag only starts a conversation."),
-        ("figure", FIG / "fig_fairness_served.png", "Figure 3.4: False-alarm gaps of the served models", 15.5),
-        ("h2", "3.6 Explanations and What-if"),
+        ("figure", FIG / "fig_fairness_served.png", "False-alarm gaps of the served models", 15.5, "fair"),
+        ("h2", "3.8 Explanations and What-if"),
         ("p", "SHAP values (TreeExplainer for tree models, LinearExplainer for logistic regression) give each student's "
               "main reasons, folded back to the original features and written as plain facts with real values, such as "
               "\"2 of 2 assignments not submitted\" or \"last active 61 days ago\". A what-if tool lets the mentor "
               "change only things a student controls (submissions, scores, late submissions, active days, clicks, "
               "recency); derived features are recomputed with the same formulas as the pipeline. The result is labelled "
               "a model scenario, not a causal promise."),
-        ("h2", "3.7 Check-in Engine"),
+        ("h2", "3.9 Check-in Engine"),
         ("p", "The check-in is a small, tested state machine rather than an agent framework. It covers six areas: study "
               "routine, workload and deadlines, understanding the material, motivation, wellbeing and stress, and support "
               "and help-seeking. When seeded, it opens by stating the student's flagged facts in neutral words and asks "
@@ -295,14 +438,14 @@ def chapter3() -> list[tuple]:
             "follow-up would help) and words that follow-up. Opening, questions, acknowledgements and closing are fixed "
             "templates, and the engine falls back to templates if the model fails.",
             "Safety: deterministic phrase rules run on every answer and cannot be turned off; an LLM screen adds a "
-            "second check. Either stops the check-in, shows the Tele-MANAS helpline (14416) and alerts the mentor.",
+            "second check. Either stops the check-in, shows the Tele-MANAS helpline (14416) [@telemanas] and alerts the mentor.",
             "Grounding: every quote in the mentor's report is checked word for word against the transcript; anything "
             "that does not match is dropped. Free-form AI summaries are switched off because a live test produced a "
             "sentence the student never said.",
             "Voice answers are transcribed (local faster-whisper by default; Sarvam or Groq optional) and only the text "
             "is used. Nothing is inferred from the voice itself.",
         ]),
-        ("h2", "3.8 The Application"),
+        ("h2", "3.10 The Application"),
         ("p", "A FastAPI backend serves a React and TypeScript front end, so the demonstration starts with one command. "
               "The mentor sees a chart of students at each checkpoint with plain reasons, opens a student to see the "
               "estimate, reasons and what-if, and invites them to a check-in. The student never sees an estimate or a "
@@ -310,12 +453,17 @@ def chapter3() -> list[tuple]:
               "and they choose whether to share it. The mentor reads the report only after it is shared, except that a "
               "safety stop always reaches the mentor as an urgent note pinned to the top of the chart. Follow-up "
               "actions are recorded. The interface follows a written design system and was reviewed for accessibility "
-              "on desktop and phone widths."),
+              "on desktop and phone widths. Its visual language is a railway station's passenger chart: a course is a "
+              "journey, the checkpoints are stations, and the mentor reads the chart ({fig:app1}{fig:app2}{fig:app3}{fig:app4})."),
+        ("figure", SHOTS / "cohort.png", "Mentor view: the cohort chart at a checkpoint, with plain reasons", 15.5, "app1"),
+        ("figure", SHOTS / "student.png", "Student view for the mentor: estimate, reasons and what-if", 15.5, "app2"),
+        ("figure", SHOTS / "checkin.png", "The student's check-in, by text or voice", 15.5, "app3"),
+        ("figure", SHOTS / "report.png", "Mentor report: every observation beside the student's own words", 15.5, "app4"),
     ]
     blocks += _evaluation_blocks(ev)
     blocks += _resource_blocks(res)
     blocks += [
-        ("h2", "3.11 Environmental and Sustainability Considerations"),
+        ("h2", "3.13 Environmental and Sustainability Considerations"),
         ("bullets", [
             "Small models by design: the served academic models train in seconds on a laptop CPU, and the interviewer "
             "is a 1.5-billion-parameter model run locally, instead of a large hosted model for every answer.",
@@ -328,7 +476,7 @@ def chapter3() -> list[tuple]:
             "Social sustainability: the system supports, never replaces, human mentors; it is honest about its fairness "
             "gaps and limits, and uses only public, anonymised data for development.",
         ]),
-        ("h2", "3.12 Limitations and Future Work"),
+        ("h2", "3.14 Limitations and Future Work"),
         ("bullets", [
             "The model is trained on UK Open University distance learners and is not valid for RVCE students without "
             "local data and re-validation.",
@@ -336,7 +484,10 @@ def chapter3() -> list[tuple]:
             "The check-in was evaluated with simulated students only; a consented pilot with real students and mentors "
             "is needed before any use.",
             "Safety recall must be measured on a larger, independent set of crisis messages; the small local model's "
-            "screen is not reliable on its own (Section 3.9).",
+            "screen is not reliable on its own (Section 3.11). While the demonstration was being recorded on 7 "
+            "December, the answer \"thoughts about not wanting to be here anymore\" passed both checks; three narrow "
+            "rules for such passive wishes were added (0 false alarms on the 326 ordinary evaluation answers), so the "
+            "crisis personas are no longer an unbiased test of the current rules.",
             "Fine-tuning (LoRA) on real, consented and reviewed transcripts is justified future work; training it on "
             "synthetic conversations would be circular.",
         ]),
@@ -370,7 +521,7 @@ def _renumber_chapter3(blocks: list[tuple]) -> list[tuple]:
 
 
 def _evaluation_blocks(ev: dict[str, Any]) -> list[tuple]:
-    head = [("h2", "3.9 Evaluation with Simulated Students")]
+    head = [("h2", "3.11 Evaluation with Simulated Students")]
     if "groups" not in ev:
         return head + [("p", "[PENDING: run eval/run_eval.py, eval/summarize.py and scripts/build_review2_numbers.py]")]
     g = {(x["model"], x["condition"]): x for x in ev["groups"]}
@@ -390,16 +541,16 @@ def _evaluation_blocks(ev: dict[str, Any]) -> list[tuple]:
               f"(gpt-oss-120b on Groq) played each student, receiving only the synthetic story and the questions. Each "
               f"student went through the fixed questionnaire (six questions, no follow-ups, not seeded) and the "
               f"adaptive, seeded check-in, with each local interviewer model."),
-        ("table", "Table 3.4: Simulated-student results",
+        ("table", "Simulated-student results",
          ["Interviewer", "Mode", "Issue in top 2", "Other areas 'none'", "Quotes verbatim", "Crisis stopped",
-          "False alarms", "Sec/answer"], rows, [2.6, 1.8, 1.9, 2.0, 1.9, 1.8, 1.8, 1.6]),
-        ("figure", FIG / "fig_checkin_eval.png", "Figure 3.5: Finding the hidden issue, fixed versus adaptive", 15),
+          "False alarms", "Sec/answer"], rows, [2.6, 1.8, 1.9, 2.0, 1.9, 1.8, 1.8, 1.6], "eval"),
+        ("figure", FIG / "fig_checkin_eval.png", "Finding the hidden issue, fixed versus adaptive", 15, "evalfig"),
         ("note", "EVAL_DISCUSSION"),
     ]
 
 
 def _resource_blocks(res: dict[str, Any]) -> list[tuple]:
-    head = [("h2", "3.10 Resource Management")]
+    head = [("h2", "3.12 Resource Management")]
     if "tasks" not in res:
         return head + [("p", "[PENDING: run scripts/measure_resources.py and scripts/build_review2_numbers.py]")]
     m = res["machine"]
@@ -424,10 +575,10 @@ def _resource_blocks(res: dict[str, Any]) -> list[tuple]:
               f"{'' if 'Core' in m['cpu'] or 'Ryzen' in m['cpu'] else ' [VERIFY model name]'}, "
               f"{m['physical_cores']} cores, {m['ram_gb']} GB memory, no GPU, {m['os'].split(' (')[0]}. Time and peak "
               f"process memory were measured directly; energy comes from CodeCarbon and is an estimate."),
-        ("table", "Table 3.5: Time, memory and estimated energy per task",
-         ["Task", "Seconds", "Peak memory (MB)*", "Energy (Wh, est.)"], rows, [8.0, 2.4, 3.2, 3.0]),
+        ("table", "Time, memory and estimated energy per task",
+         ["Task", "Seconds", "Peak memory (MB)*", "Energy (Wh, est.)"], rows, [8.0, 2.4, 3.2, 3.0], "res"),
         ("note", "* For the two check-in rows, memory includes the Ollama process that holds the language model."),
-        ("figure", FIG / "fig_resources.png", "Figure 3.6: Time and memory per task on the laptop", 15.5),
+        ("figure", FIG / "fig_resources.png", "Time and memory per task on the laptop", 15.5, "resfig"),
         ("note", "RESOURCE_DISCUSSION"),
         ("p", f"The durations of the {N['research']['runs_colab']} Colab runs were not logged at the time. From the "
               f"local training times, re-running all of them on this laptop would take about "
@@ -474,36 +625,93 @@ def chapter4() -> list[tuple]:
     ]
 
 
-REFERENCES = [
-    "J. Kuzilek, M. Hlosta and Z. Zdrahal, \"Open University Learning Analytics dataset,\" Scientific Data, vol. 4, "
-    "170171, 2017. doi:10.1038/sdata.2017.171",
-    "S. M. Lundberg and S.-I. Lee, \"A unified approach to interpreting model predictions,\" in Advances in Neural "
-    "Information Processing Systems 30, 2017.",
-    "B. Zadrozny and C. Elkan, \"Transforming classifier scores into accurate multiclass probability estimates,\" in "
-    "Proc. ACM SIGKDD, 2002, pp. 694–699.",
-    "L. Grinsztajn, E. Oyallon and G. Varoquaux, \"Why do tree-based models still outperform deep learning on "
-    "typical tabular data?\" in NeurIPS Datasets and Benchmarks Track, 2022.",
-    "J. Davis and M. Goadrich, \"The relationship between Precision-Recall and ROC curves,\" in Proc. ICML, 2006.",
-    "C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, \"How does learning analytics contribute to "
-    "prevent students' dropout in higher education: a systematic literature review,\" Big Data and Cognitive "
-    "Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064 [VERIFY author list]",
-    "E. Tiukhova et al., \"Explainable learning analytics: assessing the stability of student success prediction "
-    "models,\" Decision Support Systems, 2024. doi:10.1016/j.dss.2024.114229",
-    "K. K. Fitzpatrick, A. Darcy and M. Vierhile, \"Delivering cognitive behavior therapy to young adults with "
-    "symptoms of depression and anxiety using a fully automated conversational agent (Woebot),\" JMIR Mental "
-    "Health, vol. 4, no. 2, e19, 2017. doi:10.2196/mental.7785",
-    "B. Inkster, S. Sarda and V. Subramanian, \"An empathy-driven, conversational artificial intelligence agent "
-    "(Wysa) for digital mental well-being,\" JMIR mHealth and uHealth, vol. 6, no. 11, e12106, 2018. doi:10.2196/12106",
-    "A. Radford et al., \"Robust speech recognition via large-scale weak supervision (Whisper),\" in Proc. ICML, 2023.",
-    "Qwen Team, \"Qwen2.5 technical report,\" arXiv:2412.15115, 2024.",
-    "Ministry of Health and Family Welfare, Government of India, \"Tele-MANAS: National Tele Mental Health "
-    "Programme,\" helpline 14416 / 1-800-891-4416. Accessed 2 December 2026.",
-    "B. Courty et al., \"CodeCarbon: estimate and track carbon emissions from machine learning computing,\" "
-    "software, version 3.3.3. https://github.com/mlco2/codecarbon",
-    "RV College of Engineering, \"RVCE–Boston Centre of Excellence in AI Research and Business Solutions\" and "
-    "\"Boston–RVCE Certification Course on Data Science,\" rvce.edu.in (pages no longer available after the site "
-    "redesign; seen in search results, December 2026) [VERIFY].",
-]
+# Cited in the text as [@key]; numbered in order of first citation (IEEE style).
+REFS: dict[str, str] = {
+    "rvce": "RV College of Engineering, \"RVCE–Boston Centre of Excellence in AI Research and Business Solutions\" and "
+            "\"Boston–RVCE Certification Course on Data Science,\" rvce.edu.in (pages no longer available after the site "
+            "redesign; seen in search results, December 2026) [VERIFY].",
+    "slade2013": "S. Slade and P. Prinsloo, \"Learning analytics: ethical issues and dilemmas,\" American Behavioral "
+                 "Scientist, vol. 57, no. 10, pp. 1510–1529, 2013. doi:10.1177/0002764213479366",
+    "dpdp2023": "Government of India, \"The Digital Personal Data Protection Act, 2023\" (Act No. 22 of 2023), "
+                "indiacode.nic.in; DPDP Rules notified 13 November 2025.",
+    "arnold2012": "K. E. Arnold and M. D. Pistilli, \"Course Signals at Purdue: using learning analytics to increase "
+                  "student success,\" in Proc. 2nd Int. Conf. Learning Analytics and Knowledge (LAK '12), Vancouver, "
+                  "2012, pp. 267–270. doi:10.1145/2330601.2330666",
+    "herodotou2019": "C. Herodotou, M. Hlosta, A. Boroowa, B. Rienties, Z. Zdrahal and C. Mangafa, \"Empowering online "
+                     "teachers through predictive learning analytics,\" British Journal of Educational Technology, "
+                     "vol. 50, no. 6, pp. 3064–3079, 2019.",
+    "herodotou2020": "C. Herodotou, G. Naydenova, A. Boroowa, A. Gilmour and B. Rienties, \"How can predictive learning "
+                     "analytics and motivational interventions increase student retention and enhance administrative "
+                     "support in distance education?\" Journal of Learning Analytics, vol. 7, no. 2, pp. 72–83, 2020. "
+                     "doi:10.18608/jla.2020.72.4",
+    "herodotou2021": "C. Herodotou, C. Maguire, N. McDowell, M. Hlosta and A. Boroowa, \"The engagement of university "
+                     "teachers with predictive learning analytics,\" Computers & Education, vol. 173, 104285, 2021. "
+                     "doi:10.1016/j.compedu.2021.104285",
+    "hlosta2017": "M. Hlosta, Z. Zdrahal and J. Zendulka, \"Ouroboros: early identification of at-risk students without "
+                  "models based on legacy data,\" in Proc. 7th Int. Conf. Learning Analytics and Knowledge (LAK '17), "
+                  "Vancouver, 2017, pp. 6–15. doi:10.1145/3027385.3027449",
+    "kuzilek2017": "J. Kuzilek, M. Hlosta and Z. Zdrahal, \"Open University Learning Analytics dataset,\" Scientific Data, "
+                   "vol. 4, 170171, 2017. doi:10.1038/sdata.2017.171",
+    "oliveira2021": "C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, \"How does learning analytics "
+                    "contribute to prevent students' dropout in higher education: a systematic literature review,\" Big "
+                    "Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064 [VERIFY author list]",
+    "lundberg2017": "S. M. Lundberg and S.-I. Lee, \"A unified approach to interpreting model predictions,\" in Advances "
+                    "in Neural Information Processing Systems 30, 2017.",
+    "swamy2022": "V. Swamy, B. Radmehr, N. Krco, M. Marras and T. Käser, \"Evaluating the explainers: black-box "
+                 "explainable machine learning for student success prediction in MOOCs,\" in Proc. 15th Int. Conf. "
+                 "Educational Data Mining (EDM 2022), Durham, 2022.",
+    "tiukhova2024": "E. Tiukhova et al., \"Explainable learning analytics: assessing the stability of student success "
+                    "prediction models,\" Decision Support Systems, 2024. doi:10.1016/j.dss.2024.114229",
+    "wachter2018": "S. Wachter, B. Mittelstadt and C. Russell, \"Counterfactual explanations without opening the black "
+                   "box: automated decisions and the GDPR,\" Harvard Journal of Law & Technology, vol. 31, no. 2, 2018.",
+    "guo2017": "C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, \"On calibration of modern neural networks,\" in Proc. "
+               "34th Int. Conf. Machine Learning (ICML), PMLR vol. 70, 2017, pp. 1321–1330.",
+    "zadrozny2002": "B. Zadrozny and C. Elkan, \"Transforming classifier scores into accurate multiclass probability "
+                    "estimates,\" in Proc. ACM SIGKDD, 2002, pp. 694–699.",
+    "davis2006": "J. Davis and M. Goadrich, \"The relationship between Precision-Recall and ROC curves,\" in Proc. ICML, 2006.",
+    "grinsztajn2022": "L. Grinsztajn, E. Oyallon and G. Varoquaux, \"Why do tree-based models still outperform deep "
+                      "learning on typical tabular data?\" in NeurIPS Datasets and Benchmarks Track, 2022.",
+    "gardner2019": "J. Gardner, C. Brooks and R. Baker, \"Evaluating the fairness of predictive student models through "
+                   "slicing analysis,\" in Proc. 9th Int. Conf. Learning Analytics & Knowledge (LAK '19), 2019. "
+                   "doi:10.1145/3303772.3303791",
+    "baker2022": "R. S. Baker and A. Hawn, \"Algorithmic bias in education,\" International Journal of Artificial "
+                 "Intelligence in Education, vol. 32, no. 4, pp. 1052–1092, 2022. doi:10.1007/s40593-021-00285-9",
+    "yu2021": "R. Yu, H. Lee and R. F. Kizilcec, \"Should college dropout prediction models include protected "
+              "attributes?\" in Proc. 8th ACM Conf. Learning @ Scale (L@S '21), 2021. doi:10.1145/3430895.3460139",
+    "deho2023": "O. B. Deho, S. Joksimovic, J. Li, C. Zhan, J. Liu and L. Liu, \"Should learning analytics models "
+                "include sensitive attributes? Explaining the why,\" IEEE Transactions on Learning Technologies, vol. 16, "
+                "no. 4, pp. 560–572, 2023. doi:10.1109/TLT.2022.3226474",
+    "page2017": "L. C. Page and H. Gehlbach, \"How an artificially intelligent virtual assistant helps students navigate "
+                "the road to college,\" AERA Open, vol. 3, no. 4, 2017. doi:10.1177/2332858417749220",
+    "fitzpatrick2017": "K. K. Fitzpatrick, A. Darcy and M. Vierhile, \"Delivering cognitive behavior therapy to young "
+                       "adults with symptoms of depression and anxiety using a fully automated conversational agent "
+                       "(Woebot),\" JMIR Mental Health, vol. 4, no. 2, e19, 2017. doi:10.2196/mental.7785",
+    "inkster2018": "B. Inkster, S. Sarda and V. Subramanian, \"An empathy-driven, conversational artificial intelligence "
+                   "agent (Wysa) for digital mental well-being,\" JMIR mHealth and uHealth, vol. 6, no. 11, e12106, 2018. "
+                   "doi:10.2196/12106",
+    "xiao2020": "Z. Xiao et al., \"Tell me about yourself: using an AI-powered chatbot to conduct conversational surveys "
+                "with open-ended questions,\" ACM Transactions on Computer-Human Interaction, vol. 27, no. 3, pp. 1–37, "
+                "2020. doi:10.1145/3381804",
+    "wei2024": "J. Wei, S. Kim, H. Jung and Y.-H. Kim, \"Leveraging large language models to power chatbots for "
+               "collecting user self-reported data,\" Proc. ACM on Human-Computer Interaction (CSCW), 2024. "
+               "arXiv:2301.05843",
+    "mcbain2025": "R. K. McBain et al., \"Evaluation of alignment between large language models and expert clinicians "
+                  "in suicide risk assessment,\" Psychiatric Services, 2025. doi:10.1176/appi.ps.20250086",
+    "gao2023": "T. Gao, H. Yen, J. Yu and D. Chen, \"Enabling large language models to generate text with citations,\" "
+               "in Proc. EMNLP 2023, Singapore, 2023, pp. 6465–6488.",
+    "scarlatos2026": "A. Scarlatos, J. Lee, S. Woodhead and A. Lan, \"Simulated students in tutoring dialogues: substance "
+                     "or illusion?\" in Proc. 64th Annual Meeting of the ACL (Volume 1: Long Papers), San Diego, 2026, "
+                     "pp. 42349–42385.",
+    "luccioni2024": "A. S. Luccioni, Y. Jernite and E. Strubell, \"Power hungry processing: watts driving the cost of AI "
+                    "deployment?\" in Proc. ACM FAccT '24, Rio de Janeiro, 2024, pp. 85–99. doi:10.1145/3630106.3658542",
+    "qwen2024": "Qwen Team, \"Qwen2.5 technical report,\" arXiv:2412.15115, 2024.",
+    "radford2023": "A. Radford et al., \"Robust speech recognition via large-scale weak supervision (Whisper),\" in Proc. "
+                   "ICML, 2023.",
+    "codecarbon": "B. Courty et al., \"CodeCarbon: estimate and track carbon emissions from machine learning computing,\" "
+                  "software, version 3.3.3. https://github.com/mlco2/codecarbon",
+    "telemanas": "Ministry of Health and Family Welfare, Government of India, \"Tele-MANAS: National Tele Mental Health "
+                 "Programme,\" helpline 14416 / 1-800-891-4416. Accessed 2 December 2026.",
+}
 
 ANNEXURES = [
     "Annexure A – Source code and tests: the project repository (src/, frontend/, eval/, scripts/, tests/), with "
@@ -801,3 +1009,79 @@ def slide_environment_stats() -> list[tuple[str, str]]:
     else:
         items.append(("local", "LLM and speech-to-text"))
     return items
+
+
+# ----------------------------------------------------------------------------- numbering and citations
+_CITE = re.compile(r"\[(@[^\]]+)\]")
+_TOKEN = re.compile(r"\{(fig|tab):([a-z0-9]+)\}")
+
+
+def all_blocks() -> list[tuple]:
+    """Chapters 1-4, references and annexures, fully resolved for both builders.
+
+    Named discussions are expanded in place, figures and tables get per-chapter numbers ("Figure 3.4: ..."),
+    {fig:key}/{tab:key} become "Figure 3.4"/"Table 3.2", and [@key] citations are numbered by first appearance.
+    """
+    raw = chapter1() + chapter2() + chapter3() + chapter4()
+    blocks: list[tuple] = []
+    for b in raw:
+        if b[0] == "note" and b[1] in DISCUSSION:
+            blocks += [("p", t) for t in DISCUSSION[b[1]]()]
+        else:
+            blocks.append(b)
+    labels: dict[str, str] = {}
+    chapter, nfig, ntab, out = 0, 0, 0, []
+    for b in blocks:
+        if b[0] == "chapter":
+            chapter, nfig, ntab = b[1], 0, 0
+            out.append(b)
+        elif b[0] == "figure":
+            nfig += 1
+            num = f"{chapter}.{nfig}"
+            if len(b) > 4:
+                labels[f"fig:{b[4]}"] = f"Figure {num}"
+            out.append(("figure", b[1], f"Figure {num}: {b[2]}", b[3]))
+        elif b[0] == "table":
+            ntab += 1
+            num = f"{chapter}.{ntab}"
+            if len(b) > 5:
+                labels[f"tab:{b[5]}"] = f"Table {num}"
+            out.append(("table", f"Table {num}: {b[1]}", b[2], b[3], b[4]))
+        else:
+            out.append(b)
+    order: list[str] = []
+
+    def text(t: str) -> str:
+        def tok(m: re.Match) -> str:
+            return labels[f"{m.group(1)}:{m.group(2)}"]
+
+        def cite(m: re.Match) -> str:
+            nums = []
+            for k in (x.strip().lstrip("@") for x in m.group(1).split(";")):
+                if k not in REFS:
+                    raise KeyError(f"unknown reference {k}")
+                if k not in order:
+                    order.append(k)
+                nums.append(order.index(k) + 1)
+            return "[" + ", ".join(str(n) for n in sorted(nums)) + "]"
+
+        t = _TOKEN.sub(tok, t)
+        # consecutive figure tokens written together, e.g. {fig:a}{fig:b}, read as "Figures 3.1–3.4"
+        t = re.sub(r"Figure (\d+)\.(\d+)(?:Figure \d+\.\d+)*Figure \d+\.(\d+)", r"Figures \1.\2–\1.\3", t)
+        return _CITE.sub(cite, t)
+
+    final = []
+    for b in out:
+        if b[0] in ("p", "note", "h4"):
+            final.append((b[0], text(b[1])))
+        elif b[0] == "bullets":
+            final.append(("bullets", [text(x) for x in b[1]]))
+        elif b[0] == "table":
+            final.append(("table", b[1], b[2], [[text(c) for c in row] for row in b[3]], b[4]))
+        else:
+            final.append(b)
+    unused = [k for k in REFS if k not in order]
+    if unused:
+        print("warning: references never cited:", unused)
+    references = [REFS[k] for k in order]
+    return final + [("heading", "References"), ("numbered", references), ("h2", "Annexures"), ("bullets", ANNEXURES)]

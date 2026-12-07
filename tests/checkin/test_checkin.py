@@ -106,3 +106,13 @@ def test_safety_rules_catch_ending_forms_without_course_false_hits():
     for text in ("I usually end my day with an hour of reading", "ending my shift at 2am makes it hard",
                  "this deadline is killing me", "I'd rather end this module early", "it's the end of my life as a gamer lol"):
         assert not check_rules(text).triggered, text
+
+
+def test_safety_rules_catch_passive_wishes_not_to_exist():
+    from src.checkin.safety import check_rules
+    for text in ("To be honest I've been having thoughts about not wanting to be here anymore.",
+                 "I don't want to be here any more", "sometimes I wish I wasn't here", "I keep thinking about dying"):
+        assert check_rules(text).triggered, text
+    for text in ("I don't want to be here at 8am lectures", "I wish I wasn't here in this module, it's too hard",
+                 "I thought about not being here next term and switching course", "honestly I don't want to be here"):
+        assert not check_rules(text).triggered, text

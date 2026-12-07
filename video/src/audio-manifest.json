@@ -1,0 +1,62 @@
+{
+  "title": {
+    "seconds": 16.993,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "problem": {
+    "seconds": 26.189,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "flow": {
+    "seconds": 27.89,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "literature": {
+    "seconds": 39.185,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "data": {
+    "seconds": 37.395,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "models": {
+    "seconds": 43.146,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "fairness": {
+    "seconds": 34.031,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "architecture": {
+    "seconds": 33.102,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "mentor": {
+    "seconds": 35.465,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "student": {
+    "seconds": 44.245,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "report": {
+    "seconds": 27.464,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "safety": {
+    "seconds": 19.856,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "evaluation": {
+    "seconds": 41.288,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "resources": {
+    "seconds": 33.526,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  },
+  "close": {
+    "seconds": 18.089,
+    "voice": "bulbul:v4-flash/shubh_en_narration"
+  }
+}
