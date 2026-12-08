@@ -111,6 +111,8 @@ def esc(text: str) -> str:
         for a, b in (("→", r"$\rightarrow$"), ("≤", r"$\leq$"), ("≥", r"$\geq$"), ("×", r"$\times$"),
                      ("±", r"$\pm$"), ("≈", r"$\approx$"), ("↔", r"$\leftrightarrow$")):
             t = t.replace(a, b)
+        # let long file paths and links break after a slash instead of running into the margin
+        t = re.sub(r"(?<=[A-Za-z0-9>.])/(?=[A-Za-z0-9<])", lambda m: r"/\allowbreak{}", t)
         # straight double quotes become curly pairs
         q = iter(["“", "”"] * 200)
         t = re.sub(r'"', lambda m: next(q), t)

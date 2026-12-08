@@ -25,6 +25,8 @@ STUDENT, USN = "Tarun R", "1RV23CS271"
 # signatories on the college certificate (page 2 of the template)
 HOD = "Dr. Shanta Rangaswamy"
 DEAN = "Dr. Ramakanth Kumar P"
+DEMO_URL = "https://youtu.be/DH58ttS9GfQ"
+DEMO_LENGTH = "8 min 26 s"
 CP_DAY = {"week_4": 28, "week_8": 56, "week_12": 84}
 MODEL = {"logistic_regression": "logistic regression", "random_forest": "random forest", "xgboost": "XGBoost",
          "lightgbm": "LightGBM"}
@@ -525,7 +527,9 @@ def chapter3() -> list[tuple]:
               "safety stop always reaches the mentor as an urgent note pinned to the top of the chart. Follow-up "
               "actions are recorded. The interface follows a written design system and was reviewed for accessibility "
               "on desktop and phone widths. Its visual language is a railway station's passenger chart: a course is a "
-              "journey, the checkpoints are stations, and the mentor reads the chart ({fig:app1}{fig:app2}{fig:app3}{fig:app4})."),
+              "journey, the checkpoints are stations, and the mentor reads the chart ({fig:app1}{fig:app2}{fig:app3}{fig:app4}). "
+              f"A narrated walkthrough of the whole system and of this demonstration ({DEMO_LENGTH}, with English "
+              f"captions) is published at {DEMO_URL} (Annexure E)."),
         ("figure", SHOTS / "cohort.png", "Mentor view: the cohort chart at a checkpoint, with plain reasons", 15.5, "app1"),
         ("figure", SHOTS / "student.png", "Student view for the mentor: estimate, reasons and what-if", 15.5, "app2"),
         ("figure", SHOTS / "checkin.png", "The student's check-in, by text or voice", 15.5, "app3"),
@@ -830,6 +834,8 @@ ANNEXURES = [
     "Annexure C – numbers.json: every number used in this report, with the script that produced it.",
     "Annexure D – Simulated-student personas (eval/personas.json) and evaluation transcripts "
     "(artifacts/review2/eval/runs.jsonl).",
+    f"Annexure E – Demo video: a narrated walkthrough of the system ({DEMO_LENGTH}, 1080p, English captions), "
+    f"{DEMO_URL}",
 ]
 
 

@@ -1,5 +1,7 @@
 # YouTube upload kit
 
+**Published:** https://youtu.be/DH58ttS9GfQ (8 Dec 2026)
+
 - **Video:** `video/out/Tarun_R_1RV23CS271_Demo.mp4` (8:26, 1920×1080, 30 fps, H.264 + AAC, 71 MB)
 - **Thumbnail:** `video/out/thumbnail.jpg` (1280×720)
 - **Captions:** `captions/demo.srt` (English, timed)

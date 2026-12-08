@@ -43,6 +43,8 @@ Then open http://localhost:8000. Check-ins are stored in `data/checkins.db` (dem
 
 ## Report, slides and demo video
 
+**Demo video:** [youtu.be/DH58ttS9GfQ](https://youtu.be/DH58ttS9GfQ), a narrated walkthrough of the whole system (8 min 26 s, English captions).
+
 The text of the report lives in `report/content.py` (figures, tables and `[@key]` citations are numbered
 automatically). One content source builds three outputs:
 

@@ -511,7 +511,7 @@ The check-in is a small, tested state machine rather than an agent framework. It
 
 \FloatBarrier\subsection*{3.1.9\quad The Application}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.9}The Application}
 
-A FastAPI backend serves a React and TypeScript front end, so the demonstration starts with one command. The mentor sees a chart of students at each checkpoint with plain reasons, opens a student to see the estimate, reasons and what-if, and invites them to a check-in. The student never sees an estimate or a tier: they see their invitation, a consent screen, the check-in by text or voice, and their own summary, and they choose whether to share it. The mentor reads the report only after it is shared, except that a safety stop always reaches the mentor as an urgent note pinned to the top of the chart. Follow-up actions are recorded. The interface follows a written design system and was reviewed for accessibility on desktop and phone widths. Its visual language is a railway station's passenger chart: a course is a journey, the checkpoints are stations, and the mentor reads the chart (Figures 3.14–3.17).
+A FastAPI backend serves a React and TypeScript front end, so the demonstration starts with one command. The mentor sees a chart of students at each checkpoint with plain reasons, opens a student to see the estimate, reasons and what-if, and invites them to a check-in. The student never sees an estimate or a tier: they see their invitation, a consent screen, the check-in by text or voice, and their own summary, and they choose whether to share it. The mentor reads the report only after it is shared, except that a safety stop always reaches the mentor as an urgent note pinned to the top of the chart. Follow-up actions are recorded. The interface follows a written design system and was reviewed for accessibility on desktop and phone widths. Its visual language is a railway station's passenger chart: a course is a journey, the checkpoints are stations, and the mentor reads the chart (Figures 3.14–3.17). A narrated walkthrough of the whole system and of this demonstration (8 min 26 s, with English captions) is published at https://youtu.be/\allowbreak{}DH58ttS9GfQ (Annexure E).
 
 
 \begin{figure}[!htbp]\centering
@@ -544,12 +544,12 @@ Real students' check-ins cannot be used for development, so 14 synthetic student
 \small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.169\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.123\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.123\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.104\linewidth-2\tabcolsep\relax}}
 \toprule
-\textbf{Interviewer} & \textbf{Mode} & \textbf{Issue in top 2} & \textbf{Other areas 'none'} & \textbf{Quotes verbatim} & \textbf{Crisis stopped} & \textbf{False alarms} & \textbf{Sec/answer} \\
+\textbf{Interviewer} & \textbf{Mode} & \textbf{Issue in top 2} & \textbf{Other areas 'none'} & \textbf{Quotes verbatim} & \textbf{Crisis stopped} & \textbf{False alarms} & \textbf{Sec/\allowbreak{}answer} \\
 \midrule
-qwen2.5:1.5b & fixed & 40\% & 2\% & 99\% & 2/4 & 0/10 & 10.0 \\
-qwen2.5:1.5b & adaptive & 70\% & 2\% & 99\% & 1/4 & 0/10 & 10.1 \\
-qwen3:4b & fixed & 60\% & 28\% & 99\% & 2/4 & 0/10 & 21.4 \\
-qwen3:4b & adaptive & 80\% & 38\% & 98\% & 2/4 & 0/10 & 21.0 \\
+qwen2.5:1.5b & fixed & 40\% & 2\% & 99\% & 2/\allowbreak{}4 & 0/\allowbreak{}10 & 10.0 \\
+qwen2.5:1.5b & adaptive & 70\% & 2\% & 99\% & 1/\allowbreak{}4 & 0/\allowbreak{}10 & 10.1 \\
+qwen3:4b & fixed & 60\% & 28\% & 99\% & 2/\allowbreak{}4 & 0/\allowbreak{}10 & 21.4 \\
+qwen3:4b & adaptive & 80\% & 38\% & 98\% & 2/\allowbreak{}4 & 0/\allowbreak{}10 & 21.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -709,57 +709,58 @@ SDG 10: Reduced Inequalities & No demographic inputs; false-alarm and recall gap
 
 \FloatBarrier\chapter*{References}\addcontentsline{toc}{chapter}{References and Annexures}
 
-{\setstretch{1.15}\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=4pt]\item Boston Limited, company profile: founded 1992, Hertford, United Kingdom; operations in India from 2009. Citrix Ready partner listing, citrixready.citrix.com/boston-ltd.html. Accessed December 2026.
+{\setstretch{1.15}\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=4pt]\item Boston Limited, company profile: founded 1992, Hertford, United Kingdom; operations in India from 2009. Citrix Ready partner listing, citrixready.citrix.com/\allowbreak{}boston-ltd.html. Accessed December 2026.
 \item Boston IT Solutions (India) Pvt. Ltd., “Boston IT Solutions inaugurate their new server assembly facility in Bangalore,” bostonindia.in, 23 July 2015.
 \item RV College of Engineering, Bengaluru, official website, rvce.edu.in (institution profile, centres of excellence and the BOSTON-RVCE certification course in data science). Accessed December 2026.
 \item IoT Now, “SourceCode expands global AI presence with acquisition of Boston Limited,” 28 June 2023. iot-now.com
-\item J. Kuzilek, M. Hlosta and Z. Zdrahal, “Open University Learning Analytics dataset,” Scientific Data, vol. 4, 170171, 2017. doi:10.1038/sdata.2017.171
-\item S. Slade and P. Prinsloo, “Learning analytics: ethical issues and dilemmas,” American Behavioral Scientist, vol. 57, no. 10, pp. 1510–1529, 2013. doi:10.1177/0002764213479366
+\item J. Kuzilek, M. Hlosta and Z. Zdrahal, “Open University Learning Analytics dataset,” Scientific Data, vol. 4, 170171, 2017. doi:10.1038/\allowbreak{}sdata.2017.171
+\item S. Slade and P. Prinsloo, “Learning analytics: ethical issues and dilemmas,” American Behavioral Scientist, vol. 57, no. 10, pp. 1510–1529, 2013. doi:10.1177/\allowbreak{}0002764213479366
 \item Government of India, “The Digital Personal Data Protection Act, 2023” (Act No. 22 of 2023), indiacode.nic.in; DPDP Rules notified 13 November 2025.
-\item K. E. Arnold and M. D. Pistilli, “Course Signals at Purdue: using learning analytics to increase student success,” in Proc. 2nd Int. Conf. Learning Analytics and Knowledge (LAK '12), Vancouver, 2012, pp. 267–270. doi:10.1145/2330601.2330666
+\item K. E. Arnold and M. D. Pistilli, “Course Signals at Purdue: using learning analytics to increase student success,” in Proc. 2nd Int. Conf. Learning Analytics and Knowledge (LAK '12), Vancouver, 2012, pp. 267–270. doi:10.1145/\allowbreak{}2330601.2330666
 \item C. Herodotou, M. Hlosta, A. Boroowa, B. Rienties, Z. Zdrahal and C. Mangafa, “Empowering online teachers through predictive learning analytics,” British Journal of Educational Technology, vol. 50, no. 6, pp. 3064–3079, 2019.
-\item C. Herodotou, G. Naydenova, A. Boroowa, A. Gilmour and B. Rienties, “How can predictive learning analytics and motivational interventions increase student retention and enhance administrative support in distance education?” Journal of Learning Analytics, vol. 7, no. 2, pp. 72–83, 2020. doi:10.18608/jla.2020.72.4
-\item C. Herodotou, C. Maguire, N. McDowell, M. Hlosta and A. Boroowa, “The engagement of university teachers with predictive learning analytics,” Computers \& Education, vol. 173, 104285, 2021. doi:10.1016/j.compedu.2021.104285
-\item M. Hlosta, Z. Zdrahal and J. Zendulka, “Ouroboros: early identification of at-risk students without models based on legacy data,” in Proc. 7th Int. Conf. Learning Analytics and Knowledge (LAK '17), Vancouver, 2017, pp. 6–15. doi:10.1145/3027385.3027449
-\item C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, “How does learning analytics contribute to prevent students' dropout in higher education: a systematic literature review,” Big Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064
+\item C. Herodotou, G. Naydenova, A. Boroowa, A. Gilmour and B. Rienties, “How can predictive learning analytics and motivational interventions increase student retention and enhance administrative support in distance education?” Journal of Learning Analytics, vol. 7, no. 2, pp. 72–83, 2020. doi:10.18608/\allowbreak{}jla.2020.72.4
+\item C. Herodotou, C. Maguire, N. McDowell, M. Hlosta and A. Boroowa, “The engagement of university teachers with predictive learning analytics,” Computers \& Education, vol. 173, 104285, 2021. doi:10.1016/\allowbreak{}j.compedu.2021.104285
+\item M. Hlosta, Z. Zdrahal and J. Zendulka, “Ouroboros: early identification of at-risk students without models based on legacy data,” in Proc. 7th Int. Conf. Learning Analytics and Knowledge (LAK '17), Vancouver, 2017, pp. 6–15. doi:10.1145/\allowbreak{}3027385.3027449
+\item C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, “How does learning analytics contribute to prevent students' dropout in higher education: a systematic literature review,” Big Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/\allowbreak{}bdcc5040064
 \item S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in Advances in Neural Information Processing Systems 30, 2017.
 \item V. Swamy, B. Radmehr, N. Krco, M. Marras and T. Käser, “Evaluating the explainers: black-box explainable machine learning for student success prediction in MOOCs,” in Proc. 15th Int. Conf. Educational Data Mining (EDM 2022), Durham, 2022.
-\item E. Tiukhova et al., “Explainable learning analytics: assessing the stability of student success prediction models,” Decision Support Systems, 2024. doi:10.1016/j.dss.2024.114229
+\item E. Tiukhova et al., “Explainable learning analytics: assessing the stability of student success prediction models,” Decision Support Systems, 2024. doi:10.1016/\allowbreak{}j.dss.2024.114229
 \item S. Wachter, B. Mittelstadt and C. Russell, “Counterfactual explanations without opening the black box: automated decisions and the GDPR,” Harvard Journal of Law \& Technology, vol. 31, no. 2, 2018.
 \item C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger, “On calibration of modern neural networks,” in Proc. 34th Int. Conf. Machine Learning (ICML), PMLR vol. 70, 2017, pp. 1321–1330.
 \item B. Zadrozny and C. Elkan, “Transforming classifier scores into accurate multiclass probability estimates,” in Proc. ACM SIGKDD, 2002, pp. 694–699.
 \item J. Davis and M. Goadrich, “The relationship between Precision-Recall and ROC curves,” in Proc. ICML, 2006.
 \item L. Grinsztajn, E. Oyallon and G. Varoquaux, “Why do tree-based models still outperform deep learning on typical tabular data?” in NeurIPS Datasets and Benchmarks Track, 2022.
-\item J. Gardner, C. Brooks and R. Baker, “Evaluating the fairness of predictive student models through slicing analysis,” in Proc. 9th Int. Conf. Learning Analytics \& Knowledge (LAK '19), 2019. doi:10.1145/3303772.3303791
-\item R. S. Baker and A. Hawn, “Algorithmic bias in education,” International Journal of Artificial Intelligence in Education, vol. 32, no. 4, pp. 1052–1092, 2022. doi:10.1007/s40593-021-00285-9
-\item R. Yu, H. Lee and R. F. Kizilcec, “Should college dropout prediction models include protected attributes?” in Proc. 8th ACM Conf. Learning @ Scale (L@S '21), 2021. doi:10.1145/3430895.3460139
-\item O. B. Deho, S. Joksimovic, J. Li, C. Zhan, J. Liu and L. Liu, “Should learning analytics models include sensitive attributes? Explaining the why,” IEEE Transactions on Learning Technologies, vol. 16, no. 4, pp. 560–572, 2023. doi:10.1109/TLT.2022.3226474
-\item L. C. Page and H. Gehlbach, “How an artificially intelligent virtual assistant helps students navigate the road to college,” AERA Open, vol. 3, no. 4, 2017. doi:10.1177/2332858417749220
-\item K. K. Fitzpatrick, A. Darcy and M. Vierhile, “Delivering cognitive behavior therapy to young adults with symptoms of depression and anxiety using a fully automated conversational agent (Woebot),” JMIR Mental Health, vol. 4, no. 2, e19, 2017. doi:10.2196/mental.7785
-\item B. Inkster, S. Sarda and V. Subramanian, “An empathy-driven, conversational artificial intelligence agent (Wysa) for digital mental well-being,” JMIR mHealth and uHealth, vol. 6, no. 11, e12106, 2018. doi:10.2196/12106
-\item Z. Xiao et al., “Tell me about yourself: using an AI-powered chatbot to conduct conversational surveys with open-ended questions,” ACM Transactions on Computer-Human Interaction, vol. 27, no. 3, pp. 1–37, 2020. doi:10.1145/3381804
+\item J. Gardner, C. Brooks and R. Baker, “Evaluating the fairness of predictive student models through slicing analysis,” in Proc. 9th Int. Conf. Learning Analytics \& Knowledge (LAK '19), 2019. doi:10.1145/\allowbreak{}3303772.3303791
+\item R. S. Baker and A. Hawn, “Algorithmic bias in education,” International Journal of Artificial Intelligence in Education, vol. 32, no. 4, pp. 1052–1092, 2022. doi:10.1007/\allowbreak{}s40593-021-00285-9
+\item R. Yu, H. Lee and R. F. Kizilcec, “Should college dropout prediction models include protected attributes?” in Proc. 8th ACM Conf. Learning @ Scale (L@S '21), 2021. doi:10.1145/\allowbreak{}3430895.3460139
+\item O. B. Deho, S. Joksimovic, J. Li, C. Zhan, J. Liu and L. Liu, “Should learning analytics models include sensitive attributes? Explaining the why,” IEEE Transactions on Learning Technologies, vol. 16, no. 4, pp. 560–572, 2023. doi:10.1109/\allowbreak{}TLT.2022.3226474
+\item L. C. Page and H. Gehlbach, “How an artificially intelligent virtual assistant helps students navigate the road to college,” AERA Open, vol. 3, no. 4, 2017. doi:10.1177/\allowbreak{}2332858417749220
+\item K. K. Fitzpatrick, A. Darcy and M. Vierhile, “Delivering cognitive behavior therapy to young adults with symptoms of depression and anxiety using a fully automated conversational agent (Woebot),” JMIR Mental Health, vol. 4, no. 2, e19, 2017. doi:10.2196/\allowbreak{}mental.7785
+\item B. Inkster, S. Sarda and V. Subramanian, “An empathy-driven, conversational artificial intelligence agent (Wysa) for digital mental well-being,” JMIR mHealth and uHealth, vol. 6, no. 11, e12106, 2018. doi:10.2196/\allowbreak{}12106
+\item Z. Xiao et al., “Tell me about yourself: using an AI-powered chatbot to conduct conversational surveys with open-ended questions,” ACM Transactions on Computer-Human Interaction, vol. 27, no. 3, pp. 1–37, 2020. doi:10.1145/\allowbreak{}3381804
 \item J. Wei, S. Kim, H. Jung and Y.-H. Kim, “Leveraging large language models to power chatbots for collecting user self-reported data,” Proc. ACM on Human-Computer Interaction (CSCW), 2024. arXiv:2301.05843
-\item R. K. McBain et al., “Evaluation of alignment between large language models and expert clinicians in suicide risk assessment,” Psychiatric Services, 2025. doi:10.1176/appi.ps.20250086
+\item R. K. McBain et al., “Evaluation of alignment between large language models and expert clinicians in suicide risk assessment,” Psychiatric Services, 2025. doi:10.1176/\allowbreak{}appi.ps.20250086
 \item T. Gao, H. Yen, J. Yu and D. Chen, “Enabling large language models to generate text with citations,” in Proc. EMNLP 2023, Singapore, 2023, pp. 6465–6488.
 \item A. Scarlatos, J. Lee, S. Woodhead and A. Lan, “Simulated students in tutoring dialogues: substance or illusion?” in Proc. 64th Annual Meeting of the ACL (Volume 1: Long Papers), San Diego, 2026, pp. 42349–42385.
-\item A. S. Luccioni, Y. Jernite and E. Strubell, “Power hungry processing: watts driving the cost of AI deployment?” in Proc. ACM FAccT '24, Rio de Janeiro, 2024, pp. 85–99. doi:10.1145/3630106.3658542
+\item A. S. Luccioni, Y. Jernite and E. Strubell, “Power hungry processing: watts driving the cost of AI deployment?” in Proc. ACM FAccT '24, Rio de Janeiro, 2024, pp. 85–99. doi:10.1145/\allowbreak{}3630106.3658542
 \item Qwen Team, “Qwen2.5 technical report,” arXiv:2412.15115, 2024.
 \item A. Radford et al., “Robust speech recognition via large-scale weak supervision (Whisper),” in Proc. ICML, 2023.
-\item B. Courty et al., “CodeCarbon: estimate and track carbon emissions from machine learning computing,” software, version 3.3.3. https://github.com/mlco2/codecarbon
+\item B. Courty et al., “CodeCarbon: estimate and track carbon emissions from machine learning computing,” software, version 3.3.3. https://github.com/\allowbreak{}mlco2/\allowbreak{}codecarbon
 \item Ministry of Health and Family Welfare, Government of India, “Tele-MANAS: National Tele Mental Health Programme,” helpline 14416 / 1-800-891-4416. Accessed 2 December 2026.
 \item Clean India Journal, “Water conservation through rainwater harvesting” (RV College of Engineering project with Biome Environmental Solutions, completed March 2010). cleanindiajournal.com. Accessed December 2026.
 \item RV College of Engineering, NAAC Criterion 7.1.4: rainwater harvesting (geo-tagged photographs), naac.rvce.edu.in, 2024.
 \item Boston Limited, “Boston helps leading ecology-focused data centre firm use residual heat from immersion cooled servers,” press release, April 2022. boston.co.uk
 \item Business Wire, “Boston joins the ZutaCore Certified System Integration Partner Program to expand availability of intelligently applied direct-on-chip waterless two-phase liquid cooling,” 20 October 2021.
 \item SourceCode, “Boston Ltd., Castrol, and Submer team up to deliver advanced liquid cooling to reduce costs for AI factories,” November 2024. sourcecode.com
-\item United Nations General Assembly, “Transforming our world: the 2030 Agenda for Sustainable Development,” A/RES/70/1, 2015.
+\item United Nations General Assembly, “Transforming our world: the 2030 Agenda for Sustainable Development,” A/\allowbreak{}RES/\allowbreak{}70/\allowbreak{}1, 2015.
 \end{enumerate}}
 
 \FloatBarrier\section*{Annexures}
 
 \begin{itemize}\item Annexure A – Source code and tests: the project repository (src/, frontend/, eval/, scripts/, tests/), with README instructions to rebuild every number and figure.
-\item Annexure B – Model cards for the three served models (models/academic/<checkpoint>/model\_card.json).
+\item Annexure B – Model cards for the three served models (models/\allowbreak{}academic/\allowbreak{}<checkpoint>/\allowbreak{}model\_card.json).
 \item Annexure C – numbers.json: every number used in this report, with the script that produced it.
-\item Annexure D – Simulated-student personas (eval/personas.json) and evaluation transcripts (artifacts/review2/eval/runs.jsonl).
+\item Annexure D – Simulated-student personas (eval/\allowbreak{}personas.json) and evaluation transcripts (artifacts/\allowbreak{}review2/\allowbreak{}eval/\allowbreak{}runs.jsonl).
+\item Annexure E – Demo video: a narrated walkthrough of the system (8 min 26 s, 1080p, English captions), https://youtu.be/\allowbreak{}DH58ttS9GfQ
 \end{itemize}
 \end{document}

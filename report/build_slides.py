@@ -504,7 +504,9 @@ def s_references(slide) -> None:
             "gao2023", "luccioni2024"]
     lines = [("Research papers (35 in the report)", True)] + [(C.REFS[k], False) for k in keys] + \
             [("Reports and helpline", True)] + [(C.REFS["telemanas"], False)] + \
-            [("Web links / software", True), ("OULAD: analyse.kmi.open.ac.uk/open_dataset", False),
+            [("Web links / software", True),
+             (f"Demo video ({C.DEMO_LENGTH}, narrated, captions): {C.DEMO_URL.split('://')[1]}", False),
+             ("OULAD: analyse.kmi.open.ac.uk/open_dataset", False),
              ("faster-whisper: github.com/SYSTRAN/faster-whisper  \u00b7  Ollama: ollama.com  \u00b7  "
               "CodeCarbon: github.com/mlco2/codecarbon", False)]
     for text, head in lines:
@@ -517,6 +519,8 @@ def s_references(slide) -> None:
         rpr = runs[0].find(qn("a:rPr"))
         rpr.set("sz", "2200" if head else "1600")
         rpr.set("b", "1" if head else "0")
+    demo = next(p for p in tf.paragraphs if p.text.startswith("Demo video"))
+    demo.runs[0].hyperlink.address = C.DEMO_URL
     box.top, box.height, box.width = Emu(int(2.2 * IN)), Emu(int(9.6 * IN)), Emu(int(18.5 * IN))
     box.left = Emu(int(1.2 * IN))
 
