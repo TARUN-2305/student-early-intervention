@@ -57,7 +57,7 @@ IN = 914400  # EMU per inch
 X0, Y0, W, Y1 = int(0.9 * IN), int(3.1 * IN), int(20.2 * IN), int(11.9 * IN)
 
 # (template slide file to duplicate, how many extra copies)
-STRUCTURE = [("slide2.xml", 6), ("slide3.xml", 6), ("slide4.xml", 1)]
+STRUCTURE = [("slide2.xml", 7), ("slide3.xml", 6), ("slide4.xml", 1)]
 
 
 # ----------------------------------------------------------------------------- structure
@@ -190,7 +190,7 @@ def s_title(slide) -> None:
             p.runs[0].font.size = Pt(36)
     box.top = Emu(int(3.95 * IN))
     text_box(slide, int(3.0 * IN), int(7.15 * IN), int(16 * IN), int(1.6 * IN), [
-        ("Internship: RVCE\u2013Boston Centre of Excellence in AI Research & Business Solutions, Dept. of AI & ML",
+        ("Internship: BOSTON-RVCE Centre of Excellence in AI Research & Business Solutions, Dept. of AI & ML",
          {"size": 22, "color": BLUE, "align": PP_ALIGN.CENTER}),
         ("Guide: Prof. Mekhala Vinod Purohit   \u00b7   Panel: Dr. Azra Nasreen   \u00b7   Team 180",
          {"size": 22, "color": BLUE, "align": PP_ALIGN.CENTER})])
@@ -275,6 +275,14 @@ def callout(slide, x, y, w, h, text, size=24):
 def caption(slide, x, y, w, text, size=19):
     text_box(slide, x, y, w, int(0.8 * IN), [(text, {"size": size, "color": MUTED})])
 
+
+def s_method_changes(slide) -> None:
+    set_heading(slide, "METHODOLOGY", "What changed since Review 1, and why")
+    rows = C.slide_changes_rows()
+    table(slide, X0, Y0, W, rows, [6.2, 6.6, 7.4], size=20, row_h=0.78)
+    callout(slide, X0, Y0 + int(7.55 * IN), W, int(1.0 * IN),
+            "The title and the four-step idea are unchanged; each change made the system more honest or more runnable.",
+            size=21)
 
 def s_method_lit(slide) -> None:
     set_heading(slide, "METHODOLOGY", "Literature: three lines of work that rarely meet")
@@ -475,16 +483,13 @@ def s_resources_plan(slide) -> None:
 
 def s_environment(slide) -> None:
     set_heading(slide, "Awareness of Environmental & Sustainability Practices", "")
-    pts = getattr(C, "slide_environment_points", None)
-    bullets(slide, X0, Y0, int(11.5 * IN), int(8.4 * IN), pts() if pts else [
-        "Small models by design: academic models train in seconds; a 1.5B interviewer runs locally",
-        "No GPU, no always-on cloud server; expensive steps run once per checkpoint, not per request",
-        "Chunked processing keeps memory low on an ordinary laptop",
-        "Energy estimated with CodeCarbon and labelled as an estimate",
-        "Social sustainability: supports mentors, publishes its fairness gaps, uses only public anonymised data",
-    ], size=27)
-    stat_items = getattr(C, "slide_environment_stats", None)
-    items = stat_items() if stat_items else [("CPU", "only"), ("local", "LLM and speech-to-text")]
+    paras = []
+    for head, items in C.slide_environment_groups():
+        paras.append((head, {"size": 26, "bold": True, "color": BLUE, "space_after": 4}))
+        paras += [(t, {"bullet": True, "size": 22, "space_after": 6}) for t in items]
+        paras[-1][1]["space_after"] = 16
+    text_box(slide, X0, Y0 - int(0.1 * IN), int(11.8 * IN), int(8.8 * IN), paras)
+    items = C.slide_environment_stats()
     for i, (v, l) in enumerate(items[:3]):
         stat(slide, X0 + int(12.3 * IN), Y0 + i * int(2.85 * IN), int(7.8 * IN), int(2.5 * IN), v, l)
 
@@ -517,7 +522,7 @@ def s_references(slide) -> None:
 
 
 # ----------------------------------------------------------------------------- build
-PLAN = [s_title, s_method_flow, s_method_lit, s_method_arch, s_method_dfd, s_method_data, s_method_models,
+PLAN = [s_title, s_method_flow, s_method_changes, s_method_lit, s_method_arch, s_method_dfd, s_method_data, s_method_models,
         s_method_checkin,
         s_results_models, s_results_served, s_results_fairness, s_results_app_mentor, s_results_app_student,
         s_results_safety, s_results_checkin,

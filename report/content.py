@@ -22,6 +22,9 @@ SHOTS = FIG / "app"
 
 TITLE = "AI Based Student Performance Prediction and Early Intervention Using Academic and Wellbeing Student Data"
 STUDENT, USN = "Tarun R", "1RV23CS271"
+# signatories on the college certificate (page 2 of the template)
+HOD = "Dr. Shanta Rangaswamy"
+DEAN = "Dr. Ramakanth Kumar P"
 CP_DAY = {"week_4": 28, "week_8": 56, "week_12": 84}
 MODEL = {"logistic_regression": "logistic regression", "random_forest": "random forest", "xgboost": "XGBoost",
          "lightgbm": "LightGBM"}
@@ -37,14 +40,16 @@ def f3(x: float | None) -> str:
 
 # ----------------------------------------------------------------------------- front matter
 ACKNOWLEDGEMENT = [
-    "I thank the RVCE–Boston Centre of Excellence in AI Research and Business Solutions for the opportunity to "
-    "carry out this internship, and my internship mentors, Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, "
-    "Department of Artificial Intelligence and Machine Learning, for their guidance on the problem and the data.",
+    "I thank the BOSTON-RVCE Centre of Excellence in AI Research and Business Solutions and Boston Training Academy "
+    "for the opportunity to carry out this internship. I am grateful to Dr. Somesh Nandi, Internship Co-ordinator, "
+    "and Dr. Deepamala N, Program Co-ordinator (CS-AIML), and to my internship mentors, Dr. K. Viswavardhan Reddy "
+    "and Dr. Narasimha Swamy, Department of Artificial Intelligence and Machine Learning, for their guidance on the "
+    "problem and the data.",
     "I am grateful to my guide, Prof. Mekhala Vinod Purohit, and to Dr. Azra Nasreen, Department of Computer Science "
     "and Engineering, for their evaluation and feedback at Review 1, which shaped the direction of the second phase.",
-    "I thank the Head of the Department of Computer Science and Engineering and the Principal of RV College of "
-    "Engineering for the facilities and support provided, and my teammates from the first phase for the shared "
-    "groundwork on the dataset.",
+    "I thank the Principal, Dr. K. N. Subramanya, Dr. Shanta Rangaswamy, Professor and Head of the Department of "
+    "Computer Science and Engineering, and Dr. Ramakanth Kumar P, Dean of the CSE Cluster, for the facilities and "
+    "support provided, and my teammates from the first phase for the shared groundwork on the dataset.",
     "Finally, I thank the Open University for publishing the Open University Learning Analytics Dataset, which made "
     "this work possible without using any real student's personal data.",
 ]
@@ -79,52 +84,90 @@ def executive_summary() -> list[str]:
 def chapter1() -> list[tuple]:
     return [
         ("chapter", 1, "Profile of the Organization"),
-        ("p", "The internship was carried out at the RVCE–Boston Centre of Excellence in AI Research and Business "
-              "Solutions, an industry–academia centre at RV College of Engineering (RVCE), Bengaluru, hosted by the "
-              "Department of Artificial Intelligence and Machine Learning [VERIFY]. RVCE's website lists the centre "
-              "alongside a Boston–RVCE certification course in Data Science. The centre was set up in 2022 by RVCE "
-              "and Boston Limited, a United Kingdom technology company founded in 1992 in London, through its Indian "
-              "arm, Boston India Pvt. Ltd. [VERIFY]. The public pages describing the centre were moved during a "
-              "redesign of the RVCE website and could not be re-read in December 2026 [@rvce], so the facts in this "
-              "chapter are marked for confirmation with the centre's coordinator."),
+        ("p", "The internship was carried out at the BOSTON-RVCE Centre of Excellence in AI Research and Business "
+              "Solutions, an industry-partnered centre at RV College of Engineering (RVCE), Bengaluru. The centre runs "
+              "under a memorandum of understanding between RVCE and Boston IT Solutions (India) Pvt. Ltd. (Boston "
+              "India), the Indian company of the United Kingdom server and storage maker Boston Limited [@boston; "
+              "@bostonindia]. It gives students industry mentorship and certified internships, and helps turn their "
+              "project ideas into working prototypes and business solutions. This internship ran for twelve weeks, from "
+              "20 August to 21 November 2026, and was certified by Boston Training Academy (page (i))."),
+        ("p", "RVCE was established in 1963 and is managed by the Rashtreeya Sikshana Samithi Trust (RSST). It is an "
+              "autonomous institution affiliated to Visvesvaraya Technological University, Belagavi, and runs several "
+              "centres of excellence jointly with industry [@rvce]. {tab:glance} summarises the internship and its "
+              "setting."),
+        ("table", "The internship at a glance", ["Item", "Details"], [
+            ["Host centre", "BOSTON-RVCE Centre of Excellence in AI Research and Business Solutions, RVCE, Bengaluru"],
+            ["Industry partner", "Boston IT Solutions (India) Pvt. Ltd., the Indian company of Boston Limited, UK (founded 1992)"],
+            ["Certification", "Boston Training Academy, Certificate of Internship"],
+            ["Internship period", "20 August to 21 November 2026 (twelve weeks)"],
+            ["Associated department", "Artificial Intelligence and Machine Learning; interns from several departments"],
+            ["Internship Co-ordinator", "Dr. Somesh Nandi, Department of AI and ML"],
+            ["Program Co-ordinator", "Dr. Deepamala N, CS-AIML"],
+            ["Faculty mentors", "Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, Department of AI and ML"],
+            ["Home department and course", "Computer Science and Engineering; Summer Internship, CS376SI"],
+            ["Guide and panel", "Prof. Mekhala Vinod Purohit (guide) and Dr. Azra Nasreen, Department of CSE"],
+         ], [4.6, 11.4], "glance"),
         ("h2", "1.1 Organizational Structure"),
-        ("p", "The centre operates within RVCE's academic structure. It is anchored in the Department of Artificial "
-              "Intelligence and Machine Learning, whose Head of Department is listed as the contact for the Boston–RVCE "
-              "certification course [VERIFY: name and title]. Faculty members of the department mentor interns and "
-              "project teams; for this internship the mentors were Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, "
-              "Associate Professors in the department. On the industry side, Boston India provides training content, "
-              "certification and hardware or platform expertise [VERIFY]. Interns work in project teams under a "
-              "faculty mentor and report progress at periodic reviews conducted by their home department."),
+        ("p", "The RSST governs the college, and the Principal, Dr. K. N. Subramanya, leads its academic and "
+              "administrative work with the deans and the heads of department. The centre is attached to the Department "
+              "of Artificial Intelligence and Machine Learning and takes interns from other departments as well, "
+              "including Computer Science and Engineering. {fig:org} shows where the centre sits and who was involved in "
+              "this internship. The roles that shape an internship are:"),
+        ("bullets", [
+            "Internship Co-ordinator (Dr. Somesh Nandi): runs the internship programme and its reviews, and signs the "
+            "certificate.",
+            "Program Co-ordinator, CS-AIML (Dr. Deepamala N): owns the academic programme linked to the centre and "
+            "co-signs the certificate.",
+            "Faculty mentors (Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy for this project): guide the problem, "
+            "the data and the approach from week to week.",
+            "Boston India and Boston Training Academy: bring the industry perspective, training content and "
+            "certification.",
+            "The home department's guide and review panel: evaluate the work at Review 1 and Review 2 against a "
+            "published rubric.",
+        ]),
+        ("figure", DIAG / "fig-org.png", "Where the centre sits, and the people involved in this internship", 15.5, "org"),
         ("h2", "1.2 Products"),
-        ("p", "The centre is an academic unit rather than a product company, so its outputs are research prototypes, "
-              "course material and student projects rather than commercial products [VERIFY]. Boston Limited, the "
-              "industry partner, designs and supplies high-performance computing, storage and AI server systems "
-              "[VERIFY]. The project built during this internship, an early-warning and check-in application for "
-              "student support, is an example of the prototypes produced at the centre."),
+        ("p", "Boston Limited, founded in 1992 in Hertford, United Kingdom, designs and builds high-performance servers, "
+              "storage systems, workstations and clusters for computing-intensive and AI workloads, with Supermicro as a "
+              "long-standing technology partner [@boston]. Its Indian company began operating in 2009 and opened a "
+              "server assembly facility in Bengaluru in 2015 [@bostonindia]. The centre's own products are of another "
+              "kind: research prototypes, proof-of-concept systems for business problems and trained models built by "
+              "students and faculty, for example analytics for customer churn and pricing. The early-warning and "
+              "check-in application described in this report is one such prototype."),
         ("h2", "1.3 Services"),
         ("bullets", [
-            "Industry-certified internships for engineering students, with modules such as predictive analytics "
-            "(for example customer-churn prediction) and AI for logistics and operations (for example inventory "
-            "forecasting) [VERIFY].",
-            "The Boston–RVCE career-oriented certification course in Data Science [VERIFY].",
-            "Training in AI and machine learning, guest lectures and workshops with industry speakers [VERIFY].",
-            "Support for setting up AI laboratories and enabling student and faculty projects, as offered by Boston's "
-            "training academy to its centres of excellence [VERIFY].",
+            "Industry-certified internships: students work on industry-relevant AI problems under faculty mentors and "
+            "receive a certificate from Boston Training Academy.",
+            "Certification courses, such as the BOSTON-RVCE certification course in data science [@rvce].",
+            "Industry mentorship that helps student teams turn promising ideas into products and business services.",
+            "Research support for AI projects, drawing on the partner's experience with computing infrastructure for "
+            "AI workloads.",
+            "Business-solution development that applies analytics and machine learning to problems brought by industry.",
         ]),
+        ("p", "Boston India, in turn, offers its own customers solution design, system integration and support for "
+              "server, storage and AI infrastructure."),
         ("h2", "1.4 Business Partners"),
-        ("p", "The principal partner is Boston Limited (United Kingdom) and its subsidiary Boston India Pvt. Ltd. "
-              "[VERIFY]. Boston's training academy lists RVCE among its centres of excellence. RVCE also runs other "
-              "industry centres of excellence on campus, but those are separate units and are not described here."),
+        ("p", "The centre is itself a partnership: RVCE contributes faculty, students, space and the academic framework, "
+              "and Boston India contributes industry practice, training and certification. In June 2023 Boston Limited "
+              "was acquired by SourceCode, a computing-infrastructure company, with Boston's founders continuing in the "
+              "combined business [@sourcecode]. For this project the relevant partners were the providers of the open "
+              "data and software it builds on: the Open University, which publishes OULAD [@kuzilek2017], and the "
+              "open-source communities behind scikit-learn, SHAP, FastAPI, React, Ollama and Whisper."),
         ("h2", "1.5 Financials"),
-        ("p", "The centre's budget, funding split between RVCE and Boston, and any revenue from certification courses "
-              "are not published. [VERIFY: obtain from the centre coordinator, or state that the figures are "
-              "confidential.] The internship itself carried no stipend or cost to the student [VERIFY]."),
+        ("p", "Boston is a privately held company and does not publish detailed accounts, and the centre does not "
+              "publish a separate budget. The centre's financial model is set by its memorandum of understanding: RVCE "
+              "provides infrastructure, faculty time and the academic framework, and the partner provides training "
+              "content, mentorship and certification, which keeps the cost of industry exposure low for students. At "
+              "project level the work needed no licences or paid cloud services: all software is open source, the "
+              "dataset is public (CC BY 4.0), the many-run experiments used the free tier of Google Colab, and "
+              "everything else ran on the author's laptop (Section 3.1.11)."),
         ("h2", "1.6 Manpower"),
-        ("p", "The centre is staffed by faculty of the Department of Artificial Intelligence and Machine Learning, "
-              "supported by Boston India's training staff, with student interns from several RVCE departments working "
-              "in project teams. [VERIFY: number of faculty coordinators and interns in the 2026 summer batch.] In the "
-              "first phase of this internship the project was carried out by a team of four students (Team 44); the "
-              "second phase, described in Chapter 3, was carried out by the author alone."),
+        ("p", "The people in the centre's internship programme fall into four groups: RVCE faculty as co-ordinators and "
+              "mentors (named in Section 1.1); trainers and engineers from Boston India and Boston Training Academy, who "
+              "provide industry sessions and certification; review panels of faculty from the home departments, who "
+              "evaluate each team at the reviews; and student interns from several departments. In the first phase of "
+              "this internship the project was carried out by a team of four students (Team 44); the second phase, "
+              "described in Chapter 3, was carried out by the author alone."),
         ("h2", "1.7 Societal Concerns"),
         ("p", "Projects at the centre are expected to address real problems with responsible AI. This project works in "
               "education and student wellbeing, where the main societal concerns are privacy, fairness and the risk of "
@@ -154,44 +197,55 @@ def chapter1() -> list[tuple]:
 def chapter2() -> list[tuple]:
     return [
         ("chapter", 2, "Activities of the Department"),
-        ("p", "The Department of Artificial Intelligence and Machine Learning at RVCE, which hosts the centre, offers "
-              "undergraduate engineering programmes in AI and ML and carries out applied research and industry "
-              "collaboration [VERIFY]. The activities relevant to this internship are summarised below."),
+        ("p", "The BOSTON-RVCE centre combines training, applied research and solution development, working with the "
+              "Department of Artificial Intelligence and Machine Learning that hosts it. This chapter describes those "
+              "activities, how the internship programme is run, and the industry setting of this project."),
         ("h3", "Research and Projects"),
-        ("p", "The centre's stated focus is applied AI and ML research, industry-oriented training and business "
-              "solutions, with interest areas including predictive analytics, data science, deep learning and "
-              "explainable AI [VERIFY]. Student projects are mentored by department faculty and reviewed periodically. "
-              "Educational data mining, the area of this project, combines predictive analytics with explainable AI and "
-              "responsible use of personal data."),
+        ("p", "Student and faculty projects at the centre build prototypes and studies in applied AI: predictive "
+              "analytics, computer vision, trustworthy and explainable AI, and analytics for business problems such as "
+              "customer churn and pricing. Each project is mentored by department faculty and reviewed at fixed "
+              "milestones. Educational data mining, the area of this project, combines predictive analytics with "
+              "explainable AI and the responsible use of personal data."),
         ("h3", "Training and Certification"),
-        ("p", "With Boston India, the department runs a career-oriented certification course in Data Science and "
-              "industry-certified internship modules [VERIFY]. Guest lectures by industry speakers on AI in industry "
-              "have been organised for students [VERIFY]."),
+        ("p", "With Boston Training Academy the centre certifies its internships, and with Boston India it runs a "
+              "career-oriented certification course in data science with hands-on business-analysis modules [@rvce]. "
+              "Industry sessions by the partner's trainers and engineers bring in current practice on AI infrastructure."),
         ("h3", "Internship Process"),
-        ("p", "Interns are assigned a problem and a faculty mentor, work in teams for twelve weeks (7 September to "
-              "6 December 2026 for this batch), and present their work at two reviews before a panel from their home "
-              "department: Review 1 on 16 October 2026 and Review 2 on 10 December 2026. The second review assesses "
-              "resource management, environmental and sustainability considerations, presentation and the written "
-              "report."),
+        ("p", "This internship ran for twelve weeks, from 20 August to 21 November 2026 ({fig:itimeline}). It moved "
+              "through phases: orientation and study of the problem domain, a literature survey, a problem definition, "
+              "data work and a first prototype presented at Review 1 on 16 October 2026, and, in the second half, an "
+              "audit and a corrected design. The corrected system was completed in the two weeks before Review 2 on 10 "
+              "December 2026, at which a panel from the home department assesses resource management, environmental "
+              "and sustainability considerations, the presentation and the written report."),
+        ("figure", DIAG / "fig-internship-timeline.png", "The internship and the two reviews", 15.5, "itimeline"),
+        ("h3", "Industry Setting of the Project"),
+        ("p", "Universities and online-learning providers increasingly use learning analytics to find students who may "
+              "fail or drop out. Commercial and institutional early-warning tools usually show staff a risk score; "
+              "fewer explain it, and fewer still help a mentor start a supportive conversation (Section 3.1.2). The "
+              "project's place in this setting is a small, explainable, locally run system that a college could pilot "
+              "without sending student data to an outside service."),
     ]
 
 
 # ----------------------------------------------------------------------------- chapter 3
 def _week_table() -> tuple:
     rows = [
-        ["1–2 (7–20 Sep)", "Problem study; literature on learning analytics and dropout prediction; obtained and "
-                           "audited the seven OULAD tables [VERIFY dates]."],
-        ["3–4 (21 Sep–4 Oct)", "Point-in-time feature pipeline for day 28, 56 and 84; leakage tests; feature "
-                               "ladders A–D [VERIFY dates]."],
-        ["5–6 (5–18 Oct)", "144-run experiment matrix on Google Colab (grouped cross-validation, persistent cohort, "
-                           "2013→2014 holdout); Review 1 on 16 October."],
-        ["7–10 (19 Oct–15 Nov)", "Consolidated results; identified problems in the first-phase prototype "
-                                 "(non-OULAD numbers, fold-0 fairness) [VERIFY dates]."],
-        ["11 (16–29 Nov)", "Planning the corrected design for Review 2; archived the old prototype [VERIFY dates]."],
-        ["12 (30 Nov–6 Dec)", "Rebuilt the system: pooled fairness re-audit, no-demographics models, served "
-                              "artefacts with model cards, SHAP and what-if, check-in engine with safety and grounding, "
-                              "speech-to-text, FastAPI and React application, simulated-student evaluation, resource "
-                              "measurement."],
+        ["1–2 (20 Aug–2 Sep)", "Orientation at the centre; study of student-success analytics and the problem; literature on "
+                               "learning analytics and dropout prediction."],
+        ["3–4 (3–16 Sep)", "Obtained and audited the seven OULAD tables; defined the fail-or-withdraw target and the "
+                           "checkpoints at days 28, 56 and 84."],
+        ["5–6 (17–30 Sep)", "Point-in-time feature pipeline for the three checkpoints; leakage tests; feature sets A–D."],
+        ["7–8 (1–14 Oct)", "144-run experiment matrix on Google Colab (grouped cross-validation, persistent cohort, "
+                           "2013→2014 holdout); first application prototype with the team; Review 1 preparation."],
+        ["9 (15–21 Oct)", "Review 1 on 16 October; feedback from the panel."],
+        ["10–11 (22 Oct–4 Nov)", "Consolidated the results; audited the first prototype (non-OULAD numbers, fairness from "
+                                 "one fold only, engines not connected)."],
+        ["12 (5–21 Nov)", "Corrected design for Review 2: honest definitions of the title's terms, the four-step flow, and "
+                          "the evaluation and measurement plan. The internship period ended on 21 November."],
+        ["Before Review 2 (22 Nov–7 Dec)", "Built the corrected system: pooled fairness re-audit, no-demographics models, served "
+                                         "models with model cards, SHAP and what-if, check-in engine with safety and "
+                                         "grounding, speech-to-text, FastAPI and React application, simulated-student "
+                                         "evaluation, resource measurement, report and slides."],
     ]
     return ("table", "Tasks performed week by week", ["Week", "Tasks"], rows, [4.0, 12.0], "weeks")
 
@@ -203,10 +257,10 @@ def chapter3() -> list[tuple]:
     blocks: list[tuple] = [
         ("chapter", 3, "Tasks Performed"),
         ("h2", "3.1 Summary of the tasks performed during the internship"),
-        ("p", "The internship ran in two phases. The first phase built the research foundation on OULAD and was "
-              "presented at Review 1. In the second phase the work was audited, the parts that did not hold up were "
-              "archived, and a complete, tested system was built around the corrected findings. {tab:weeks} lists the "
-              "tasks by week."),
+        ("p", "The internship ran from 20 August to 21 November 2026 in two phases. The first phase built the research "
+              "foundation on OULAD and was presented at Review 1. In the second phase the work was audited, the parts "
+              "that did not hold up were set aside, and a corrected design was drawn up; the complete, tested system "
+              "was then built in the two weeks before Review 2. {tab:weeks} lists the tasks by week."),
         _week_table(),
         ("h2", "3.2 Problem and Corrected Scope"),
         ("p", "Academic monitoring is usually based on marks and attendance, so a student is often identified only after "
@@ -225,6 +279,23 @@ def chapter3() -> list[tuple]:
             "never fed into the risk model, and shared with the mentor only if the student agrees (except a safety "
             "stop).",
         ]),
+        ("p", "{tab:changes} lists what changed after Review 1 and why."),
+        ("table", "Changes since Review 1", ["Review 1 plan", "Review 2", "Why"], [
+            ["Teacher enters marks for a demo student", "Real held-out 2014 students; the what-if tool changes scores",
+             "The model needs its full set of activity features, and every estimate can be checked against what happened"],
+            ["Qwen3-4B interviewer, Qwen3-8B as a quality baseline", "qwen2.5 1.5B by default; qwen3 4B evaluated as an option",
+             "On the 8 GB laptop the 4B model takes about twice as long per answer, and an 8B model does not fit "
+             "alongside the application"],
+            ["LangGraph workflow", "A small state machine in plain Python",
+             "Fewer dependencies and lower memory; turn limits and safety stops are covered by tests"],
+            ["LoRA or QLoRA fine-tuning on synthetic interviews", "Fixed templates and prompting; LoRA left as future work",
+             "Fine-tuning on synthetic conversations would be circular; it needs real, consented transcripts"],
+            ["Fairness gaps from one cross-validation fold", "Pooled audit over all folds, with bootstrap intervals",
+             "Single-fold gaps were not reliable; the served models' largest gap is by gender"],
+            ["Prototype app trained on a different dataset at start-up", "Saved OULAD models with model cards, loaded at start-up",
+             "The demonstration now uses the research it reports"],
+            ["Team of four", "Second phase carried out by the author alone", "The first phase was the team's shared groundwork"],
+         ], [4.6, 5.0, 6.4], "changes"),
         ("figure", FIG / "fig_system_flow.png", "System flow – flag early, explain why, talk to understand, plan with a human", 15, "flow"),
         ("h2", "3.3 Literature Survey and Research Gap"),
         ("p", "The project draws on three lines of research that have mostly grown apart: early-warning prediction in "
@@ -464,6 +535,19 @@ def chapter3() -> list[tuple]:
     blocks += _resource_blocks(res)
     blocks += [
         ("h2", "3.13 Environmental and Sustainability Considerations"),
+        ("h4", "In the organization"),
+        ("p", "On campus, RVCE harvests rainwater. Borewells were once its only source of water, and in March 2010 it "
+              "completed a rooftop rainwater-harvesting project with Biome Environmental Solutions that collected an "
+              "estimated 17 lakh litres in its first eight to nine months [@cleanindia]. A second phase, funded by KPMG, "
+              "uses the roofs of the classroom complex and the chemical engineering block, and the college documents "
+              "rainwater harvesting in its NAAC accreditation records [@rvcenaac]. The industry partner works where most "
+              "of AI's energy is spent, in servers and data centres, and builds liquid-cooled and immersion-cooled "
+              "systems: for Bytesnet, an ecology-focused data-centre operator, Boston supplied immersion-cooled servers "
+              "whose residual heat is reused [@bytesnet]; it offers waterless two-phase direct-on-chip cooling "
+              "[@zutacore]; and in 2024 it partnered with Castrol and Submer on liquid cooling for AI data centres "
+              "[@castrol]. This context shaped the project's main principle: the most sustainable computation is the "
+              "one that is never needed."),
+        ("h4", "In this project"),
         ("bullets", [
             "Small models by design: the served academic models train in seconds on a laptop CPU, and the interviewer "
             "is a 1.5-billion-parameter model run locally, instead of a large hosted model for every answer.",
@@ -473,9 +557,18 @@ def chapter3() -> list[tuple]:
             "checkpoint, not per request; per-student scoring and explanations take milliseconds.",
             "Energy is estimated with CodeCarbon and labelled as an estimate; on Windows it is derived from processor "
             "power ratings, not measured with a meter.",
-            "Social sustainability: the system supports, never replaces, human mentors; it is honest about its fairness "
-            "gaps and limits, and uses only public, anonymised data for development.",
         ]),
+        ("h4", "Social sustainability"),
+        ("p", "The system supports human mentors rather than replacing them, states its fairness gaps and limits openly, "
+              "and was developed only on public, anonymised data. {tab:sdg} relates it to the United Nations Sustainable "
+              "Development Goals [@sdg]."),
+        ("table", "How the project relates to the UN Sustainable Development Goals", ["Goal", "How the project contributes"], [
+            ["SDG 4: Quality Education", "Early, supportive contact with students who may fail or withdraw, before marks fall"],
+            ["SDG 3: Good Health and Well-being (target 3.4, mental health)",
+             "A private check-in that listens without diagnosing, and hands any crisis to a person and the Tele-MANAS helpline"],
+            ["SDG 10: Reduced Inequalities", "No demographic inputs; false-alarm and recall gaps between groups are measured, "
+                                             "published in the application and never hidden"],
+         ], [5.6, 10.4], "sdg"),
         ("h2", "3.14 Limitations and Future Work"),
         ("bullets", [
             "The model is trained on UK Open University distance learners and is not valid for RVCE students without "
@@ -599,7 +692,6 @@ def _resource_blocks(res: dict[str, Any]) -> list[tuple]:
 def chapter4() -> list[tuple]:
     return [
         ("chapter", 4, "Reflections"),
-        ("note", "[VERIFY: Chapter 4 is a draft. Rewrite it in your own words before submission.]"),
         ("h2", "4.1 Technical Knowledge acquired"),
         ("bullets", [
             "Building leakage-safe, point-in-time datasets from event logs, and testing that the future cannot leak in.",
@@ -627,9 +719,27 @@ def chapter4() -> list[tuple]:
 
 # Cited in the text as [@key]; numbered in order of first citation (IEEE style).
 REFS: dict[str, str] = {
-    "rvce": "RV College of Engineering, \"RVCE–Boston Centre of Excellence in AI Research and Business Solutions\" and "
-            "\"Boston–RVCE Certification Course on Data Science,\" rvce.edu.in (pages no longer available after the site "
-            "redesign; seen in search results, December 2026) [VERIFY].",
+    "rvce": "RV College of Engineering, Bengaluru, official website, rvce.edu.in (institution profile, centres of "
+            "excellence and the BOSTON-RVCE certification course in data science). Accessed December 2026.",
+    "boston": "Boston Limited, company profile: founded 1992, Hertford, United Kingdom; operations in India from 2009. "
+              "Citrix Ready partner listing, citrixready.citrix.com/boston-ltd.html. Accessed December 2026.",
+    "bostonindia": "Boston IT Solutions (India) Pvt. Ltd., \"Boston IT Solutions inaugurate their new server assembly "
+                   "facility in Bangalore,\" bostonindia.in, 23 July 2015.",
+    "sourcecode": "IoT Now, \"SourceCode expands global AI presence with acquisition of Boston Limited,\" 28 June 2023. "
+                  "iot-now.com",
+    "cleanindia": "Clean India Journal, \"Water conservation through rainwater harvesting\" (RV College of Engineering "
+                  "project with Biome Environmental Solutions, completed March 2010). cleanindiajournal.com. Accessed "
+                  "December 2026.",
+    "rvcenaac": "RV College of Engineering, NAAC Criterion 7.1.4: rainwater harvesting (geo-tagged photographs), "
+                "naac.rvce.edu.in, 2024.",
+    "bytesnet": "Boston Limited, \"Boston helps leading ecology-focused data centre firm use residual heat from immersion "
+                "cooled servers,\" press release, April 2022. boston.co.uk",
+    "zutacore": "Business Wire, \"Boston joins the ZutaCore Certified System Integration Partner Program to expand "
+                "availability of intelligently applied direct-on-chip waterless two-phase liquid cooling,\" 20 October 2021.",
+    "castrol": "SourceCode, \"Boston Ltd., Castrol, and Submer team up to deliver advanced liquid cooling to reduce costs "
+               "for AI factories,\" November 2024. sourcecode.com",
+    "sdg": "United Nations General Assembly, \"Transforming our world: the 2030 Agenda for Sustainable Development,\" "
+           "A/RES/70/1, 2015.",
     "slade2013": "S. Slade and P. Prinsloo, \"Learning analytics: ethical issues and dilemmas,\" American Behavioral "
                  "Scientist, vol. 57, no. 10, pp. 1510–1529, 2013. doi:10.1177/0002764213479366",
     "dpdp2023": "Government of India, \"The Digital Personal Data Protection Act, 2023\" (Act No. 22 of 2023), "
@@ -654,7 +764,7 @@ REFS: dict[str, str] = {
                    "vol. 4, 170171, 2017. doi:10.1038/sdata.2017.171",
     "oliveira2021": "C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, \"How does learning analytics "
                     "contribute to prevent students' dropout in higher education: a systematic literature review,\" Big "
-                    "Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064 [VERIFY author list]",
+                    "Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064",
     "lundberg2017": "S. M. Lundberg and S.-I. Lee, \"A unified approach to interpreting model predictions,\" in Advances "
                     "in Neural Information Processing Systems 30, 2017.",
     "swamy2022": "V. Swamy, B. Radmehr, N. Krco, M. Marras and T. Käser, \"Evaluating the explainers: black-box "
@@ -983,19 +1093,38 @@ def slide_resource_points() -> list[str]:
     return pts
 
 
-def slide_environment_points() -> list[str]:
-    pts = ["Small models by design: academic models train in seconds to minutes; a 1.5B interviewer runs locally",
-           "No GPU and no always-on cloud server; models are trained once per checkpoint, not per request",
-           "Chunked processing keeps memory low on an ordinary 8 GB laptop"]
+def slide_environment_groups() -> list[tuple[str, list[str]]]:
     tasks = N.get("resources", {}).get("tasks")
-    if tasks:
-        pts.append(f"All measured tasks: about {sum(t.get('energy_wh_est', 0) for t in tasks):.1f} Wh "
-                   f"(CodeCarbon estimate, not a meter reading)")
-    else:
-        pts.append("Energy estimated with CodeCarbon and labelled as an estimate")
-    pts.append("Social sustainability: supports mentors rather than replacing them, publishes its fairness gaps, "
-               "uses only public anonymised data")
-    return pts
+    energy = (f"All measured tasks: about {sum(t.get('energy_wh_est', 0) for t in tasks):.1f} Wh (CodeCarbon estimate)"
+              if tasks else "Energy estimated with CodeCarbon and labelled as an estimate")
+    return [
+        ("In the organization", [
+            "RVCE: rooftop rainwater harvesting since 2010 (about 17 lakh litres in its first 8\u20139 months); a second, "
+            "KPMG-funded phase",
+            "Boston: liquid- and immersion-cooled AI servers; waste heat reused at an ecology-focused data centre",
+        ]),
+        ("In this project", [
+            "Small task-specific models; a 1.5B interviewer runs locally",
+            "No GPU, no always-on cloud; expensive steps run once per checkpoint",
+            energy,
+        ]),
+        ("UN Sustainable Development Goals", [
+            "SDG 4 early support \u00b7 SDG 3 well-being, with a crisis hand-over \u00b7 SDG 10 fairness gaps published",
+        ]),
+    ]
+
+
+def slide_changes_rows() -> list[list[str]]:
+    return [
+        ["Review 1 plan", "Review 2", "Why"],
+        ["Teacher enters marks for a demo student", "Held-out 2014 students + what-if", "Every estimate can be checked against the outcome"],
+        ["Qwen3-4B interviewer, 8B baseline", "qwen2.5 1.5B default; 4B evaluated", "4B is 2\u00d7 slower on 8 GB; 8B does not fit"],
+        ["LangGraph workflow", "Small, tested state machine", "Fewer dependencies, easy to test"],
+        ["LoRA / QLoRA fine-tuning", "Templates + prompting; LoRA later", "Synthetic training data would be circular"],
+        ["Fairness from one fold", "Pooled audit, all folds, 95% intervals", "Single-fold gaps were unreliable"],
+        ["Prototype on a different dataset", "Saved OULAD models + model cards", "The demo uses the research it reports"],
+        ["Team of four", "Solo second phase", "Phase 1 was the team's groundwork"],
+    ]
 
 
 def slide_environment_stats() -> list[tuple[str, str]]:

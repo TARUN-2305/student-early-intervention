@@ -3,8 +3,9 @@
     .venv\\Scripts\\python.exe report/build_report.py     # Word copy for the guide (also renders the front pages)
     .venv\\Scripts\\python.exe report/build_latex.py      # printed PDF
 
-The cover, the college certificate and the industry-certificate page are the college template's own pages, taken
-from the Word copy's render (report/_render/word_render.pdf) so that their format is exactly the template's.
+The cover and the college certificate are the college template's own pages, taken from the Word copy's render
+(report/_render/word_render.pdf) so that their format is exactly the template's. Page (i) is the internship
+certificate itself (report/assets/industry_certificate.pdf).
 Everything after them is typeset here: same page border, Times New Roman, the template's front-matter order and
 page labels. Diagrams are included as vector PDFs. Output: report/Tarun_R_1RV23CS271_Internship_Report.pdf
 """
@@ -200,7 +201,7 @@ def front_matter() -> str:
     return rf"""
 \includepdf[pages=1-2,pagecommand={{\thispagestyle{{empty}}}}]{{front.pdf}}
 \pagenumbering{{roman}}\setcounter{{page}}{{1}}
-\includepdf[pages=3,pagecommand={{\thispagestyle{{empty}}\frontentry{{Certificate from Industry/Organization}}}}]{{front.pdf}}
+\includepdf[pages=1,scale=0.9,pagecommand={{\thispagestyle{{plain}}\frontentry{{Certificate from Industry/Organization}}}}]{{../assets/industry_certificate.pdf}}
 \pageborder
 \chapter*{{\fontsize{{14}}{{17}}\selectfont ACKNOWLEDGEMENT}}\frontentry{{Acknowledgement}}
 {ack}

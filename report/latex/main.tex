@@ -67,14 +67,14 @@
 
 \includepdf[pages=1-2,pagecommand={\thispagestyle{empty}}]{front.pdf}
 \pagenumbering{roman}\setcounter{page}{1}
-\includepdf[pages=3,pagecommand={\thispagestyle{empty}\frontentry{Certificate from Industry/Organization}}]{front.pdf}
+\includepdf[pages=1,scale=0.9,pagecommand={\thispagestyle{plain}\frontentry{Certificate from Industry/Organization}}]{../assets/industry_certificate.pdf}
 \pageborder
 \chapter*{\fontsize{14}{17}\selectfont ACKNOWLEDGEMENT}\frontentry{Acknowledgement}
-I thank the RVCE–Boston Centre of Excellence in AI Research and Business Solutions for the opportunity to carry out this internship, and my internship mentors, Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, Department of Artificial Intelligence and Machine Learning, for their guidance on the problem and the data.
+I thank the BOSTON-RVCE Centre of Excellence in AI Research and Business Solutions and Boston Training Academy for the opportunity to carry out this internship. I am grateful to Dr. Somesh Nandi, Internship Co-ordinator, and Dr. Deepamala N, Program Co-ordinator (CS-AIML), and to my internship mentors, Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, Department of Artificial Intelligence and Machine Learning, for their guidance on the problem and the data.
 
 I am grateful to my guide, Prof. Mekhala Vinod Purohit, and to Dr. Azra Nasreen, Department of Computer Science and Engineering, for their evaluation and feedback at Review 1, which shaped the direction of the second phase.
 
-I thank the Head of the Department of Computer Science and Engineering and the Principal of RV College of Engineering for the facilities and support provided, and my teammates from the first phase for the shared groundwork on the dataset.
+I thank the Principal, Dr. K. N. Subramanya, Dr. Shanta Rangaswamy, Professor and Head of the Department of Computer Science and Engineering, and Dr. Ramakanth Kumar P, Dean of the CSE Cluster, for the facilities and support provided, and my teammates from the first phase for the shared groundwork on the dataset.
 
 Finally, I thank the Open University for publishing the Open University Learning Analytics Dataset, which made this work possible without using any real student's personal data.
 
@@ -98,45 +98,85 @@ The system was evaluated with simulated students and measured for time, memory a
 \renewcommand{\pagefmt}{\thepage}
 \FloatBarrier\chapter{Profile of the Organization}
 
-The internship was carried out at the RVCE–Boston Centre of Excellence in AI Research and Business Solutions, an industry–academia centre at RV College of Engineering (RVCE), Bengaluru, hosted by the Department of Artificial Intelligence and Machine Learning \verifymark{[VERIFY]}. RVCE's website lists the centre alongside a Boston–RVCE certification course in Data Science. The centre was set up in 2022 by RVCE and Boston Limited, a United Kingdom technology company founded in 1992 in London, through its Indian arm, Boston India Pvt. Ltd. \verifymark{[VERIFY]}. The public pages describing the centre were moved during a redesign of the RVCE website and could not be re-read in December 2026 [1], so the facts in this chapter are marked for confirmation with the centre's coordinator.
+The internship was carried out at the BOSTON-RVCE Centre of Excellence in AI Research and Business Solutions, an industry-partnered centre at RV College of Engineering (RVCE), Bengaluru. The centre runs under a memorandum of understanding between RVCE and Boston IT Solutions (India) Pvt. Ltd. (Boston India), the Indian company of the United Kingdom server and storage maker Boston Limited [1, 2]. It gives students industry mentorship and certified internships, and helps turn their project ideas into working prototypes and business solutions. This internship ran for twelve weeks, from 20 August to 21 November 2026, and was certified by Boston Training Academy (page (i)).
 
+
+RVCE was established in 1963 and is managed by the Rashtreeya Sikshana Samithi Trust (RSST). It is an autonomous institution affiliated to Visvesvaraya Technological University, Belagavi, and runs several centres of excellence jointly with industry [3]. Table 1.1 summarises the internship and its setting.
+
+
+\begin{table}[!htbp]\centering
+\caption[The internship at a glance]{Table 1.1: The internship at a glance}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.287\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.713\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Item} & \textbf{Details} \\
+\midrule
+Host centre & BOSTON-RVCE Centre of Excellence in AI Research and Business Solutions, RVCE, Bengaluru \\
+Industry partner & Boston IT Solutions (India) Pvt. Ltd., the Indian company of Boston Limited, UK (founded 1992) \\
+Certification & Boston Training Academy, Certificate of Internship \\
+Internship period & 20 August to 21 November 2026 (twelve weeks) \\
+Associated department & Artificial Intelligence and Machine Learning; interns from several departments \\
+Internship Co-ordinator & Dr. Somesh Nandi, Department of AI and ML \\
+Program Co-ordinator & Dr. Deepamala N, CS-AIML \\
+Faculty mentors & Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, Department of AI and ML \\
+Home department and course & Computer Science and Engineering; Summer Internship, CS376SI \\
+Guide and panel & Prof. Mekhala Vinod Purohit (guide) and Dr. Azra Nasreen, Department of CSE \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \FloatBarrier\section*{1.1\quad Organizational Structure}\addcontentsline{toc}{section}{\protect\numberline{1.1}Organizational Structure}
 
-The centre operates within RVCE's academic structure. It is anchored in the Department of Artificial Intelligence and Machine Learning, whose Head of Department is listed as the contact for the Boston–RVCE certification course \verifymark{[VERIFY: name and title]}. Faculty members of the department mentor interns and project teams; for this internship the mentors were Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy, Associate Professors in the department. On the industry side, Boston India provides training content, certification and hardware or platform expertise \verifymark{[VERIFY]}. Interns work in project teams under a faculty mentor and report progress at periodic reviews conducted by their home department.
+The RSST governs the college, and the Principal, Dr. K. N. Subramanya, leads its academic and administrative work with the deans and the heads of department. The centre is attached to the Department of Artificial Intelligence and Machine Learning and takes interns from other departments as well, including Computer Science and Engineering. Figure 1.1 shows where the centre sits and who was involved in this internship. The roles that shape an internship are:
 
+
+\begin{itemize}\item Internship Co-ordinator (Dr. Somesh Nandi): runs the internship programme and its reviews, and signs the certificate.
+\item Program Co-ordinator, CS-AIML (Dr. Deepamala N): owns the academic programme linked to the centre and co-signs the certificate.
+\item Faculty mentors (Dr. K. Viswavardhan Reddy and Dr. Narasimha Swamy for this project): guide the problem, the data and the approach from week to week.
+\item Boston India and Boston Training Academy: bring the industry perspective, training content and certification.
+\item The home department's guide and review panel: evaluate the work at Review 1 and Review 2 against a published rubric.
+\end{itemize}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-org.pdf}
+\caption[Where the centre sits, and the people involved in this internship]{Figure 1.1: Where the centre sits, and the people involved in this internship}
+\end{figure}
 
 \FloatBarrier\section*{1.2\quad Products}\addcontentsline{toc}{section}{\protect\numberline{1.2}Products}
 
-The centre is an academic unit rather than a product company, so its outputs are research prototypes, course material and student projects rather than commercial products \verifymark{[VERIFY]}. Boston Limited, the industry partner, designs and supplies high-performance computing, storage and AI server systems \verifymark{[VERIFY]}. The project built during this internship, an early-warning and check-in application for student support, is an example of the prototypes produced at the centre.
+Boston Limited, founded in 1992 in Hertford, United Kingdom, designs and builds high-performance servers, storage systems, workstations and clusters for computing-intensive and AI workloads, with Supermicro as a long-standing technology partner [1]. Its Indian company began operating in 2009 and opened a server assembly facility in Bengaluru in 2015 [2]. The centre's own products are of another kind: research prototypes, proof-of-concept systems for business problems and trained models built by students and faculty, for example analytics for customer churn and pricing. The early-warning and check-in application described in this report is one such prototype.
 
 
 \FloatBarrier\section*{1.3\quad Services}\addcontentsline{toc}{section}{\protect\numberline{1.3}Services}
 
-\begin{itemize}\item Industry-certified internships for engineering students, with modules such as predictive analytics (for example customer-churn prediction) and AI for logistics and operations (for example inventory forecasting) \verifymark{[VERIFY]}.
-\item The Boston–RVCE career-oriented certification course in Data Science \verifymark{[VERIFY]}.
-\item Training in AI and machine learning, guest lectures and workshops with industry speakers \verifymark{[VERIFY]}.
-\item Support for setting up AI laboratories and enabling student and faculty projects, as offered by Boston's training academy to its centres of excellence \verifymark{[VERIFY]}.
+\begin{itemize}\item Industry-certified internships: students work on industry-relevant AI problems under faculty mentors and receive a certificate from Boston Training Academy.
+\item Certification courses, such as the BOSTON-RVCE certification course in data science [3].
+\item Industry mentorship that helps student teams turn promising ideas into products and business services.
+\item Research support for AI projects, drawing on the partner's experience with computing infrastructure for AI workloads.
+\item Business-solution development that applies analytics and machine learning to problems brought by industry.
 \end{itemize}
+
+Boston India, in turn, offers its own customers solution design, system integration and support for server, storage and AI infrastructure.
+
 
 \FloatBarrier\section*{1.4\quad Business Partners}\addcontentsline{toc}{section}{\protect\numberline{1.4}Business Partners}
 
-The principal partner is Boston Limited (United Kingdom) and its subsidiary Boston India Pvt. Ltd. \verifymark{[VERIFY]}. Boston's training academy lists RVCE among its centres of excellence. RVCE also runs other industry centres of excellence on campus, but those are separate units and are not described here.
+The centre is itself a partnership: RVCE contributes faculty, students, space and the academic framework, and Boston India contributes industry practice, training and certification. In June 2023 Boston Limited was acquired by SourceCode, a computing-infrastructure company, with Boston's founders continuing in the combined business [4]. For this project the relevant partners were the providers of the open data and software it builds on: the Open University, which publishes OULAD [5], and the open-source communities behind scikit-learn, SHAP, FastAPI, React, Ollama and Whisper.
 
 
 \FloatBarrier\section*{1.5\quad Financials}\addcontentsline{toc}{section}{\protect\numberline{1.5}Financials}
 
-The centre's budget, funding split between RVCE and Boston, and any revenue from certification courses are not published. \verifymark{[VERIFY: obtain from the centre coordinator, or state that the figures are confidential.]} The internship itself carried no stipend or cost to the student \verifymark{[VERIFY]}.
+Boston is a privately held company and does not publish detailed accounts, and the centre does not publish a separate budget. The centre's financial model is set by its memorandum of understanding: RVCE provides infrastructure, faculty time and the academic framework, and the partner provides training content, mentorship and certification, which keeps the cost of industry exposure low for students. At project level the work needed no licences or paid cloud services: all software is open source, the dataset is public (CC BY 4.0), the many-run experiments used the free tier of Google Colab, and everything else ran on the author's laptop (Section 3.1.11).
 
 
 \FloatBarrier\section*{1.6\quad Manpower}\addcontentsline{toc}{section}{\protect\numberline{1.6}Manpower}
 
-The centre is staffed by faculty of the Department of Artificial Intelligence and Machine Learning, supported by Boston India's training staff, with student interns from several RVCE departments working in project teams. \verifymark{[VERIFY: number of faculty coordinators and interns in the 2026 summer batch.]} In the first phase of this internship the project was carried out by a team of four students (Team 44); the second phase, described in Chapter 3, was carried out by the author alone.
+The people in the centre's internship programme fall into four groups: RVCE faculty as co-ordinators and mentors (named in Section 1.1); trainers and engineers from Boston India and Boston Training Academy, who provide industry sessions and certification; review panels of faculty from the home departments, who evaluate each team at the reviews; and student interns from several departments. In the first phase of this internship the project was carried out by a team of four students (Team 44); the second phase, described in Chapter 3, was carried out by the author alone.
 
 
 \FloatBarrier\section*{1.7\quad Societal Concerns}\addcontentsline{toc}{section}{\protect\numberline{1.7}Societal Concerns}
 
-Projects at the centre are expected to address real problems with responsible AI. This project works in education and student wellbeing, where the main societal concerns are privacy, fairness and the risk of harm from automated judgements. The design responds to each: only a public, anonymised research dataset is used; the model's estimate is never shown to the student and never decides anything on its own; false-alarm gaps between groups are measured and published inside the application; wellbeing answers never change the risk score; and crisis language always hands over to a person and to the Government of India's Tele-MANAS helpline. The literature on learning-analytics ethics stresses consent, privacy and the risk of labelling students [2], and any real deployment in India must also follow the Digital Personal Data Protection Act, 2023 [3].
+Projects at the centre are expected to address real problems with responsible AI. This project works in education and student wellbeing, where the main societal concerns are privacy, fairness and the risk of harm from automated judgements. The design responds to each: only a public, anonymised research dataset is used; the model's estimate is never shown to the student and never decides anything on its own; false-alarm gaps between groups are measured and published inside the application; wellbeing answers never change the risk score; and crisis language always hands over to a person and to the Government of India's Tele-MANAS helpline. The literature on learning-analytics ethics stresses consent, privacy and the risk of labelling students [6], and any real deployment in India must also follow the Digital Personal Data Protection Act, 2023 [7].
 
 
 \FloatBarrier\section*{1.8\quad Professional Practices}\addcontentsline{toc}{section}{\protect\numberline{1.8}Professional Practices}
@@ -150,29 +190,39 @@ Projects at the centre are expected to address real problems with responsible AI
 
 \FloatBarrier\chapter{Activities of the Department}
 
-The Department of Artificial Intelligence and Machine Learning at RVCE, which hosts the centre, offers undergraduate engineering programmes in AI and ML and carries out applied research and industry collaboration \verifymark{[VERIFY]}. The activities relevant to this internship are summarised below.
+The BOSTON-RVCE centre combines training, applied research and solution development, working with the Department of Artificial Intelligence and Machine Learning that hosts it. This chapter describes those activities, how the internship programme is run, and the industry setting of this project.
 
 
 \FloatBarrier\subsection*{Research and Projects}
 
-The centre's stated focus is applied AI and ML research, industry-oriented training and business solutions, with interest areas including predictive analytics, data science, deep learning and explainable AI \verifymark{[VERIFY]}. Student projects are mentored by department faculty and reviewed periodically. Educational data mining, the area of this project, combines predictive analytics with explainable AI and responsible use of personal data.
+Student and faculty projects at the centre build prototypes and studies in applied AI: predictive analytics, computer vision, trustworthy and explainable AI, and analytics for business problems such as customer churn and pricing. Each project is mentored by department faculty and reviewed at fixed milestones. Educational data mining, the area of this project, combines predictive analytics with explainable AI and the responsible use of personal data.
 
 
 \FloatBarrier\subsection*{Training and Certification}
 
-With Boston India, the department runs a career-oriented certification course in Data Science and industry-certified internship modules \verifymark{[VERIFY]}. Guest lectures by industry speakers on AI in industry have been organised for students \verifymark{[VERIFY]}.
+With Boston Training Academy the centre certifies its internships, and with Boston India it runs a career-oriented certification course in data science with hands-on business-analysis modules [3]. Industry sessions by the partner's trainers and engineers bring in current practice on AI infrastructure.
 
 
 \FloatBarrier\subsection*{Internship Process}
 
-Interns are assigned a problem and a faculty mentor, work in teams for twelve weeks (7 September to 6 December 2026 for this batch), and present their work at two reviews before a panel from their home department: Review 1 on 16 October 2026 and Review 2 on 10 December 2026. The second review assesses resource management, environmental and sustainability considerations, presentation and the written report.
+This internship ran for twelve weeks, from 20 August to 21 November 2026 (Figure 2.1). It moved through phases: orientation and study of the problem domain, a literature survey, a problem definition, data work and a first prototype presented at Review 1 on 16 October 2026, and, in the second half, an audit and a corrected design. The corrected system was completed in the two weeks before Review 2 on 10 December 2026, at which a panel from the home department assesses resource management, environmental and sustainability considerations, the presentation and the written report.
+
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=15.5cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/diagrams/fig-internship-timeline.pdf}
+\caption[The internship and the two reviews]{Figure 2.1: The internship and the two reviews}
+\end{figure}
+
+\FloatBarrier\subsection*{Industry Setting of the Project}
+
+Universities and online-learning providers increasingly use learning analytics to find students who may fail or drop out. Commercial and institutional early-warning tools usually show staff a risk score; fewer explain it, and fewer still help a mentor start a supportive conversation (Section 3.1.2). The project's place in this setting is a small, explainable, locally run system that a college could pilot without sending student data to an outside service.
 
 
 \FloatBarrier\chapter{Tasks Performed}
 
 \FloatBarrier\section*{3.1\quad Summary of the tasks performed during the internship}\addcontentsline{toc}{section}{\protect\numberline{3.1}Summary of the tasks performed during the internship}
 
-The internship ran in two phases. The first phase built the research foundation on OULAD and was presented at Review 1. In the second phase the work was audited, the parts that did not hold up were archived, and a complete, tested system was built around the corrected findings. Table 3.1 lists the tasks by week.
+The internship ran from 20 August to 21 November 2026 in two phases. The first phase built the research foundation on OULAD and was presented at Review 1. In the second phase the work was audited, the parts that did not hold up were set aside, and a corrected design was drawn up; the complete, tested system was then built in the two weeks before Review 2. Table 3.1 lists the tasks by week.
 
 
 \begin{table}[!htbp]\centering
@@ -182,12 +232,14 @@ The internship ran in two phases. The first phase built the research foundation 
 \toprule
 \textbf{Week} & \textbf{Tasks} \\
 \midrule
-1–2 (7–20 Sep) & Problem study; literature on learning analytics and dropout prediction; obtained and audited the seven OULAD tables \verifymark{[VERIFY dates]}. \\
-3–4 (21 Sep–4 Oct) & Point-in-time feature pipeline for day 28, 56 and 84; leakage tests; feature ladders A–D \verifymark{[VERIFY dates]}. \\
-5–6 (5–18 Oct) & 144-run experiment matrix on Google Colab (grouped cross-validation, persistent cohort, 2013$\rightarrow$2014 holdout); Review 1 on 16 October. \\
-7–10 (19 Oct–15 Nov) & Consolidated results; identified problems in the first-phase prototype (non-OULAD numbers, fold-0 fairness) \verifymark{[VERIFY dates]}. \\
-11 (16–29 Nov) & Planning the corrected design for Review 2; archived the old prototype \verifymark{[VERIFY dates]}. \\
-12 (30 Nov–6 Dec) & Rebuilt the system: pooled fairness re-audit, no-demographics models, served artefacts with model cards, SHAP and what-if, check-in engine with safety and grounding, speech-to-text, FastAPI and React application, simulated-student evaluation, resource measurement. \\
+1–2 (20 Aug–2 Sep) & Orientation at the centre; study of student-success analytics and the problem; literature on learning analytics and dropout prediction. \\
+3–4 (3–16 Sep) & Obtained and audited the seven OULAD tables; defined the fail-or-withdraw target and the checkpoints at days 28, 56 and 84. \\
+5–6 (17–30 Sep) & Point-in-time feature pipeline for the three checkpoints; leakage tests; feature sets A–D. \\
+7–8 (1–14 Oct) & 144-run experiment matrix on Google Colab (grouped cross-validation, persistent cohort, 2013$\rightarrow$2014 holdout); first application prototype with the team; Review 1 preparation. \\
+9 (15–21 Oct) & Review 1 on 16 October; feedback from the panel. \\
+10–11 (22 Oct–4 Nov) & Consolidated the results; audited the first prototype (non-OULAD numbers, fairness from one fold only, engines not connected). \\
+12 (5–21 Nov) & Corrected design for Review 2: honest definitions of the title's terms, the four-step flow, and the evaluation and measurement plan. The internship period ended on 21 November. \\
+Before Review 2 (22 Nov–7 Dec) & Built the corrected system: pooled fairness re-audit, no-demographics models, served models with model cards, SHAP and what-if, check-in engine with safety and grounding, speech-to-text, FastAPI and React application, simulated-student evaluation, resource measurement, report and slides. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -205,6 +257,27 @@ An audit at the start of the second phase found that the first prototype trained
 \item Wellbeing data: what the student chooses to say in the check-in. It is self-reported, never scored, never fed into the risk model, and shared with the mentor only if the student agrees (except a safety stop).
 \end{itemize}
 
+Table 3.2 lists what changed after Review 1 and why.
+
+
+\begin{table}[!htbp]\centering
+\caption[Changes since Review 1]{Table 3.2: Changes since Review 1}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.287\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.312\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.400\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Review 1 plan} & \textbf{Review 2} & \textbf{Why} \\
+\midrule
+Teacher enters marks for a demo student & Real held-out 2014 students; the what-if tool changes scores & The model needs its full set of activity features, and every estimate can be checked against what happened \\
+Qwen3-4B interviewer, Qwen3-8B as a quality baseline & qwen2.5 1.5B by default; qwen3 4B evaluated as an option & On the 8 GB laptop the 4B model takes about twice as long per answer, and an 8B model does not fit alongside the application \\
+LangGraph workflow & A small state machine in plain Python & Fewer dependencies and lower memory; turn limits and safety stops are covered by tests \\
+LoRA or QLoRA fine-tuning on synthetic interviews & Fixed templates and prompting; LoRA left as future work & Fine-tuning on synthetic conversations would be circular; it needs real, consented transcripts \\
+Fairness gaps from one cross-validation fold & Pooled audit over all folds, with bootstrap intervals & Single-fold gaps were not reliable; the served models' largest gap is by gender \\
+Prototype app trained on a different dataset at start-up & Saved OULAD models with model cards, loaded at start-up & The demonstration now uses the research it reports \\
+Team of four & Second phase carried out by the author alone & The first phase was the team's shared groundwork \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[!htbp]\centering
 \includegraphics[width=15.0cm,height=0.62\textheight,keepaspectratio]{C:/Users/tarun/Downloads/files/artifacts/review2/figures/fig_system_flow.png}
 \caption[System flow – flag early, explain why, talk to understand, plan with a human]{Figure 3.1: System flow – flag early, explain why, talk to understand, plan with a human}
@@ -212,37 +285,37 @@ An audit at the start of the second phase found that the first prototype trained
 
 \FloatBarrier\subsection*{3.1.2\quad Literature Survey and Research Gap}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.2}Literature Survey and Research Gap}
 
-The project draws on three lines of research that have mostly grown apart: early-warning prediction in learning analytics, explainable and fair machine learning, and conversational agents for student support. A fourth, newer line studies the safety, grounding and evaluation of systems built on large language models (LLMs). This section reviews each and then states the gap the project addresses (Figure 3.2, Table 3.2).
+The project draws on three lines of research that have mostly grown apart: early-warning prediction in learning analytics, explainable and fair machine learning, and conversational agents for student support. A fourth, newer line studies the safety, grounding and evaluation of systems built on large language models (LLMs). This section reviews each and then states the gap the project addresses (Figure 3.2, Table 3.3).
 
 
 \minorhead{Early-warning prediction}
 
-Purdue's Course Signals combined grades, past academic history, demographics and learning-management-system activity into a red, amber or green signal that prompted faculty outreach [4]; later critics noted that a flag can itself push a student towards withdrawing. The Open University's OU Analyse gives teachers weekly predictions; across more than 14,000 students, teachers who used it more saw better student outcomes [5], and a randomised trial of motivational outreach to students with a low predicted chance of completing found better retention than in the control group [6]. Teachers' engagement was held back partly by not understanding the predictive data [7]. The same group showed that a course's first run can be predicted from the current cohort alone [8] and published OULAD, the dataset used here [9]; a systematic review collects many such models for preventing dropout in higher education [10]. Two lessons carry over: a flag must lead to a concrete, humane action, and the person acting on it must understand why it was raised.
+Purdue's Course Signals combined grades, past academic history, demographics and learning-management-system activity into a red, amber or green signal that prompted faculty outreach [8]; later critics noted that a flag can itself push a student towards withdrawing. The Open University's OU Analyse gives teachers weekly predictions; across more than 14,000 students, teachers who used it more saw better student outcomes [9], and a randomised trial of motivational outreach to students with a low predicted chance of completing found better retention than in the control group [10]. Teachers' engagement was held back partly by not understanding the predictive data [11]. The same group showed that a course's first run can be predicted from the current cohort alone [12] and published OULAD, the dataset used here [5]; a systematic review collects many such models for preventing dropout in higher education [13]. Two lessons carry over: a flag must lead to a concrete, humane action, and the person acting on it must understand why it was raised.
 
 
 \minorhead{Explanations, recourse and calibration}
 
-SHAP attributes a prediction to its inputs with Shapley values [11] and is the most common way to explain student-risk models. Explanations are not neutral: on the same models and students, five popular explainers disagreed about which features mattered, and the choice of explainer changed the interpretation more than the course did [12]; the stability of explanations across retrained models is a further concern [13]. Counterfactual explanations describe the smallest change that would alter an outcome [14], which is the question a mentor actually asks. For an estimate to be read as a chance it must be calibrated; modern models are often over-confident [15] and isotonic regression is a standard remedy [16]. With a 40\% base rate, precision–recall curves describe performance better than ROC curves [17], and tree ensembles remain strong on tabular data [18].
+SHAP attributes a prediction to its inputs with Shapley values [14] and is the most common way to explain student-risk models. Explanations are not neutral: on the same models and students, five popular explainers disagreed about which features mattered, and the choice of explainer changed the interpretation more than the course did [15]; the stability of explanations across retrained models is a further concern [16]. Counterfactual explanations describe the smallest change that would alter an outcome [17], which is the question a mentor actually asks. For an estimate to be read as a chance it must be calibrated; modern models are often over-confident [18] and isotonic regression is a standard remedy [19]. With a 40\% base rate, precision–recall curves describe performance better than ROC curves [20], and tree ensembles remain strong on tabular data [21].
 
 
 \minorhead{Fairness in student-risk models}
 
-Gardner, Brooks and Baker introduced slicing analysis and the ABROCA measure for accuracy differences between groups of students [19], and Baker and Hawn reviewed how algorithmic bias arises in education and where it has been documented [20]. On whether to drop protected attributes, a study of 93,457 students found that including them neither changed overall performance nor more than marginally improved fairness [21], and a study at an Australian university reached a similar conclusion [22]. This project's result agrees: removing five protected attributes did not remove the false-alarm gaps (Section 3.1.6), so the gaps are measured and published instead of being assumed away.
+Gardner, Brooks and Baker introduced slicing analysis and the ABROCA measure for accuracy differences between groups of students [22], and Baker and Hawn reviewed how algorithmic bias arises in education and where it has been documented [23]. On whether to drop protected attributes, a study of 93,457 students found that including them neither changed overall performance nor more than marginally improved fairness [24], and a study at an Australian university reached a similar conclusion [25]. This project's result agrees: removing five protected attributes did not remove the false-alarm gaps (Section 3.1.6), so the gaps are measured and published instead of being assumed away.
 
 
 \minorhead{Conversational agents for student support}
 
-Text-message assistants can change student behaviour at scale: Georgia State University's Pounce reduced 'summer melt' among admitted students by 21\% in a field experiment [23]. In a two-week trial with 70 young adults, participants using the Woebot chatbot reported a significant fall in depression symptoms while an information-only group did not [24], and Wysa reported larger mood improvements among its more engaged users [25]. For gathering information, a chatbot that asked open-ended questions drew more engaged and more informative answers than a web survey [26], and LLM-powered chatbots filled 79\% of the information slots they were asked to collect without any example dialogues [27]. None of these agents is connected to a risk model: each asks everyone the same questions.
+Text-message assistants can change student behaviour at scale: Georgia State University's Pounce reduced 'summer melt' among admitted students by 21\% in a field experiment [26]. In a two-week trial with 70 young adults, participants using the Woebot chatbot reported a significant fall in depression symptoms while an information-only group did not [27], and Wysa reported larger mood improvements among its more engaged users [28]. For gathering information, a chatbot that asked open-ended questions drew more engaged and more informative answers than a web survey [29], and LLM-powered chatbots filled 79\% of the information slots they were asked to collect without any example dialogues [30]. None of these agents is connected to a risk model: each asks everyone the same questions.
 
 
 \minorhead{Safety, grounding and evaluation of LLM systems}
 
-LLM chatbots answer very-high-risk and very-low-risk suicide-related questions in line with clinicians but do not reliably distinguish the levels in between [28]; the check-in therefore runs deterministic rules first and treats the model's screen as a second check. LLMs also make statements their sources do not support: on one benchmark dataset even the best systems lacked complete citation support half the time [29]. The check-in never lets the model write free claims about a student; every quote is checked against the transcript in code. Finally, evaluating with LLM-simulated users is common but uncertain: students simulated by prompting alone are often unrealistic [30], so the simulated-student results in Section 3.1.10 are read as a test of the mechanics, not as evidence about real students.
+LLM chatbots answer very-high-risk and very-low-risk suicide-related questions in line with clinicians but do not reliably distinguish the levels in between [31]; the check-in therefore runs deterministic rules first and treats the model's screen as a second check. LLMs also make statements their sources do not support: on one benchmark dataset even the best systems lacked complete citation support half the time [32]. The check-in never lets the model write free claims about a student; every quote is checked against the transcript in code. Finally, evaluating with LLM-simulated users is common but uncertain: students simulated by prompting alone are often unrealistic [33], so the simulated-student results in Section 3.1.10 are read as a test of the mechanics, not as evidence about real students.
 
 
 \minorhead{Small models and sustainability}
 
-Task-specific models use orders of magnitude less energy per prediction than general-purpose generative models [31]. The design follows from this: small tabular models do the scoring, a 1.5-billion-parameter model [32] runs locally only for the conversation, speech is transcribed locally [33], and energy is estimated with CodeCarbon [34].
+Task-specific models use orders of magnitude less energy per prediction than general-purpose generative models [34]. The design follows from this: small tabular models do the scoring, a 1.5-billion-parameter model [35] runs locally only for the conversation, speech is transcribed locally [36], and energy is estimated with CodeCarbon [37].
 
 
 \begin{figure}[!htbp]\centering
@@ -265,23 +338,23 @@ The search was limited to the sources listed, so this is a claim about the revie
 
 
 \begin{table}[!htbp]\centering
-\caption[Related work and how this project responds]{Table 3.2: Related work and how this project responds}
+\caption[Related work and how this project responds]{Table 3.3: Related work and how this project responds}
 \small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.156\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.319\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.325\linewidth-2\tabcolsep\relax}}
 \toprule
 \textbf{Work} & \textbf{Stream} & \textbf{What it showed} & \textbf{This project} \\
 \midrule
-Course Signals [4] & Prediction & Traffic-light flags from grades, history and LMS activity prompted outreach & A flag only starts a conversation; the student never sees a tier \\
-Open University predictive analytics [5, 6] & Prediction & Teachers used weekly predictions; outreach improved retention in a trial & Acts on predictions too, and adds reasons and the student's own account \\
-Swamy et al. [12] & Explanation & Explainers disagree on the same model and students & One explainer, used consistently and written as plain facts with real values \\
-Wachter et al. [14] & Recourse & Smallest change that alters an outcome & What-if limited to inputs a student controls, labelled a scenario \\
-Yu, Lee and Kizilcec [21] & Fairness & Dropping protected attributes barely changes fairness & Confirmed: experiment E still has gaps, published in the app \\
-Gardner et al. [19] & Fairness & Slicing analysis and ABROCA & Pooled per-group false-alarm and recall gaps with bootstrap intervals \\
-Xiao et al.; Wei et al. [26, 27] & Conversation & Chatbots draw richer self-reports; LLMs fill most slots & Conversation seeded by the model's reasons; fixed templates for questions \\
-Woebot [24] & Conversation & A CBT chatbot reduced depression symptoms in a small trial & No therapy or diagnosis: the check-in listens and hands over to a person \\
-McBain et al. [28] & Safety & LLMs are inconsistent at intermediate suicide risk & Fixed rules first, LLM screen second; stops on 'clear' \\
-Gao et al. [29] & Grounding & Best LLMs lack full citation support half the time & Every quote verified verbatim in code \\
-Scarlatos et al. [30] & Evaluation & Prompted simulated students are often unrealistic & Simulated results treated as mechanics tests; a real pilot is future work \\
+Course Signals [8] & Prediction & Traffic-light flags from grades, history and LMS activity prompted outreach & A flag only starts a conversation; the student never sees a tier \\
+Open University predictive analytics [9, 10] & Prediction & Teachers used weekly predictions; outreach improved retention in a trial & Acts on predictions too, and adds reasons and the student's own account \\
+Swamy et al. [15] & Explanation & Explainers disagree on the same model and students & One explainer, used consistently and written as plain facts with real values \\
+Wachter et al. [17] & Recourse & Smallest change that alters an outcome & What-if limited to inputs a student controls, labelled a scenario \\
+Yu, Lee and Kizilcec [24] & Fairness & Dropping protected attributes barely changes fairness & Confirmed: experiment E still has gaps, published in the app \\
+Gardner et al. [22] & Fairness & Slicing analysis and ABROCA & Pooled per-group false-alarm and recall gaps with bootstrap intervals \\
+Xiao et al.; Wei et al. [29, 30] & Conversation & Chatbots draw richer self-reports; LLMs fill most slots & Conversation seeded by the model's reasons; fixed templates for questions \\
+Woebot [27] & Conversation & A CBT chatbot reduced depression symptoms in a small trial & No therapy or diagnosis: the check-in listens and hands over to a person \\
+McBain et al. [31] & Safety & LLMs are inconsistent at intermediate suicide risk & Fixed rules first, LLM screen second; stops on 'clear' \\
+Gao et al. [32] & Grounding & Best LLMs lack full citation support half the time & Every quote verified verbatim in code \\
+Scarlatos et al. [33] & Evaluation & Prompted simulated students are often unrealistic & Simulated results treated as mechanics tests; a real pilot is future work \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -364,7 +437,7 @@ Four model families were compared on the four ladders at three checkpoints under
 \end{figure}
 
 \begin{table}[!htbp]\centering
-\caption[Mean PR-AUC over the four model families (Phase A, grouped cross-validation)]{Table 3.3: Mean PR-AUC over the four model families (Phase A, grouped cross-validation)}
+\caption[Mean PR-AUC over the four model families (Phase A, grouped cross-validation)]{Table 3.4: Mean PR-AUC over the four model families (Phase A, grouped cross-validation)}
 \small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.200\linewidth-2\tabcolsep\relax}}
 \toprule
@@ -391,7 +464,7 @@ A new experiment, E, removes the five protected attributes (gender, region, depr
 
 
 \begin{table}[!htbp]\centering
-\caption[Served models on 2014 students (never seen in training)]{Table 3.4: Served models on 2014 students (never seen in training)}
+\caption[Served models on 2014 students (never seen in training)]{Table 3.5: Served models on 2014 students (never seen in training)}
 \small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.141\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.218\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.115\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.135\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.122\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.154\linewidth-2\tabcolsep\relax}}
 \toprule
@@ -431,7 +504,7 @@ The check-in is a small, tested state machine rather than an agent framework. It
 
 
 \begin{itemize}\item The LLM only reads an answer (a one-line summary, a supporting quote, a difficulty level and whether a follow-up would help) and words that follow-up. Opening, questions, acknowledgements and closing are fixed templates, and the engine falls back to templates if the model fails.
-\item Safety: deterministic phrase rules run on every answer and cannot be turned off; an LLM screen adds a second check. Either stops the check-in, shows the Tele-MANAS helpline (14416) [35] and alerts the mentor.
+\item Safety: deterministic phrase rules run on every answer and cannot be turned off; an LLM screen adds a second check. Either stops the check-in, shows the Tele-MANAS helpline (14416) [38] and alerts the mentor.
 \item Grounding: every quote in the mentor's report is checked word for word against the transcript; anything that does not match is dropped. Free-form AI summaries are switched off because a live test produced a sentence the student never said.
 \item Voice answers are transcribed (local faster-whisper by default; Sarvam or Groq optional) and only the text is used. Nothing is inferred from the voice itself.
 \end{itemize}
@@ -467,7 +540,7 @@ Real students' check-ins cannot be used for development, so 14 synthetic student
 
 
 \begin{table}[!htbp]\centering
-\caption[Simulated-student results]{Table 3.5: Simulated-student results}
+\caption[Simulated-student results]{Table 3.6: Simulated-student results}
 \small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.169\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.123\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.123\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.117\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.104\linewidth-2\tabcolsep\relax}}
 \toprule
@@ -513,7 +586,7 @@ All measurements were taken on the development laptop: 12th Gen Intel(R) Core(TM
 
 
 \begin{table}[!htbp]\centering
-\caption[Time, memory and estimated energy per task]{Table 3.6: Time, memory and estimated energy per task}
+\caption[Time, memory and estimated energy per task]{Table 3.7: Time, memory and estimated energy per task}
 \small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.482\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.145\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.193\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.181\linewidth-2\tabcolsep\relax}}
 \toprule
@@ -570,12 +643,37 @@ The durations of the 144 Colab runs were not logged at the time. From the local 
 
 \FloatBarrier\subsection*{3.1.12\quad Environmental and Sustainability Considerations}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.12}Environmental and Sustainability Considerations}
 
+\minorhead{In the organization}
+
+On campus, RVCE harvests rainwater. Borewells were once its only source of water, and in March 2010 it completed a rooftop rainwater-harvesting project with Biome Environmental Solutions that collected an estimated 17 lakh litres in its first eight to nine months [39]. A second phase, funded by KPMG, uses the roofs of the classroom complex and the chemical engineering block, and the college documents rainwater harvesting in its NAAC accreditation records [40]. The industry partner works where most of AI's energy is spent, in servers and data centres, and builds liquid-cooled and immersion-cooled systems: for Bytesnet, an ecology-focused data-centre operator, Boston supplied immersion-cooled servers whose residual heat is reused [41]; it offers waterless two-phase direct-on-chip cooling [42]; and in 2024 it partnered with Castrol and Submer on liquid cooling for AI data centres [43]. This context shaped the project's main principle: the most sustainable computation is the one that is never needed.
+
+
+\minorhead{In this project}
+
 \begin{itemize}\item Small models by design: the served academic models train in seconds on a laptop CPU, and the interviewer is a 1.5-billion-parameter model run locally, instead of a large hosted model for every answer.
 \item No GPU and no always-on cloud server: the whole system, including speech-to-text, runs on an 8 GB laptop. A planned GPU run on cloud infrastructure was dropped once it proved unnecessary.
 \item Chunked processing keeps memory low, and the expensive steps (feature building, training) run once per checkpoint, not per request; per-student scoring and explanations take milliseconds.
 \item Energy is estimated with CodeCarbon and labelled as an estimate; on Windows it is derived from processor power ratings, not measured with a meter.
-\item Social sustainability: the system supports, never replaces, human mentors; it is honest about its fairness gaps and limits, and uses only public, anonymised data for development.
 \end{itemize}
+
+\minorhead{Social sustainability}
+
+The system supports human mentors rather than replacing them, states its fairness gaps and limits openly, and was developed only on public, anonymised data. Table 3.8 relates it to the United Nations Sustainable Development Goals [44].
+
+
+\begin{table}[!htbp]\centering
+\caption[How the project relates to the UN Sustainable Development Goals]{Table 3.8: How the project relates to the UN Sustainable Development Goals}
+\small\setstretch{1.08}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.350\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.650\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Goal} & \textbf{How the project contributes} \\
+\midrule
+SDG 4: Quality Education & Early, supportive contact with students who may fail or withdraw, before marks fall \\
+SDG 3: Good Health and Well-being (target 3.4, mental health) & A private check-in that listens without diagnosing, and hands any crisis to a person and the Tele-MANAS helpline \\
+SDG 10: Reduced Inequalities & No demographic inputs; false-alarm and recall gaps between groups are measured, published in the application and never hidden \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \FloatBarrier\subsection*{3.1.13\quad Limitations and Future Work}\addcontentsline{toc}{subsection}{\protect\numberline{3.1.13}Limitations and Future Work}
 
@@ -587,9 +685,6 @@ The durations of the 144 Colab runs were not logged at the time. From the local 
 \end{itemize}
 
 \FloatBarrier\chapter{Reflections}
-
-{\small\itshape \verifymark{[VERIFY: Chapter 4 is a draft. Rewrite it in your own words before submission.]}}
-
 
 \FloatBarrier\section*{4.1\quad Technical Knowledge acquired}\addcontentsline{toc}{section}{\protect\numberline{4.1}Technical Knowledge acquired}
 
@@ -614,7 +709,11 @@ The durations of the 144 Colab runs were not logged at the time. From the local 
 
 \FloatBarrier\chapter*{References}\addcontentsline{toc}{chapter}{References and Annexures}
 
-{\setstretch{1.15}\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=4pt]\item RV College of Engineering, “RVCE–Boston Centre of Excellence in AI Research and Business Solutions” and “Boston–RVCE Certification Course on Data Science,” rvce.edu.in (pages no longer available after the site redesign; seen in search results, December 2026) \verifymark{[VERIFY]}.
+{\setstretch{1.15}\begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=4pt]\item Boston Limited, company profile: founded 1992, Hertford, United Kingdom; operations in India from 2009. Citrix Ready partner listing, citrixready.citrix.com/boston-ltd.html. Accessed December 2026.
+\item Boston IT Solutions (India) Pvt. Ltd., “Boston IT Solutions inaugurate their new server assembly facility in Bangalore,” bostonindia.in, 23 July 2015.
+\item RV College of Engineering, Bengaluru, official website, rvce.edu.in (institution profile, centres of excellence and the BOSTON-RVCE certification course in data science). Accessed December 2026.
+\item IoT Now, “SourceCode expands global AI presence with acquisition of Boston Limited,” 28 June 2023. iot-now.com
+\item J. Kuzilek, M. Hlosta and Z. Zdrahal, “Open University Learning Analytics dataset,” Scientific Data, vol. 4, 170171, 2017. doi:10.1038/sdata.2017.171
 \item S. Slade and P. Prinsloo, “Learning analytics: ethical issues and dilemmas,” American Behavioral Scientist, vol. 57, no. 10, pp. 1510–1529, 2013. doi:10.1177/0002764213479366
 \item Government of India, “The Digital Personal Data Protection Act, 2023” (Act No. 22 of 2023), indiacode.nic.in; DPDP Rules notified 13 November 2025.
 \item K. E. Arnold and M. D. Pistilli, “Course Signals at Purdue: using learning analytics to increase student success,” in Proc. 2nd Int. Conf. Learning Analytics and Knowledge (LAK '12), Vancouver, 2012, pp. 267–270. doi:10.1145/2330601.2330666
@@ -622,8 +721,7 @@ The durations of the 144 Colab runs were not logged at the time. From the local 
 \item C. Herodotou, G. Naydenova, A. Boroowa, A. Gilmour and B. Rienties, “How can predictive learning analytics and motivational interventions increase student retention and enhance administrative support in distance education?” Journal of Learning Analytics, vol. 7, no. 2, pp. 72–83, 2020. doi:10.18608/jla.2020.72.4
 \item C. Herodotou, C. Maguire, N. McDowell, M. Hlosta and A. Boroowa, “The engagement of university teachers with predictive learning analytics,” Computers \& Education, vol. 173, 104285, 2021. doi:10.1016/j.compedu.2021.104285
 \item M. Hlosta, Z. Zdrahal and J. Zendulka, “Ouroboros: early identification of at-risk students without models based on legacy data,” in Proc. 7th Int. Conf. Learning Analytics and Knowledge (LAK '17), Vancouver, 2017, pp. 6–15. doi:10.1145/3027385.3027449
-\item J. Kuzilek, M. Hlosta and Z. Zdrahal, “Open University Learning Analytics dataset,” Scientific Data, vol. 4, 170171, 2017. doi:10.1038/sdata.2017.171
-\item C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, “How does learning analytics contribute to prevent students' dropout in higher education: a systematic literature review,” Big Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064 \verifymark{[VERIFY author list]}
+\item C. F. de Oliveira, S. R. Sobral, M. J. Ferreira and F. Moreira, “How does learning analytics contribute to prevent students' dropout in higher education: a systematic literature review,” Big Data and Cognitive Computing, vol. 5, no. 4, 64, 2021. doi:10.3390/bdcc5040064
 \item S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in Advances in Neural Information Processing Systems 30, 2017.
 \item V. Swamy, B. Radmehr, N. Krco, M. Marras and T. Käser, “Evaluating the explainers: black-box explainable machine learning for student success prediction in MOOCs,” in Proc. 15th Int. Conf. Educational Data Mining (EDM 2022), Durham, 2022.
 \item E. Tiukhova et al., “Explainable learning analytics: assessing the stability of student success prediction models,” Decision Support Systems, 2024. doi:10.1016/j.dss.2024.114229
@@ -649,6 +747,12 @@ The durations of the 144 Colab runs were not logged at the time. From the local 
 \item A. Radford et al., “Robust speech recognition via large-scale weak supervision (Whisper),” in Proc. ICML, 2023.
 \item B. Courty et al., “CodeCarbon: estimate and track carbon emissions from machine learning computing,” software, version 3.3.3. https://github.com/mlco2/codecarbon
 \item Ministry of Health and Family Welfare, Government of India, “Tele-MANAS: National Tele Mental Health Programme,” helpline 14416 / 1-800-891-4416. Accessed 2 December 2026.
+\item Clean India Journal, “Water conservation through rainwater harvesting” (RV College of Engineering project with Biome Environmental Solutions, completed March 2010). cleanindiajournal.com. Accessed December 2026.
+\item RV College of Engineering, NAAC Criterion 7.1.4: rainwater harvesting (geo-tagged photographs), naac.rvce.edu.in, 2024.
+\item Boston Limited, “Boston helps leading ecology-focused data centre firm use residual heat from immersion cooled servers,” press release, April 2022. boston.co.uk
+\item Business Wire, “Boston joins the ZutaCore Certified System Integration Partner Program to expand availability of intelligently applied direct-on-chip waterless two-phase liquid cooling,” 20 October 2021.
+\item SourceCode, “Boston Ltd., Castrol, and Submer team up to deliver advanced liquid cooling to reduce costs for AI factories,” November 2024. sourcecode.com
+\item United Nations General Assembly, “Transforming our world: the 2030 Agenda for Sustainable Development,” A/RES/70/1, 2015.
 \end{enumerate}}
 
 \FloatBarrier\section*{Annexures}

@@ -8,6 +8,8 @@ import {SM, StateMachine} from "./diagrams/StateMachine";
 import {TL, Timeline} from "./diagrams/Timeline";
 import {PIPE, Pipeline} from "./diagrams/Pipeline";
 import {VENN, LitVenn} from "./diagrams/LitVenn";
+import {ORG, Org} from "./diagrams/Org";
+import {ITL, InternshipTimeline} from "./diagrams/InternshipTimeline";
 
 // Every diagram as a one-frame, fully drawn still on white, for the report and the slides.
 export const STILLS: {id: string; size: {w: number; h: number}; El: React.FC<{bg?: string}>}[] = [
@@ -20,6 +22,8 @@ export const STILLS: {id: string; size: {w: number; h: number}; El: React.FC<{bg
   {id: "fig-timeline", size: TL, El: Timeline},
   {id: "fig-pipeline", size: PIPE, El: Pipeline},
   {id: "fig-lit-venn", size: VENN, El: LitVenn},
+  {id: "fig-org", size: ORG, El: Org},
+  {id: "fig-internship-timeline", size: ITL, El: InternshipTimeline},
 ];
 
 export const StillCompositions: React.FC = () => (

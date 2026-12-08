@@ -232,6 +232,11 @@ def fill_front_matter(document) -> None:
     replace_everywhere(document, "“Title of the Internship”", f"“{C.TITLE}”")
     replace_everywhere(document, "Student Name,", f"{C.STUDENT},")
     replace_everywhere(document, "USN: 1RV………", f"USN: {C.USN}")
+    # the two red "NAME" fields under the evaluation committee: Head of Department, then Dean (template order)
+    names = iter([C.HOD, C.DEAN])
+    for t in document.element.body.iter(qn("w:t")):
+        if (t.text or "").strip() == "NAME":
+            t.text = next(names, t.text)
     # acknowledgement signature line
     replace_everywhere(document, "Student  Name", C.STUDENT, color="000000")
     for p in document.element.body.iter(qn("w:p")):
@@ -561,6 +566,32 @@ def rebuild_front_pages(document) -> None:
         anchor = el
 
 
+CERT = HERE / "assets" / "industry_certificate.png"
+
+
+def fill_industry_certificate(document) -> None:
+    """Put the internship certificate on page (i), in place of the template's letterhead placeholder."""
+    if not CERT.exists():
+        return
+    paras = document.paragraphs
+    start = next(i for i, p in enumerate(paras) if "LETTERHEAD" in p.text)
+    label = next(i for i in range(start, len(paras)) if paras[i].text.strip() == "(i)")
+    first, lab = paras[start], paras[label]
+    for p in paras[start + 1:label]:
+        p._p.getparent().remove(p._p)
+    for r in list(first.runs):
+        r._r.getparent().remove(r._r)
+    first.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    first.paragraph_format.space_before = first.paragraph_format.space_after = Pt(0)
+    first.add_run().add_picture(str(CERT), width=Cm(15.0))
+    # The template's own "(i)" paragraph does not print inside a foot frame (heading style, wide indent), so it is
+    # replaced by a copy of the template's "(v)" label, the same way the other front-page labels are made.
+    proto = next(p for p in document.paragraphs if p.text.strip() == "(v)")
+    new = _label(proto._p, "(i)")
+    lab._p.addprevious(new)
+    lab._p.getparent().remove(lab._p)
+
+
 # ----------------------------------------------------------------------------- build
 def all_blocks() -> list[tuple]:
     return C.all_blocks()
@@ -572,6 +603,7 @@ def build(pages: dict[str, str]) -> None:
     ensure_styles(document)
     bullet_id = bullet_numbering(document)
     fill_front_matter(document)
+    fill_industry_certificate(document)
 
     blocks = all_blocks()
     toc = [("front", "", "Certificate from Industry/Organization", "(i)"), ("front", "", "Acknowledgement", "(ii)"),
