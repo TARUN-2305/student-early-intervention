@@ -194,6 +194,10 @@ def body(blocks: list[tuple]) -> str:
             out.append(table(b[1], b[2], b[3], b[4]))
         elif kind == "figure":
             out.append(figure(b[1], b[2], b[3]))
+        elif kind == "qr":  # small, uncaptioned and not floating: it sits right under the paragraph that cites it
+            out.append(r"\begin{center}\begin{minipage}{12cm}\centering\setstretch{1}"
+                       + rf"\includegraphics[width=3.2cm]{{{tex_path(b[1])}}}\\[3pt]"
+                       + r"{\small " + esc(b[2]) + r"}\end{minipage}\end{center}")
     return "\n\n".join(out)
 
 

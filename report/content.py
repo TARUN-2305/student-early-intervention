@@ -530,6 +530,7 @@ def chapter3() -> list[tuple]:
               "journey, the checkpoints are stations, and the mentor reads the chart ({fig:app1}{fig:app2}{fig:app3}{fig:app4}). "
               f"A narrated walkthrough of the whole system and of this demonstration ({DEMO_LENGTH}, with English "
               f"captions) is published at {DEMO_URL} (Annexure E)."),
+        ("qr", FIG / "demo-qr.png", f"Scan to watch the demo video ({DEMO_LENGTH}): {DEMO_URL.split('://')[1]}"),
         ("figure", SHOTS / "cohort.png", "Mentor view: the cohort chart at a checkpoint, with plain reasons", 15.5, "app1"),
         ("figure", SHOTS / "student.png", "Student view for the mentor: estimate, reasons and what-if", 15.5, "app2"),
         ("figure", SHOTS / "checkin.png", "The student's check-in, by text or voice", 15.5, "app3"),

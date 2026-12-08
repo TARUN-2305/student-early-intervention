@@ -521,6 +521,13 @@ def s_references(slide) -> None:
         rpr.set("b", "1" if head else "0")
     demo = next(p for p in tf.paragraphs if p.text.startswith("Demo video"))
     demo.runs[0].hyperlink.address = C.DEMO_URL
+    # QR beside the web links, in the empty lower right, so the panel can open the video from the screen
+    size = int(2.9 * IN)
+    x, y = X0 + W - size - int(0.7 * IN), int(7.0 * IN)
+    qr = picture(slide, C.FIG / "demo-qr.png", x, y, size, size)
+    qr.click_action.hyperlink.address = C.DEMO_URL
+    text_box(slide, x - int(0.6 * IN), y + size, size + int(1.2 * IN), int(0.6 * IN),
+             [("Scan for the demo video", {"size": 17, "color": MUTED})], align=PP_ALIGN.CENTER)
     box.top, box.height, box.width = Emu(int(2.2 * IN)), Emu(int(9.6 * IN)), Emu(int(18.5 * IN))
     box.left = Emu(int(1.2 * IN))
 

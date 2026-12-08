@@ -49,6 +49,7 @@ The text of the report lives in `report/content.py` (figures, tables and `[@key]
 automatically). One content source builds three outputs:
 
 ```powershell
+.venv\Scripts\python.exe scripts/make_demo_qr.py   # QR for the demo video link (pip install segno)
 .venv\Scripts\python.exe report/build_report.py    # Word copy from the college template (for the guide's markup)
 .venv\Scripts\python.exe report/build_latex.py     # printed PDF, LaTeX via Tectonic (.tools/tectonic)
 .venv\Scripts\python.exe report/build_slides.py    # slides from the college template (.pptx, .ppt, .pdf)

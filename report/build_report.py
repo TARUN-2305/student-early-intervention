@@ -469,6 +469,12 @@ def write_blocks(document, blocks: list[tuple], bullet_id: int, first_chapter: b
             add_table(document, b[1], b[2], b[3], b[4])
         elif kind == "figure":
             add_figure(document, b[1], b[2], b[3])
+        elif kind == "qr":  # small, uncaptioned: not a figure, so it stays out of the list of figures
+            p = document.add_paragraph(style="Rpt Caption")
+            p.paragraph_format.keep_with_next = True
+            p.paragraph_format.space_after = Pt(2)
+            p.add_run().add_picture(str(b[1]), width=Cm(3.2))
+            add_runs_with_marks(document.add_paragraph(style="Rpt Caption"), b[2], size=10)
         elif kind == "numbered":
             for i, item in enumerate(b[1], 1):
                 p = document.add_paragraph(style="Rpt Body")
